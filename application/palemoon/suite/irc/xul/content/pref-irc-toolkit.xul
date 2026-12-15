@@ -1,24 +1,153 @@
-<?xml version="1.0"?> 
+<?xml version="1.0"?>
 
 <!-- This Source Code Form is subject to the terms of the Mozilla Public
    - License, v. 2.0. If a copy of the MPL was not distributed with this
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 
-<?xml-stylesheet href="chrome://communicator/skin/" type="text/css"?>
+<!-- Darkside: the ChatZilla category of the suite Preferences window.
+     ChatZilla keeps its defaults in its own pref manager, not in the
+     default pref branch, so unset prefs show those defaults here. -->
+
 <!DOCTYPE overlay SYSTEM "chrome://ambassador/locale/pref-irc.dtd">
 
 <overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
   <prefpane id="ambassador_pane"
             label="&pref-irc.window.title;">
 
-    <label>&pref-irc.open.desc;</label>
+    <preferences id="ambassador_preferences">
+      <preference id="extensions.irc.nickname"
+                  name="extensions.irc.nickname" type="string"/>
+      <preference id="extensions.irc.username"
+                  name="extensions.irc.username" type="string"/>
+      <preference id="extensions.irc.desc"
+                  name="extensions.irc.desc" type="string"/>
+      <preference id="extensions.irc.timestamps"
+                  name="extensions.irc.timestamps" type="bool"/>
+      <preference id="extensions.irc.munger.colorCodes"
+                  name="extensions.irc.munger.colorCodes" type="bool"/>
+      <preference id="extensions.irc.sound.enabled"
+                  name="extensions.irc.sound.enabled" type="bool"/>
+      <preference id="extensions.irc.notify.aggressive"
+                  name="extensions.irc.notify.aggressive" type="bool"/>
+      <preference id="extensions.irc.autoRejoin"
+                  name="extensions.irc.autoRejoin" type="bool"/>
+    </preferences>
+
+    <script type="application/javascript">
+    <![CDATA[
+      var gIRCPrefDefaults = {
+        "extensions.irc.username": "ambassador",
+        "extensions.irc.desc": "New Now Know How",
+        "extensions.irc.timestamps": false,
+        "extensions.irc.munger.colorCodes": true,
+        "extensions.irc.sound.enabled": true,
+        "extensions.irc.notify.aggressive": true,
+        "extensions.irc.autoRejoin": false
+      };
+
+      // ChatZilla's own default nickname (prefs.js)
+      function IRCDefaultNick() {
+        var env = Components.classes["@mozilla.org/process/environment;1"]
+                            .getService(Components.interfaces.nsIEnvironment);
+        for (let name of ["USER", "USERNAME", "LOGNAME"]) {
+          let nick = env.get(name);
+          if (nick)
+            return nick.replace(/ /g, "_");
+        }
+        return "Diplobot";
+      }
+
+      function IRCReadPref(aElement) {
+        var pref = document.getElementById(aElement.getAttribute("preference"));
+        if (pref.value !== null)
+          return pref.value;
+        if (pref.name == "extensions.irc.nickname")
+          return IRCDefaultNick();
+        return gIRCPrefDefaults[pref.name];
+      }
+
+      // An empty identity field would leave ChatZilla without a name.
+      function IRCWriteText(aElement) {
+        var value = aElement.value.trim();
+        return value || undefined;
+      }
+    ]]>
+    </script>
+
+    <groupbox>
+      <caption label="&pref-irc.identity.caption;"/>
+      <grid>
+        <columns>
+          <column/>
+          <column flex="1"/>
+        </columns>
+        <rows>
+          <row align="center">
+            <label value="&pref-irc.nickname.label;"
+                   accesskey="&pref-irc.nickname.accesskey;"
+                   control="ircNickname"/>
+            <textbox id="ircNickname"
+                     preference="extensions.irc.nickname"
+                     onsyncfrompreference="return IRCReadPref(this);"
+                     onsynctopreference="return IRCWriteText(this);"/>
+          </row>
+          <row align="center">
+            <label value="&pref-irc.username.label;"
+                   accesskey="&pref-irc.username.accesskey;"
+                   control="ircUsername"/>
+            <textbox id="ircUsername"
+                     preference="extensions.irc.username"
+                     onsyncfrompreference="return IRCReadPref(this);"
+                     onsynctopreference="return IRCWriteText(this);"/>
+          </row>
+          <row align="center">
+            <label value="&pref-irc.desc.label;"
+                   accesskey="&pref-irc.desc.accesskey;"
+                   control="ircDesc"/>
+            <textbox id="ircDesc"
+                     preference="extensions.irc.desc"
+                     onsyncfrompreference="return IRCReadPref(this);"
+                     onsynctopreference="return IRCWriteText(this);"/>
+          </row>
+        </rows>
+      </grid>
+    </groupbox>
+
+    <groupbox align="start">
+      <caption label="&pref-irc.messages.caption;"/>
+      <checkbox label="&pref-irc.timestamps.label;"
+                accesskey="&pref-irc.timestamps.accesskey;"
+                preference="extensions.irc.timestamps"
+                onsyncfrompreference="return IRCReadPref(this);"/>
+      <checkbox label="&pref-irc.colors.label;"
+                accesskey="&pref-irc.colors.accesskey;"
+                preference="extensions.irc.munger.colorCodes"
+                onsyncfrompreference="return IRCReadPref(this);"/>
+      <checkbox label="&pref-irc.sounds.label;"
+                accesskey="&pref-irc.sounds.accesskey;"
+                preference="extensions.irc.sound.enabled"
+                onsyncfrompreference="return IRCReadPref(this);"/>
+      <checkbox label="&pref-irc.notify.label;"
+                accesskey="&pref-irc.notify.accesskey;"
+                preference="extensions.irc.notify.aggressive"
+                onsyncfrompreference="return IRCReadPref(this);"/>
+      <checkbox label="&pref-irc.rejoin.label;"
+                accesskey="&pref-irc.rejoin.accesskey;"
+                preference="extensions.irc.autoRejoin"
+                onsyncfrompreference="return IRCReadPref(this);"/>
+    </groupbox>
+
+    <description>&pref-irc.note;</description>
     <separator/>
-    <hbox pack="center">
-      <button label="&pref-irc.open.label;" accesskey="&pref-irc.open.accesskey;"
-              oncommand="this.disabled = true;
-                         window.openDialog('chrome://ambassador/content/config.xul',
-                                           '', 'chrome,modal,resizable');
-                         this.disabled = false;"/>
-    </hbox>
+    <groupbox>
+      <caption label="&pref-irc.open.title;"/>
+      <description>&pref-irc.open.desc;</description>
+      <hbox pack="end">
+        <button label="&pref-irc.open.label;"
+                accesskey="&pref-irc.open.accesskey;"
+                oncommand="window.openDialog('chrome://ambassador/content/config.xul',
+                                             '', 'chrome,modal,resizable');"/>
+      </hbox>
+    </groupbox>
   </prefpane>
 </overlay>

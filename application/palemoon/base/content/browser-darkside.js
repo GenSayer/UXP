@@ -557,7 +557,64 @@ var DarksideComponents = {
   }
 };
 
+// Appearance > "Show toolbars as" (browser.chrome.toolbar_style, shared
+// with the other suite windows): 0 pictures only, 1 text only, 2 both.
+// The themes decide how the big navigation buttons look in each mode.
+// Customize Toolbar's "Show" setting writes it back, so the two agree.
+var DarksideToolbarStyle = {
+  PREF: "browser.chrome.toolbar_style",
+  MODES: ["icons", "text", "full"],
+
+  init: function() {
+    this.apply();
+    Services.prefs.addObserver(this.PREF, this, false);
+    window.addEventListener("unload", () => {
+      Services.prefs.removeObserver(this.PREF, this);
+    }, false);
+    gNavToolbox.addEventListener("aftercustomization", () => {
+      let mode = document.getElementById("nav-bar").getAttribute("mode");
+      let index = this.MODES.indexOf(mode);
+      if (index != -1 &&
+          Services.prefs.getIntPref(this.PREF, 2) != index) {
+        Services.prefs.setIntPref(this.PREF, index);
+      }
+    }, false);
+  },
+
+  apply: function() {
+    let mode = this.MODES[Services.prefs.getIntPref(this.PREF, 2)];
+    if (!mode) {
+      return;
+    }
+    let toolbox = gNavToolbox;
+    toolbox.setAttribute("mode", mode);
+    document.persist(toolbox.id, "mode");
+    for (let toolbar of toolbox.childNodes) {
+      if (toolbar.localName == "toolbar" &&
+          toolbar.getAttribute("customizable") == "true" &&
+          toolbar.getAttribute("lockmode") != "true" &&
+          toolbar.getAttribute("type") != "menubar" &&
+          toolbar.id != "PersonalToolbar" &&
+          toolbar.getAttribute("mode") != mode) {
+        toolbar.setAttribute("mode", mode);
+        document.persist(toolbar.id, "mode");
+      }
+    }
+  },
+
+  observe: function(aSubject, aTopic, aData) {
+    if (aTopic == "nsPref:changed") {
+      this.apply();
+    }
+  }
+};
+
 function DarksideDelayedStartup() {
+  try {
+    DarksideToolbarStyle.init();
+  } catch (e) {
+    Cu.reportError(e);
+  }
   try {
     Cu.import("resource:///modules/DarksideConsoleLog.jsm", {}).DarksideConsoleLog.init();
   } catch (e) {

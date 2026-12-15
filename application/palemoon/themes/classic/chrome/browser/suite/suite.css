@@ -119,10 +119,15 @@ toolbargrippy.toolbar-grippy:hover {
 }
 
 /* Back, Forward, Reload, Stop and Print show their labels under the icon,
-   whatever the toolbar's own mode says */
-#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-text {
+   as in Netscape 7 Classic, unless Appearance > Show toolbars as says
+   "Pictures only" */
+#navigator-toolbox #nav-bar:not([mode="icons"]) :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-text {
   display: -moz-box !important;
   margin: 0 !important;
+}
+
+#navigator-toolbox #nav-bar[mode="text"] :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-icon {
+  display: none !important;
 }
 
 #navigator-toolbox #nav-bar :-moz-any(#reload-button, #stop-button),

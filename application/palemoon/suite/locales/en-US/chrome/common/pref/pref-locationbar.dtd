@@ -3,9 +3,9 @@
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 
 <!--LOCALIZATION NOTE : FILE The Location Bar prefs panel -->
-<!ENTITY pref.locationBar.title                "Location Bar">
+<!ENTITY pref.locationBar.title                "Smart Browsing">
 
-<!ENTITY autoComplete.label                    "Autocomplete">
+<!ENTITY autoComplete.label                    "Location Bar Autocomplete">
 <!ENTITY autoCompleteMatchHistory.label        "Automatically suggest websites from History">
 <!ENTITY autoCompleteMatchHistory.accesskey    "A">
 <!ENTITY autoCompleteMatchBookmarks.label      "Automatically suggest websites from Bookmarks">
@@ -35,7 +35,7 @@
 <!ENTITY highlightSecure.label                 "Highlight web pages with a high level of connection security">
 <!ENTITY highlightSecure.accesskey             "c">
 
-<!ENTITY unknownLocations.label                "Unknown Locations">
+<!ENTITY unknownLocations.label                "Internet Keywords">
 <!ENTITY domainGuessing.label                  "Add &quot;www.&quot; and &quot;.com&quot; to the location if a web page is not found">
 <!ENTITY domainGuessing.accesskey              "w">
 <!ENTITY keywords.label                        "Perform a web search when entered text is not a web location">

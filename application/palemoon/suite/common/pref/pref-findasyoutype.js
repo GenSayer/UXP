@@ -5,7 +5,7 @@
 
 function Startup()
 {
-  var prefAutostart = document.getElementById("accessibility.typeaheadfind.autostart");
+  var prefAutostart = document.getElementById("accessibility.typeaheadfind");
   SetLinksOnlyEnabled(prefAutostart.value);
 }
 

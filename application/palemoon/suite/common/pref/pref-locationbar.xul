@@ -33,20 +33,9 @@
                   type="int"/>
       <preference id="browser.urlbar.autoFill"
                   name="browser.urlbar.autoFill"
-                  type="bool"
-                  onchange="updateMatchPrefs();"/>
-      <preference id="browser.urlbar.showPopup"
-                  name="browser.urlbar.showPopup"
-                  type="bool"
-                  onchange="updateMatchPrefs();"/>
-      <preference id="browser.urlbar.showSearch"
-                  name="browser.urlbar.showSearch"
                   type="bool"/>
       <preference id="browser.urlbar.formatting.enabled"
                   name="browser.urlbar.formatting.enabled"
-                  type="bool"/>
-      <preference id="browser.urlbar.highlight.secure"
-                  name="browser.urlbar.highlight.secure"
                   type="bool"/>
       <preference id="browser.fixup.alternate.enabled"
                   name="browser.fixup.alternate.enabled"
@@ -89,15 +78,6 @@
                 label="&autoCompleteAutoFill.label;"
                 accesskey="&autoCompleteAutoFill.accesskey;"
                 preference="browser.urlbar.autoFill"/>
-      <checkbox id="showPopup"
-                class="indent"
-                label="&autoCompleteShowPopup.label;"
-                accesskey="&autoCompleteShowPopup.accesskey;"
-                preference="browser.urlbar.showPopup"/>
-      <checkbox id="showSearch"
-                label="&showInternetSearch.label;"
-                accesskey="&showInternetSearch.accesskey;"
-                preference="browser.urlbar.showSearch"/>
     </groupbox>
 
     <groupbox>
@@ -106,10 +86,6 @@
                 label="&domainFormatting.label;"
                 accesskey="&domainFormatting.accesskey;"
                 preference="browser.urlbar.formatting.enabled"/>
-      <checkbox id="highlightSecureEnabled"
-                label="&highlightSecure.label;"
-                accesskey="&highlightSecure.accesskey;"
-                preference="browser.urlbar.highlight.secure"/>
     </groupbox>
 
     <groupbox>

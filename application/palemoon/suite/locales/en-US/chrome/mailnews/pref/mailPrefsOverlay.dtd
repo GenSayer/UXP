@@ -22,4 +22,4 @@
 <!ENTITY tags.label                       "Tags">
 <!ENTITY return.label                     "Return Receipts">
 <!ENTITY characterEncoding2.label         "Text Encoding">
-<!ENTITY networkStorage.label             "Network &amp; Storage">
+<!ENTITY networkStorage.label             "Offline &amp; Disk Space">

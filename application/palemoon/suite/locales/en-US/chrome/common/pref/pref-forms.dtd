@@ -1,0 +1,14 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!ENTITY  pref.forms.title                  "Forms">
+<!ENTITY  formsHeader.caption               "Form Manager">
+<!ENTITY  formsDescription.label            "&brandShortName; can remember what you type into forms and search boxes, and offer it again the next time you fill one in.">
+<!ENTITY  enableFormfill.label              "Save form data from web pages when completing forms">
+<!ENTITY  enableFormfill.accesskey          "S">
+<!ENTITY  formfillExpire.label              "Remember form data for up to">
+<!ENTITY  formfillExpire.accesskey          "f">
+<!ENTITY  formfillDays.label                "days">
+<!ENTITY  autofillLogins.label              "Fill in saved user names and passwords automatically">
+<!ENTITY  autofillLogins.accesskey          "u">

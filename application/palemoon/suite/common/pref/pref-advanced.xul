@@ -11,16 +11,9 @@
 
 <overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
   <prefpane id="advanced_pane"
-            label="&pref.advanced.title;"
-            script="chrome://communicator/content/pref/pref-advanced.js">
+            label="&pref.advanced.title;">
 
     <preferences id="advanced_preferences">
-      <preference id="config.use_system_prefs"
-                  name="config.use_system_prefs"
-                  type="bool"/>
-      <preference id="shell.checkDefaultClient"
-                  name="shell.checkDefaultClient"
-                  type="bool"/>
       <preference id="devtools.debugger.remote-enabled"
                   name="devtools.debugger.remote-enabled"
                   type="bool"/>
@@ -35,31 +28,6 @@
                   name="devtools.debugger.remote-port"
                   type="int"/>
     </preferences>
-
-    <groupbox id="systemPrefs">
-      <caption id="systemPrefCaption" label="&systemPref.caption;"/>
-      <description>&systemPref.desc;</description>
-      <checkbox id="systemPrefCheck"
-                label="&systemPrefCheck.label;"
-                accesskey="&systemPrefCheck.accesskey;"
-                preference="config.use_system_prefs"/>
-    </groupbox>
-
-    <groupbox id="checkDefault" hidden="true">
-      <caption label="&prefCheckDefault.caption;"/>
-      <checkbox id="checkDefaultClient"
-                label="&prefCheckDefaultClient.label;"
-                accesskey="&prefCheckDefaultClient.accesskey;"
-                preference="shell.checkDefaultClient"/>
-    </groupbox>
-
-    <groupbox id="crashReports" hidden="true">
-      <caption id="crashReportsCaption" label="&crashReports.caption;"/>
-      <checkbox id="submitCrashes"
-                label="&submitCrashes.label;"
-                accesskey="&submitCrashes.accesskey;"
-                oncommand="updateSubmitCrashes(this.checked);"/>
-    </groupbox>
 
     <groupbox id="devTools">
       <caption id="devToolsCaption" label="&devTools.caption;"/>

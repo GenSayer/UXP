@@ -691,28 +691,43 @@ function openAboutDialog() {
   window.openDialog("chrome://browser/content/aboutDialog.xul", "", features);
 }
 
-function openPreferences(paneID, extraArgs) {
-  var instantApply = Services.prefs.getBoolPref("browser.preferences.instantApply", false);
-  var features = "chrome,titlebar,toolbar,centerscreen" + (instantApply ? ",dialog=no" : ",modal");
+// Darkside: Navigator uses the suite's Preferences window (Mozilla 1.4
+// style), so Pale Moon's pane and tab names are mapped to its panes.
+var DARKSIDE_PREF_PANES = {
+  paneMain: "navigator_pane",
+  paneTabs: "tabs_pane",
+  paneContent: "content_pane",
+  paneApplications: "applications_pane",
+  paneFeeds: "applications_pane",
+  panePrivacy: "privatedata_pane",
+  paneSecurity: "passwords_pane",
+  paneAdvanced: "advanced_pane"
+};
+var DARKSIDE_ADVANCED_TABS = {
+  generalTab: "advanced_pane",
+  networkTab: "proxies_pane",
+  updateTab: "smartupdate_pane",
+  encryptionTab: "ssl_pane"
+};
 
-  var win = Services.wm.getMostRecentWindow("Browser:Preferences");
+function openPreferences(paneID, extraArgs) {
+  let pane = DARKSIDE_PREF_PANES[paneID] || null;
+  if (extraArgs && extraArgs["advancedTab"]) {
+    pane = DARKSIDE_ADVANCED_TABS[extraArgs["advancedTab"]] || pane;
+  }
+
+  let win = Services.wm.getMostRecentWindow("mozilla:preferences");
   if (win) {
     win.focus();
-    if (paneID) {
-      var pane = win.document.getElementById(paneID);
-      win.document.documentElement.showPane(pane);
+    if (pane) {
+      win.DarksidePrefs.selectPane(pane);
     }
-
-    if (extraArgs && extraArgs["advancedTab"]) {
-      var advancedPaneTabs = win.document.getElementById("advancedPrefs");
-      advancedPaneTabs.selectedTab = win.document.getElementById(extraArgs["advancedTab"]);
-    }
-
     return win;
   }
 
-  return openDialog("chrome://browser/content/preferences/preferences.xul",
-                    "Preferences", features, paneID, extraArgs);
+  return openDialog("chrome://communicator/content/pref/preferences.xul",
+                    "PrefWindow", "non-private,chrome,titlebar,dialog=no,resizable",
+                    pane);
 }
 
 function openAdvancedPreferences(tabID) {

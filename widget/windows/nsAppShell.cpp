@@ -23,6 +23,7 @@
 #include "nsHashKeys.h"
 #include "GeckoProfiler.h"
 #include "nsComponentManagerUtils.h"
+#include "prinrval.h"
 #include "nsITimer.h"
 
 // These are two messages that the code in winspool.drv on Windows 7 explicitly
@@ -329,6 +330,25 @@ nsAppShell::ProcessNextNativeEvent(bool mayWait)
   mozilla::ipc::MessageChannel::NotifyGeckoEventDispatch();
 
   bool gotMessage = false;
+
+  // Darkside: on Windows 9x, PeekMessage thunks into 16-bit USER and takes
+  // the Win16 lock; with a look at the queue after every Gecko event, that
+  // was over a tenth of the main thread's time while a page loaded. When
+  // there is no need to wait, look at most every few milliseconds. A wait
+  // always looks, and so does a pending internal wheel message.
+  static const bool sIsWin9x = (::GetVersion() & 0x80000000) != 0;
+  if (sIsWin9x && !mayWait &&
+      !mozilla::widget::MouseScrollHandler::IsWaitingInternalMessage()) {
+    static PRIntervalTime sLastPeek = 0;
+    static const PRIntervalTime kPeekInterval = PR_MillisecondsToInterval(4);
+    PRIntervalTime now = PR_IntervalNow();
+    if (PRIntervalTime(now - sLastPeek) < kPeekInterval) {
+      if (mNativeCallbackPending && mEventloopNestingLevel == 1)
+        DoProcessMoreGeckoEvents();
+      return false;
+    }
+    sLastPeek = now;
+  }
 
   do {
     MSG msg;

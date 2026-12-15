@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: Privacy & Security > Master Passwords, as in Mozilla 1.4. -->
+
+<!DOCTYPE overlay [
+<!ENTITY % brandDTD SYSTEM "chrome://branding/locale/brand.dtd">
+%brandDTD;
+<!ENTITY % paneDTD SYSTEM "chrome://communicator/locale/pref/pref-masterpass.dtd">
+%paneDTD;
+]>
+
+<overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
+  <prefpane id="masterpass_pane"
+            label="&pref.masterpass.title;"
+            script="chrome://communicator/content/pref/pref-masterpass.js">
+
+    <groupbox>
+      <caption label="&changepassword.caption;"/>
+      <description>&changepassword.text;</description>
+      <hbox pack="end">
+        <button id="changePasswordButton"
+                label="&changepassword.button;"
+                accesskey="&changepassword.accesskey;"
+                oncommand="ChangePassword();"/>
+      </hbox>
+    </groupbox>
+
+    <groupbox>
+      <caption label="&removepassword.caption;"/>
+      <description>&removepassword.text;</description>
+      <hbox pack="end">
+        <button id="removePasswordButton"
+                label="&removepassword.button;"
+                accesskey="&removepassword.accesskey;"
+                oncommand="RemovePassword();"/>
+      </hbox>
+    </groupbox>
+
+    <groupbox>
+      <caption label="&resetpassword.caption;"/>
+      <description>&resetpassword.text;</description>
+      <hbox pack="end">
+        <button id="resetPasswordButton"
+                label="&resetpassword.button;"
+                accesskey="&resetpassword.accesskey;"
+                oncommand="ResetPassword();"/>
+      </hbox>
+    </groupbox>
+  </prefpane>
+</overlay>

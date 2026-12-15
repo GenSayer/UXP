@@ -1,0 +1,12 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!ENTITY pref.system.title             "System">
+<!ENTITY defaultBrowser.caption        "Default Browser">
+<!ENTITY defaultBrowserNo.label        "&brandShortName; is not your default browser. Make it the default to open web pages, Internet shortcuts and HTML files from other programs in &brandShortName;.">
+<!ENTITY defaultBrowserYes.label       "&brandShortName; is your default browser.">
+<!ENTITY setDefaultBrowser.label       "Make &brandShortName; the Default Browser">
+<!ENTITY setDefaultBrowser.accesskey   "D">
+<!ENTITY checkDefaultBrowser.label     "Check whether &brandShortName; is the default browser when it starts">
+<!ENTITY checkDefaultBrowser.accesskey "C">

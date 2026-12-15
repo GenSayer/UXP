@@ -78,11 +78,15 @@
       <caption label="&manageCookies.label;"/>
       <description>&manageCookiesDescription.label;</description>
       <hbox pack="end">
+        <button id="cookieExceptionsButton"
+                label="&cookieExceptions.label;"
+                accesskey="&cookieExceptions.accesskey;"
+                oncommand="DarksidePrefs.openPermissions('cookie');"/>
         <button id="viewCookieButton"
                 label="&viewCookies.label;"
                 accesskey="&viewCookies.accesskey;"
                 preference="pref.advanced.cookies.disable_button.view_cookies"
-                oncommand="toDataManager('|cookies');"/>
+                oncommand="DarksidePrefs.openCookies();"/>
       </hbox>
     </groupbox>
   </prefpane>

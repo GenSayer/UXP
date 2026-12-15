@@ -230,10 +230,11 @@ function openWindow(parent, url, target, features, args, noExternalArgs) {
 }
 
 function openPreferences() {
-  var features = "chrome,titlebar,toolbar,centerscreen,dialog=no";
-  var url = "chrome://browser/content/preferences/preferences.xul";
+  // Darkside: the suite's Preferences window
+  var features = "non-private,chrome,titlebar,dialog=no,resizable";
+  var url = "chrome://communicator/content/pref/preferences.xul";
 
-  var win = getMostRecentWindow("Browser:Preferences");
+  var win = getMostRecentWindow("mozilla:preferences");
   if (win) {
     win.focus();
   } else {
@@ -789,15 +790,60 @@ nsDefaultCommandLineHandler.prototype = {
       }
 
     } else if (!cmdLine.preventDefault) {
-      // Passing defaultArgs, so use NO_EXTERNAL_URIS
-      openWindow(null, gBrowserContentHandler.chromeURL, "_blank",
-                 "chrome,dialog=no,all" + gBrowserContentHandler.getFeatures(cmdLine),
-                 gBrowserContentHandler.defaultArgs, NO_EXTERNAL_URIS);
+      // Darkside: Appearance > "When Darkside starts up, open" (the
+      // general.startup.* prefs) decides which suite windows come up.
+      let openBrowser = true;
+      if (cmdLine.state == nsICommandLine.STATE_INITIAL_LAUNCH) {
+        openBrowser = openStartupComponents();
+      }
+      if (openBrowser) {
+        // Passing defaultArgs, so use NO_EXTERNAL_URIS
+        openWindow(null, gBrowserContentHandler.chromeURL, "_blank",
+                   "chrome,dialog=no,all" + gBrowserContentHandler.getFeatures(cmdLine),
+                   gBrowserContentHandler.defaultArgs, NO_EXTERNAL_URIS);
+      }
     }
   },
 
   helpInfo : "",
 };
+
+/**
+ * Opens the suite windows picked in Appearance > "When Darkside starts up,
+ * open". Returns true when Navigator should open too: when it is picked,
+ * or when nothing else could be opened.
+ */
+function openStartupComponents() {
+  const FEATURES = "chrome,extrachrome,menubar,resizable,scrollbars,status," +
+                   "toolbar,dialog=no";
+  const components = [
+    ["general.startup.mail", "chrome://messenger/content/messenger.xul", null],
+    ["general.startup.editor", "chrome://editor/content", "about:blank"],
+    ["general.startup.addressbook",
+     "chrome://messenger/content/addressbook/addressbook.xul", null],
+    ["general.startup.chat", "chrome://ambassador/content/ambassador.xul", null],
+  ];
+  let opened = 0;
+  for (let [pref, url, arg] of components) {
+    if (!Services.prefs.getBoolPref(pref, false)) {
+      continue;
+    }
+    let args = null;
+    if (arg) {
+      args = Components.classes["@mozilla.org/supports-string;1"]
+                       .createInstance(nsISupportsString);
+      args.data = arg;
+    }
+    try {
+      Services.ww.openWindow(null, url, "_blank", FEATURES, args);
+      opened++;
+    } catch (e) {
+      Components.utils.reportError(e);
+    }
+  }
+  return opened == 0 ||
+         Services.prefs.getBoolPref("general.startup.browser", true);
+}
 
 var components = [nsBrowserContentHandler, nsDefaultCommandLineHandler];
 this.NSGetFactory = XPCOMUtils.generateNSGetFactory(components);

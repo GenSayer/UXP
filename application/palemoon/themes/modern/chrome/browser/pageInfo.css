@@ -27,22 +27,9 @@
 
 @import url("chrome://global/skin/");
 
-/* ::::: 一番上の切り替え部分 ::::: */
-/* chrome://browser/content/pageinfo/pageInfo.css参照 */
-
-#topBar {
-  background-color: rgb(255, 255, 255);
-  border-bottom: 2px solid;
-  -moz-border-bottom-colors: rgb(238, 240, 243) rgb(110, 115, 120);
-}
-
-#viewGroup {
-  padding-inline-start: 5px !important;
-  padding-inline-end: 1em;
-}
-
-#mainDeck {
-  padding: 10px;
+/* Darkside: the views are tabs, as in Netscape 7 and Mozilla 1.4 */
+#viewTabbox {
+  margin: 6px;
 }
 
 tree {

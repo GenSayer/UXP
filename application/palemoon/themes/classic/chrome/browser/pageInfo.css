@@ -4,58 +4,9 @@
 
 @import "chrome://global/skin/";
 
-/* View buttons */
-#viewGroup {
-  padding-inline-start: 10px;
-}
-
-#viewGroup > radio {
-  list-style-image: url("chrome://browser/skin/pageInfo.png");
-  -moz-box-orient: vertical;
-  -moz-box-align: center;
-  -moz-appearance: none;
-  padding: 5px 3px 1px 3px;
-  margin: 0 1px;
-  min-width: 4.5em;
-  border: 1px solid transparent;
-}
-
-#viewGroup > radio:hover {
-  -moz-appearance: none;
-  border-color: ThreeDHighlight ThreeDShadow ThreeDShadow ThreeDHighlight;
-}
-
-#viewGroup > radio[selected="true"] {
-  -moz-appearance: none;
-  background-color: rgba(255, 255, 255, 0.5);
-  border-color: ThreeDShadow ThreeDHighlight ThreeDHighlight ThreeDShadow;
-}
-
-#topBar {
-  border-bottom: 2px groove ThreeDFace;
-  padding-inline-start: 10px;
-  background-color: -moz-Dialog;
-  color: -moz-DialogText;
-}
-
-#generalTab {
-  -moz-image-region: rect(0px, 32px, 32px, 0px)
-}
-
-#mediaTab {
-  -moz-image-region: rect(0px, 64px, 32px, 32px)
-}
-
-#feedTab {
-  -moz-image-region: rect(0px, 96px, 32px, 64px)
-}
-
-#permTab {
-  -moz-image-region: rect(0px, 128px, 32px, 96px)
-}
-
-#securityTab {
-  -moz-image-region: rect(0px, 160px, 32px, 128px)
+/* Darkside: the views are tabs, as in Netscape 7 and Mozilla 1.4 */
+#viewTabbox {
+  margin: 6px;
 }
 
 deck {

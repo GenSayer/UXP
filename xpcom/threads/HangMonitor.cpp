@@ -190,64 +190,21 @@ Shutdown()
   gMonitor = nullptr;
 }
 
-static bool
-IsUIMessageWaiting()
-{
-#ifndef XP_WIN
-  return false;
-#else
-#define NS_WM_IMEFIRST WM_IME_SETCONTEXT
-#define NS_WM_IMELAST  WM_IME_KEYUP
-  BOOL haveUIMessageWaiting = FALSE;
-  MSG msg;
-  haveUIMessageWaiting |= ::PeekMessageW(&msg, nullptr, WM_KEYFIRST,
-                                         WM_IME_KEYLAST, PM_NOREMOVE);
-  haveUIMessageWaiting |= ::PeekMessageW(&msg, nullptr, NS_WM_IMEFIRST,
-                                         NS_WM_IMELAST, PM_NOREMOVE);
-  haveUIMessageWaiting |= ::PeekMessageW(&msg, nullptr, WM_MOUSEFIRST,
-                                         WM_MOUSELAST, PM_NOREMOVE);
-  return haveUIMessageWaiting;
-#endif
-}
-
 void
 NotifyActivity(ActivityType aActivityType)
 {
   MOZ_ASSERT(NS_IsMainThread(),
              "HangMonitor::Notify called from off the main thread.");
 
-  // Determine the activity type more specifically
-  if (aActivityType == kGeneralActivity) {
-    aActivityType = IsUIMessageWaiting() ? kActivityUIAVail :
-                                           kActivityNoUIAVail;
-  }
-
-  // Calculate the cumulative amount of lag time since the last UI message
-  static uint32_t cumulativeUILagMS = 0;
-  switch (aActivityType) {
-    case kActivityNoUIAVail:
-      cumulativeUILagMS = 0;
-      break;
-    case kActivityUIAVail:
-    case kUIActivity:
-      if (gTimestamp != PR_INTERVAL_NO_WAIT) {
-        cumulativeUILagMS += PR_IntervalToMilliseconds(PR_IntervalNow() -
-                                                       gTimestamp);
-      }
-      break;
-    default:
-      break;
-  }
+  // Darkside: the UI lag that used to be worked out here (with three
+  // PeekMessage calls per event, each a 16-bit thunk on Windows 9x) was
+  // only ever read by telemetry, which is gone.
+  (void)aActivityType;
 
   // This is not a locked activity because PRTimeStamp is a 32-bit quantity
   // which can be read/written atomically, and we don't want to pay locking
   // penalties here.
   gTimestamp = PR_IntervalNow();
-
-  // If we have UI activity we should reset the timer and report it
-  if (aActivityType == kUIActivity) {
-    cumulativeUILagMS = 0;
-  }
 
   if (gThread && !gShutdown) {
     mozilla::BackgroundHangMonitor().NotifyActivity();

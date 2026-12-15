@@ -7,21 +7,19 @@ const kDesktop = 0;
 const kDownloads = 1;
 const kUserDir = 2;
 var gFPHandler;
-var gSoundUrlPref;
 
 function Startup()
 {
-  // Define globals
   gFPHandler = Services.io.getProtocolHandler("file")
                           .QueryInterface(Components.interfaces.nsIFileProtocolHandler);
-  gSoundUrlPref = document.getElementById("browser.download.finished_sound_url");
-  SetSoundEnabled(document.getElementById("browser.download.finished_download_sound").value);
+  UpdateManagerItems();
+}
 
-  // if we don't have the alert service, hide the pref UI for using alerts to
-  // notify on download completion
-  // see bug #158711
-  var downloadDoneNotificationAlertUI = document.getElementById("finishedNotificationAlert");
-  downloadDoneNotificationAlertUI.hidden = !("@mozilla.org/alerts-service;1" in Components.classes);
+function UpdateManagerItems()
+{
+  var show = document.getElementById("browser.download.manager.showWhenStarting").value;
+  EnableElementById("focusWhenStarting", show, false);
+  EnableElementById("closeWhenDone", show, false);
 }
 
 /**
@@ -148,10 +146,4 @@ function IndexToFolder(aIndex)
     case kDesktop:
       return GetDesktopFolder();
   }
-}
-
-function SetSoundEnabled(aEnable)
-{
-  EnableElementById("downloadSndURL", aEnable, false);
-  document.getElementById("downloadSndPlay").disabled = !aEnable;
 }

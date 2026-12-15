@@ -2440,7 +2440,12 @@ RemoveComponentRegistries(nsIFile* aProfileDir, nsIFile* aLocalProfileDir,
 
   file->SetNativeLeafName(NS_LITERAL_CSTRING("startupCache"));
   nsresult rv = file->Remove(true);
-  return NS_SUCCEEDED(rv) || rv == NS_ERROR_FILE_TARGET_DOES_NOT_EXIST;
+  // Darkside: a missing directory comes back as NS_ERROR_FILE_NOT_FOUND on
+  // Windows. Counting that as a failure made a new profile's first start
+  // write InvalidateCaches=1, so the second start threw away the startup
+  // cache and compiled all the chrome JavaScript again.
+  return NS_SUCCEEDED(rv) || rv == NS_ERROR_FILE_TARGET_DOES_NOT_EXIST ||
+         rv == NS_ERROR_FILE_NOT_FOUND;
 }
 
 // To support application initiated restart via nsIAppStartup.quit, we

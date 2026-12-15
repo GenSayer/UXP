@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: Privacy & Security > Validation, as in Mozilla 1.4. -->
+
+<!DOCTYPE overlay [
+<!ENTITY % brandDTD SYSTEM "chrome://branding/locale/brand.dtd">
+%brandDTD;
+<!ENTITY % paneDTD SYSTEM "chrome://communicator/locale/pref/pref-certs.dtd">
+%paneDTD;
+]>
+
+<overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
+  <prefpane id="validation_pane"
+            label="&pref.validation.title;">
+    <preferences id="validation_preferences">
+      <preference id="security.OCSP.enabled"
+                  name="security.OCSP.enabled"
+                  type="int"/>
+      <preference id="security.OCSP.require"
+                  name="security.OCSP.require"
+                  type="bool"/>
+    </preferences>
+
+    <groupbox align="start">
+      <caption label="&validation.ocsp.caption;"/>
+      <checkbox id="enableOCSP"
+                label="&enableOCSP.label;"
+                accesskey="&enableOCSP.accesskey;"
+                preference="security.OCSP.enabled"
+                onsyncfrompreference="return document.getElementById('security.OCSP.enabled').value != 0;"
+                onsynctopreference="return this.checked ? 1 : 0;"
+                oncommand="EnableElementById('requireOCSP', this.checked, false);"/>
+      <checkbox id="requireOCSP"
+                class="indent"
+                label="&validation.requireOCSP.description;"
+                accesskey="&validation.requireOCSP.accesskey;"
+                preference="security.OCSP.require"
+                onsyncfrompreference="EnableElement(this, document.getElementById('security.OCSP.enabled').value != 0, false);"/>
+    </groupbox>
+  </prefpane>
+</overlay>

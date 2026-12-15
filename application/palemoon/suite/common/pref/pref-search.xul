@@ -6,39 +6,46 @@
 <!DOCTYPE overlay SYSTEM "chrome://communicator/locale/pref/pref-search.dtd">
 <overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
   <prefpane id="search_pane"
-            label="&pref.search.title;">
+            label="&pref.search.title;"
+            script="chrome://communicator/content/pref/pref-search.js">
 
     <preferences id="search_preferences">
       <preference id="browser.search.openintab"
                   name="browser.search.openintab"
                   type="bool"/>
-      <preference id="browser.search.opentabforcontextsearch"
-                  name="browser.search.opentabforcontextsearch"
-                  type="bool"/>
-      <preference id="browser.search.opensidebarsearchpanel"
-                  name="browser.search.opensidebarsearchpanel"
+      <preference id="browser.search.context.loadInBackground"
+                  name="browser.search.context.loadInBackground"
                   type="bool"/>
     </preferences>
 
     <groupbox>
+      <caption label="&legendHeader;"/>
+      <hbox align="center">
+        <label value="&defaultSearchEngine.label;"
+               accesskey="&defaultSearchEngine.accesskey;"
+               control="defaultEngine"/>
+        <menulist id="defaultEngine" flex="1">
+          <menupopup/>
+        </menulist>
+      </hbox>
+      <hbox pack="end">
+        <button id="managerButton"
+                label="&engineManager.label;"
+                accesskey="&engineManager.accesskey;"
+                oncommand="OpenEngineManager();"/>
+      </hbox>
+    </groupbox>
+
+    <groupbox align="start">
       <caption label="&searchResults.label;"/>
       <checkbox id="openSearchTab"
                 label="&openInTab.label;"
                 accesskey="&openInTab.accesskey;"
                 preference="browser.search.openintab"/>
-      <checkbox id="openContextSearchTab"
-                label="&openContextSearchTab.label;"
-                accesskey="&openContextSearchTab.accesskey;"
-                preference="browser.search.opentabforcontextsearch"/>
-      <checkbox id="openSidebarPanel"
-                label="&openSidebarSearchPanel.label;"
-                accesskey="&openSidebarSearchPanel.accesskey;"
-                preference="browser.search.opensidebarsearchpanel"/>
-      <hbox pack="end">
-        <button id="managerButton"
-                label="&engineManager.label;"
-                oncommand="OpenSearchEngineManager();"/>
-      </hbox>
+      <checkbox id="contextSearchBackground"
+                label="&contextSearchBackground.label;"
+                accesskey="&contextSearchBackground.accesskey;"
+                preference="browser.search.context.loadInBackground"/>
     </groupbox>
   </prefpane>
 </overlay>

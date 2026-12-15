@@ -217,8 +217,21 @@ toolbargrippy[grippyfor="nav-bar"]:hover:active {
   border-radius: 0 !important;
 }
 
-#nav-bar :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-text {
+/* Netscape 7 Modern shows these buttons as pictures only, so "Pictures
+   and text" (Appearance > Show toolbars as) leaves them that way; "Text
+   only" swaps the pictures for labels. */
+#nav-bar:not([mode="text"]) :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-text {
   display: none !important;
+}
+
+#nav-bar[mode="text"] :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-icon {
+  display: none !important;
+}
+
+/* the buttons keep their picture-mode alignment (top), so the labels are
+   moved down to the middle of the 38px button row */
+#nav-bar[mode="text"] :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-text {
+  margin: 16px 6px 0 !important;
 }
 
 #nav-bar #back-button {

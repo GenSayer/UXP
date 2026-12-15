@@ -9,9 +9,9 @@
 <!ENTITY doNothing.accesskey            "D">
 <!ENTITY openProgressDialog.label       "Open a progress dialog">
 <!ENTITY openProgressDialog.accesskey   "O">
-<!ENTITY openDM.label                   "Open the download manager">
+<!ENTITY openDM.label                   "Open the Download Manager">
 <!ENTITY openDM.accesskey               "m">
-<!ENTITY flashWhenOpen.label            "Just flash the download manager if it is already open">
+<!ENTITY flashWhenOpen.label            "Leave it in the background if it is already open">
 <!ENTITY flashWhenOpen.accesskey        "f">
 
 <!ENTITY downloadLocation.label         "When saving a file">
@@ -32,7 +32,9 @@
 <!ENTITY finishedBehavior.label         "When a download completes">
 <!ENTITY playSound.label                "Play a sound">
 <!ENTITY playSound.accesskey            "P">
-<!ENTITY showAlert.label                "Show an alert">
+<!ENTITY showAlert.label                "Show an alert when downloads finish">
+<!ENTITY closeWhenDone.label            "Close it when all downloads are finished">
+<!ENTITY closeWhenDone.accesskey        "l">
 <!ENTITY showAlert.accesskey            "S">
 <!ENTITY browse.label                   "Browse…">
 <!ENTITY browse.accesskey               "B">

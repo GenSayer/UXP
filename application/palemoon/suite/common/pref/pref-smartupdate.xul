@@ -30,9 +30,6 @@
       <preference id="extensions.update.autoUpdateDefault"
                   name="extensions.update.autoUpdateDefault"
                   type="bool"/>
-      <preference id="extensions.getAddons.cache.enabled"
-                  name="extensions.getAddons.cache.enabled"
-                  type="bool"/>
       <preference id="app.update.enabled"
                   name="app.update.enabled"
                   type="bool"
@@ -60,7 +57,7 @@
           <label id="allowedSitesLink"
                  class="text-link"
                  value="&allowedSitesLink.label;"
-                 onclick="toDataManager('|permissions');"/>
+                 onclick="DarksidePrefs.openPermissions('install');"/>
         </hbox>
         <hbox class="indent">
            <checkbox id="addOnsUpdatesEnabled"
@@ -89,14 +86,10 @@
                     preference="extensions.update.autoUpdateDefault"/>
         </hbox>
         <hbox align="center">
-          <checkbox id="enablePersonalized"
-                    flex="1"
-                    label="&enablePersonalized.label;"
-                    accesskey="&enablePersonalized.accesskey;"
-                    preference="extensions.getAddons.cache.enabled"/>
+          <spacer flex="1"/>
           <label id="addonManagerLink"
                  class="text-link"
-                 onclick="toEM('addons://list/extension');"
+                 onclick="DarksidePrefs.openAddons('addons://list/extension');"
                  value="&addonManagerLink.label;"/>
         </hbox>
     </groupbox>

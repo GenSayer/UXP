@@ -15,7 +15,6 @@ function Startup()
                         .getService(Components.interfaces.nsIApplicationUpdateService);
     gCanCheckForUpdates = aus.canCheckForUpdates;
 
-    UpdateAddonsItems();
     UpdateAppItems();
   }
   else
@@ -23,6 +22,7 @@ function Startup()
     var appGroupBox = document.getElementById("appUpdatesGroupBox");
     appGroupBox.hidden = true;
   }
+  UpdateAddonsItems();
 }
 
 /*

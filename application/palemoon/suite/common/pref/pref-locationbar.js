@@ -4,7 +4,7 @@
 
 function Startup()
 {
-  // On systems that has the file view component, autoFill and showPopup will
+  // On systems that has the file view component, autoFill will
   // return results from local browsing "history", even if autocomplete.enabled
   // is turned off, so we'll need to remove the dependent look in the ui.
 
@@ -13,7 +13,6 @@ function Startup()
     // We indent the checkboxes with the class attribute set to "indent", so
     // just remove the attribute.
     document.getElementById("autoFill").removeAttribute("class");
-    document.getElementById("showPopup").removeAttribute("class");
   }
 
   updateDependent();
@@ -29,11 +28,10 @@ function updateDependent()
   EnableElementById("matchBehavior", autoCompleteEnabled);
 
   // If autoFill has a class attribute, we don't have the file view component.
-  // We then need to update autoFill and showPopup.
+  // We then need to update autoFill.
   if (document.getElementById("autoFill").hasAttribute("class"))
   {
     EnableElementById("autoFill", autoCompleteEnabled);
-    EnableElementById("showPopup", autoCompleteEnabled);
   }
 
   // We need to update autocomplete.enabled as the backend still respects it.

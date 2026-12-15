@@ -101,6 +101,18 @@ function InitLanguageMenu() {
       defaultItem = item;
   }
 
+  // Darkside: with no dictionary picked, the spell checker uses the one
+  // for the user interface language, or else the first one.
+  if (!defaultItem && count) {
+    let locale = Services.prefs.getCharPref("general.useragent.locale", "en-US");
+    let items = languageMenuList.menupopup.childNodes;
+    for (let i = 0; i < count && !defaultItem; i++) {
+      if (items[i].value == locale)
+        defaultItem = items[i];
+    }
+    defaultItem = defaultItem || items[0];
+  }
+
   // Now make sure the correct item in the menu list is selected.
   if (defaultItem) {
     languageMenuList.selectedItem = defaultItem;

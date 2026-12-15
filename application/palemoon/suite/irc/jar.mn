@@ -12,6 +12,8 @@ browser.jar:
 % overlay chrome://communicator/content/tasksOverlay.xul chrome://ambassador/content/ambassadorOverlay.xul
 % overlay chrome://ambassador/content/ambassador.xul chrome://communicator/content/utilityOverlay.xul
 % overlay chrome://ambassador/content/ambassador.xul chrome://communicator/content/tasksOverlay.xul
+% overlay chrome://communicator/content/pref/preferences.xul chrome://ambassador/content/prefsOverlay.xul
+% overlay chrome://communicator/content/pref/pref-appearance.xul chrome://ambassador/content/prefsOverlay.xul
 	content/ambassador/lib/js/utils.js                              (js/lib/utils.js)
 	content/ambassador/lib/js/events.js                             (js/lib/events.js)
 	content/ambassador/lib/js/connection-xpcom.js                   (js/lib/connection-xpcom.js)
@@ -30,6 +32,8 @@ browser.jar:
 	content/ambassador/lib/js/json-serializer.js                    (js/lib/json-serializer.js)
 	content/ambassador/lib/xul/munger.js                            (xul/lib/munger.js)
 	content/ambassador/lib/xul/tree-utils.js                        (xul/lib/tree-utils.js)
+	content/ambassador/prefsOverlay.xul                             (xul/content/prefsOverlay.xul)
+	content/ambassador/pref-irc-toolkit.xul                         (xul/content/pref-irc-toolkit.xul)
 	content/ambassador/ambassador.xul                               (xul/content/ambassador.xul)
 	content/ambassador/scripts.xul                                  (xul/content/scripts.xul)
 	content/ambassador/menus.xul                                    (xul/content/menus.xul)

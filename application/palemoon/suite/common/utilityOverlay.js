@@ -243,8 +243,11 @@ function goPreferences(paneID)
 {
   //check for an existing pref window and focus it; it's not application modal
   var lastPrefWindow = Services.wm.getMostRecentWindow("mozilla:preferences");
-  if (lastPrefWindow)
+  if (lastPrefWindow) {
     lastPrefWindow.focus();
+    if (paneID)
+      lastPrefWindow.DarksidePrefs.selectPane(paneID);
+  }
   else
     openDialog("chrome://communicator/content/pref/preferences.xul",
                "PrefWindow", "non-private,chrome,titlebar,dialog=no,resizable",

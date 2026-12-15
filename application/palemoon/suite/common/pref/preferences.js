@@ -91,3 +91,85 @@ function PlaySound(aValue, aMail)
   else
     sound.beep();
 }
+
+// Darkside: the managers the panes open. SeaMonkey's Data Manager is not
+// part of Darkside, so cookies, passwords and site permissions use the
+// Navigator's (Pale Moon's) dialogs.
+var DarksidePrefs = {
+  // [block, session, allow] buttons, then title and intro strings
+  PERMISSIONS: {
+    "cookie":      [true,  true,  true,  "cookiepermissionstitle",
+                    "cookiepermissionstext"],
+    "image":       [true,  false, true,  "imagepermissionstitle",
+                    "imagepermissionstext"],
+    "popup":       [false, false, true,  "popuppermissionstitle",
+                    "popuppermissionstext"],
+    "install":     [false, false, true,  "addons_permissions_title",
+                    "addonspermissionstext"],
+    "offline-app": [false, false, false, "offlinepermissionstitle",
+                    "offlinepermissionstext"],
+    "login-saving": [true, false, false, "savedLoginsExceptions_title",
+                     "savedLoginsExceptions_desc"]
+  },
+
+  _getString: function(aName) {
+    try {
+      return document.getElementById("bundlePreferences").getString(aName);
+    } catch (e) {
+      return document.getElementById("bundle_prefutilities").getString(aName);
+    }
+  },
+
+  openPermissions: function(aType) {
+    var spec = this.PERMISSIONS[aType];
+    var params = {
+      blockVisible: spec[0],
+      sessionVisible: spec[1],
+      allowVisible: spec[2],
+      prefilledHost: "",
+      permissionType: aType,
+      windowTitle: this._getString(spec[3]),
+      introText: this._getString(spec[4])
+    };
+    if (aType == "offline-app")
+      params.manageCapability = Components.interfaces.nsIPermissionManager.DENY_ACTION;
+    if (aType == "login-saving")
+      params.hideStatusColumn = true;
+    document.documentElement.openWindow("Browser:Permissions",
+                                        "chrome://browser/content/preferences/permissions.xul",
+                                        "resizable", params);
+  },
+
+  openCookies: function() {
+    document.documentElement.openWindow("Browser:Cookies",
+                                        "chrome://browser/content/preferences/cookies.xul",
+                                        "resizable", null);
+  },
+
+  openPasswords: function() {
+    document.documentElement.openWindow("Toolkit:PasswordManager",
+                                        "chrome://passwordmgr/content/passwordManager.xul",
+                                        "resizable", null);
+  },
+
+  openAddons: function(aView) {
+    var win = Services.wm.getMostRecentWindow("navigator:browser");
+    if (win) {
+      win.BrowserOpenAddonsMgr(aView);
+      win.focus();
+    } else {
+      openDialog("chrome://browser/content/browser.xul", "_blank",
+                 "chrome,all,dialog=no", "about:addons");
+    }
+  },
+
+  // Shows a pane by id, for a window that is already open.
+  selectPane: function(aPaneID) {
+    var pane = aPaneID && document.getElementById(aPaneID);
+    if (!pane || pane.localName != "prefpane")
+      return;
+    var prefwindow = document.documentElement;
+    prefwindow.showPane(pane);
+    prefwindow.syncTreeWithPane(pane, true);
+  }
+};

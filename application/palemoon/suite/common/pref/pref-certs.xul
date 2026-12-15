@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: Privacy & Security > Certificates, as in Mozilla 1.4. -->
+
+<!DOCTYPE overlay [
+<!ENTITY % brandDTD SYSTEM "chrome://branding/locale/brand.dtd">
+%brandDTD;
+<!ENTITY % paneDTD SYSTEM "chrome://communicator/locale/pref/pref-certs.dtd">
+%paneDTD;
+]>
+
+<overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
+  <prefpane id="certs_pane"
+            label="&pref.certs.title;">
+    <preferences id="certs_preferences">
+      <preference id="security.disable_button.openCertManager"
+                  name="security.disable_button.openCertManager"
+                  type="bool"/>
+      <preference id="security.disable_button.openDeviceManager"
+                  name="security.disable_button.openDeviceManager"
+                  type="bool"/>
+    </preferences>
+
+    <groupbox>
+      <caption label="&managecerts.caption;"/>
+      <description>&managecerts.text;</description>
+      <hbox pack="end">
+        <button id="openCertManagerButton"
+                label="&managecerts.button;"
+                accesskey="&managecerts.accesskey;"
+                preference="security.disable_button.openCertManager"
+                oncommand="document.documentElement.openWindow('mozilla:certmanager',
+                             'chrome://pippki/content/certManager.xul', '', null);"/>
+      </hbox>
+    </groupbox>
+
+    <groupbox>
+      <caption label="&managedevices.caption;"/>
+      <description>&managedevices.text;</description>
+      <hbox pack="end">
+        <button id="openDeviceManagerButton"
+                label="&managedevices.button;"
+                accesskey="&managedevices.accesskey;"
+                preference="security.disable_button.openDeviceManager"
+                oncommand="document.documentElement.openWindow('mozilla:devicemanager',
+                             'chrome://pippki/content/device_manager.xul', '', null);"/>
+      </hbox>
+    </groupbox>
+  </prefpane>
+</overlay>

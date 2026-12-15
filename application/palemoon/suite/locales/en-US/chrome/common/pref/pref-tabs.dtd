@@ -14,16 +14,15 @@
 <!ENTITY relatedAfterCurrent.label "Open related tabs after current tab">
 <!ENTITY relatedAfterCurrent.accesskey "O">
 
-<!ENTITY loadGroup.label "When opening a bookmark group">
-<!ENTITY loadGroupAppend.label "Add tabs">
-<!ENTITY loadGroupAppend.accesskey "A">
-<!ENTITY loadGroupReplace.label "Replace existing tabs">
-<!ENTITY loadGroupReplace.accesskey "R">
+<!ENTITY restoreOnDemand.label "Don't load restored tabs until they are selected">
+<!ENTITY restoreOnDemand.accesskey "D">
+
+<!ENTITY closingTabs.label "Closing Tabs">
+<!ENTITY warnOnCloseOther.label "Warn me when closing other tabs">
+<!ENTITY warnOnCloseOther.accesskey "t">
+<!ENTITY closeWindowWithLastTab.label "Close the window when closing the last tab">
+<!ENTITY closeWindowWithLastTab.accesskey "C">
 
 <!ENTITY openTabs.label "Open tabs instead of windows for">
-
-<!ENTITY openManagers.label "Open in a new tab instead of a stand-alone window">
-<!ENTITY openDataManager.label "Data Manager">
-<!ENTITY openDataManager.accesskey "D">
-<!ENTITY openAddOnsManager.label "Add-ons Manager">
-<!ENTITY openAddOnsManager.accesskey "n">
+<!ENTITY bookmarksBackground.label "Open bookmarks in background tabs">
+<!ENTITY bookmarksBackground.accesskey "b">

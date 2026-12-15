@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: Privacy & Security > SSL, as in Mozilla 1.4. -->
+
+<!DOCTYPE overlay [
+<!ENTITY % brandDTD SYSTEM "chrome://branding/locale/brand.dtd">
+%brandDTD;
+<!ENTITY % paneDTD SYSTEM "chrome://communicator/locale/pref/pref-ssl.dtd">
+%paneDTD;
+]>
+
+<overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
+  <prefpane id="ssl_pane"
+            label="&pref.ssltls.title;"
+            script="chrome://communicator/content/pref/pref-ssl.js">
+    <preferences id="ssl_preferences">
+      <preference id="security.tls.version.min"
+                  name="security.tls.version.min"
+                  type="int"/>
+      <preference id="security.tls.version.max"
+                  name="security.tls.version.max"
+                  type="int"/>
+      <preference id="security.mixed_content.block_active_content"
+                  name="security.mixed_content.block_active_content"
+                  type="bool"/>
+      <preference id="security.mixed_content.block_display_content"
+                  name="security.mixed_content.block_display_content"
+                  type="bool"/>
+      <preference id="security.default_personal_cert"
+                  name="security.default_personal_cert"
+                  type="string"/>
+    </preferences>
+
+    <groupbox>
+      <caption label="&SSLTLSProtocolVersions.caption;"/>
+      <description>&limit.description;</description>
+      <hbox align="center" class="indent">
+        <label value="&limit.min.label;" control="tlsMin"/>
+        <menulist id="tlsMin" preference="security.tls.version.min"
+                  onsynctopreference="return document.getElementById('ssl_pane').CheckRange(this, true);">
+          <menupopup>
+            <menuitem value="1" label="&limit.tls10.label;"/>
+            <menuitem value="2" label="&limit.tls11.label;"/>
+            <menuitem value="3" label="&limit.tls12.label;"/>
+            <menuitem value="4" label="&limit.tls13.label;"/>
+          </menupopup>
+        </menulist>
+        <label value="&limit.max.label;" control="tlsMax"/>
+        <menulist id="tlsMax" preference="security.tls.version.max"
+                  onsynctopreference="return document.getElementById('ssl_pane').CheckRange(this, false);">
+          <menupopup>
+            <menuitem value="1" label="&limit.tls10.label;"/>
+            <menuitem value="2" label="&limit.tls11.label;"/>
+            <menuitem value="3" label="&limit.tls12.label;"/>
+            <menuitem value="4" label="&limit.tls13.label;"/>
+          </menupopup>
+        </menulist>
+      </hbox>
+    </groupbox>
+
+    <groupbox align="start">
+      <caption label="&SSLMixedContent.caption;"/>
+      <description>&mixed.description;</description>
+      <checkbox id="blockActiveContent"
+                label="&block.activecontent;"
+                accesskey="&block.activecontent.accesskey;"
+                preference="security.mixed_content.block_active_content"/>
+      <checkbox id="blockDisplayContent"
+                label="&block.displaycontent;"
+                accesskey="&block.displaycontent.accesskey;"
+                preference="security.mixed_content.block_display_content"/>
+    </groupbox>
+
+    <groupbox>
+      <caption label="&SSLClientAuthMethod.caption;"/>
+      <description>&certselect.description;</description>
+      <radiogroup id="certSelection" orient="horizontal"
+                  preference="security.default_personal_cert">
+        <radio label="&certselect.auto;" accesskey="&certselect.auto.accesskey;"
+               value="Select Automatically"/>
+        <radio label="&certselect.ask;" accesskey="&certselect.ask.accesskey;"
+               value="Ask Every Time"/>
+      </radiogroup>
+    </groupbox>
+  </prefpane>
+</overlay>

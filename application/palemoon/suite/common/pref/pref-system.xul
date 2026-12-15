@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: Advanced > System (Windows), as in Mozilla 1.4. -->
+
+<!DOCTYPE overlay [
+<!ENTITY % brandDTD SYSTEM "chrome://branding/locale/brand.dtd">
+%brandDTD;
+<!ENTITY % prefSystemDTD SYSTEM "chrome://communicator/locale/pref/pref-system.dtd">
+%prefSystemDTD;
+]>
+
+<overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
+  <prefpane id="system_pane"
+            label="&pref.system.title;"
+            script="chrome://communicator/content/pref/pref-system.js">
+    <preferences id="system_preferences">
+      <preference id="browser.shell.checkDefaultBrowser"
+                  name="browser.shell.checkDefaultBrowser"
+                  type="bool"/>
+      <preference id="pref.general.disable_button.default_browser"
+                  name="pref.general.disable_button.default_browser"
+                  type="bool"/>
+    </preferences>
+
+    <groupbox>
+      <caption label="&defaultBrowser.caption;"/>
+      <description id="defaultBrowserNo">&defaultBrowserNo.label;</description>
+      <description id="defaultBrowserYes" hidden="true">&defaultBrowserYes.label;</description>
+      <hbox pack="end">
+        <button id="setDefaultBrowser"
+                label="&setDefaultBrowser.label;"
+                accesskey="&setDefaultBrowser.accesskey;"
+                preference="pref.general.disable_button.default_browser"
+                oncommand="SetDefaultBrowser();"/>
+      </hbox>
+      <separator class="thin"/>
+      <checkbox id="checkDefaultBrowser"
+                label="&checkDefaultBrowser.label;"
+                accesskey="&checkDefaultBrowser.accesskey;"
+                preference="browser.shell.checkDefaultBrowser"/>
+    </groupbox>
+  </prefpane>
+</overlay>

@@ -2,6 +2,16 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+// Appearance > "When Darkside starts up, open" (nsBrowserContentHandler.js)
+pref("general.startup.browser", true);
+pref("general.startup.mail", false);
+pref("general.startup.addressbook", false);
+pref("general.startup.editor", false);
+pref("general.startup.chat", false);
+
+// Scripts & Plugins shows plugins as enabled only when this is set
+pref("plugin.disable", false);
+
 // Suite-level mail prefs that SeaMonkey/iceape sets on top of the
 // platform's mailnews.js.
 pref("offline.startup_state", 0);
@@ -12,9 +22,6 @@ pref("mailnews.ui.deleteMarksRead", true);
 
 // SeaMonkey browser prefs that the suite's shared code (tabmail, toolbars,
 // tasks overlay) reads; Darkside's own browser does not use them.
-pref("general.startup.browser", true);
-pref("general.startup.mail", false);
-pref("general.startup.addressbook", false);
 pref("browser.findbar.enabled", true);
 pref("browser.tabs.opentabfor.doubleclick", false);
 pref("browser.tabs.opentabfor.urlbar", true);

@@ -3,7 +3,12 @@
    - License, v. 2.0. If a copy of the MPL was not distributed with this
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 
-<!DOCTYPE overlay SYSTEM "chrome://communicator/locale/pref/pref-http.dtd">
+<!DOCTYPE overlay [
+<!ENTITY % brandDTD SYSTEM "chrome://branding/locale/brand.dtd">
+%brandDTD;
+<!ENTITY % prefHttpDTD SYSTEM "chrome://communicator/locale/pref/pref-http.dtd">
+%prefHttpDTD;
+]>
 <overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
   <prefpane id="http_pane"
             label="&pref.http.title;"
@@ -24,12 +29,9 @@
       <preference id="network.http.proxy.pipelining"
                   name="network.http.proxy.pipelining"
                   type="bool"/>
-      <preference id="general.useragent.compatMode.firefox"
-                  name="general.useragent.compatMode.firefox"
-                  type="bool"/>
-      <preference id="calendar.useragent.extra"
-                  name="calendar.useragent.extra"
-                  type="string"/>
+      <preference id="general.useragent.compatMode"
+                  name="general.useragent.compatMode"
+                  type="int"/>
     </preferences>
 
     <description>&prefPara;</description>
@@ -86,15 +88,18 @@
 
     <groupbox>
       <caption label="&prefUseragent.label;"/>
-      <checkbox id="uaFirefoxCompat"
-                label="&prefFirefoxCompat.label;"
-                accesskey="&prefFirefoxCompat.accesskey;"
-                preference="general.useragent.compatMode.firefox"/>
-      <checkbox id="uaLightningShow"
-                hidden="true"
-                label="&prefLightningShow.label;"
-                accesskey="&prefLightningShow.accesskey;"
-                oncommand="OnLightningChanged(this.checked);"/>
+      <hbox align="center">
+        <label value="&prefUACompat.label;"
+               accesskey="&prefUACompat.accesskey;"
+               control="uaCompat"/>
+        <menulist id="uaCompat" preference="general.useragent.compatMode">
+          <menupopup>
+            <menuitem value="0" label="&prefUACompatNative.label;"/>
+            <menuitem value="1" label="&prefUACompatGecko.label;"/>
+            <menuitem value="2" label="&prefUACompatFirefox.label;"/>
+          </menupopup>
+        </menulist>
+      </hbox>
     </groupbox>
 
     <description>&prefCompatWarning;</description>

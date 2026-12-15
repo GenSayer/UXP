@@ -18,8 +18,7 @@
   <script type="application/javascript"
           src="chrome://communicator/content/pref/preferences.js"/>
 
-  <prefpane helpTopic="nav-prefs-advanced-proxy-advanced"
-            helpURI="chrome://communicator/locale/help/suitehelp.rdf">
+  <prefpane>
     <preferences>
       <preference id="network.proxy.http"
                   name="network.proxy.http"

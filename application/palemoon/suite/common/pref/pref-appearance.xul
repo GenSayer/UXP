@@ -69,7 +69,7 @@
 
       <menulist id="switchLocales"
                 preference="general.useragent.locale"
-                onsyncfrompreference="return document.getElementById('appearance_pane').SelectLocale(this);"/>
+                onsyncfrompreference="var pane = document.getElementById('appearance_pane'); return 'SelectLocale' in pane ? pane.SelectLocale(this) : undefined;"/>
 
       <description>&restartOnLangChange.label;</description>
     </groupbox>

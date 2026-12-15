@@ -35,19 +35,16 @@
               insertbefore="securityItem"
               label="&compose.label;"
               prefpane="composer_pane"
-              url="chrome://editor/content/pref-composer.xul"
-              helpTopic="composer_prefs_general">
+              url="chrome://editor/content/pref-composer.xul">
       <treechildren id="composerChildren">
         <treeitem id="editingItem"
                   label="&editing.label;"
                   prefpane="editing_pane"
-                  url="chrome://editor/content/pref-editing.xul"
-                  helpTopic="composer_prefs_newpage"/>
+                  url="chrome://editor/content/pref-editing.xul"/>
         <treeitem id="toolbarsItem"
                   label="&toolbars.label;"
                   prefpane="toolbars_pane"
-                  url="chrome://editor/content/pref-toolbars.xul"
-                  helpTopic="composer_prefs_toolbars"/>
+                  url="chrome://editor/content/pref-toolbars.xul"/>
       </treechildren>
     </treeitem>
   </treechildren>

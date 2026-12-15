@@ -1,0 +1,14 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!ENTITY pref.themes.title     "Themes">
+<!ENTITY themesIntro.label     "Themes change the appearance of &brandShortName;. Select a theme:">
+<!ENTITY restartNote.label     "The new theme will be applied when you restart &brandShortName;.">
+<!ENTITY getThemes.label       "Get New Themes">
+<!ENTITY uninstall.label       "Uninstall Theme">
+<!ENTITY uninstall.accesskey   "U">
+<!ENTITY restart.title         "Apply Theme">
+<!ENTITY restart.text          "The new theme will be applied when you restart &brandShortName;.">
+<!ENTITY restart.now           "Restart Now">
+<!ENTITY restart.later         "Later">

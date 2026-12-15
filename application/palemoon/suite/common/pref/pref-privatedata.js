@@ -1,40 +1,33 @@
-/* -*- Mode: Java; tab-width: 2; indent-tabs-mode: nil; c-basic-offset: 2 -*- */
 /* This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+// Darkside: Navigator's sanitizer (privacy.clearOnShutdown.* and the
+// Clear Recent History dialog), which does the actual clearing.
+
 function Startup()
 {
-  updateClearNowButtonLabel();
+  UpdateShutdownItems();
 }
 
-/**
- * Sets the label of the "Clear Now..." button according to the
- * privacy.sanitize.promptOnSanitize preference. Read valueFromPreferences to
- * only change the button when the underlying pref changes, since in the case
- * of instantApply=false, the call to clearPrivateDataNow would result in the
- * dialog appearing when the user just unchecked the "Ask me" checkbox.
- */
-function updateClearNowButtonLabel()
+function UpdateShutdownItems()
 {
-  var pref = document.getElementById("privacy.sanitize.promptOnSanitize");
-  var clearNowButton = document.getElementById("clearDataNow");
-
-  if (pref.valueFromPreferences)
-    clearNowButton.label = clearNowButton.getAttribute("labelDialog"); // "Clear Now..."
-  else
-    clearNowButton.label = clearNowButton.getAttribute("labelSilent"); // "Clear Now"
+  var enabled = document.getElementById("privacy.sanitize.sanitizeOnShutdown").value;
+  var boxes = document.getElementById("shutdownItems")
+                      .getElementsByTagName("checkbox");
+  for (let box of boxes)
+    EnableElement(box, enabled, false);
 }
 
-/**
- * Either displays a dialog from which individual parts of private data may be
- * cleared, or automatically clears private data according to current
- * CPD settings.  The former happens if privacy.sanitize.promptOnSanitize is
- * true, and the latter happens otherwise.
- */
+// "Browsing & Download History" covers both, as in Navigator's dialog.
+function SyncDownloads(aValue)
+{
+  document.getElementById("privacy.clearOnShutdown.downloads").value = aValue;
+}
+
 function clearPrivateDataNow()
 {
-  Components.classes["@mozilla.org/suite/suiteglue;1"]
-            .getService(Components.interfaces.nsISuiteGlue)
+  Components.classes["@mozilla.org/browser/browserglue;1"]
+            .getService(Components.interfaces.nsIBrowserGlue)
             .sanitize(window);
 }

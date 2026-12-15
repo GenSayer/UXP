@@ -7,9 +7,11 @@
 <!ENTITY SSLMixedContent.caption            "Mixed Content">
 <!ENTITY SSLClientAuthMethod.caption        "Client Certificate Selection">
 
-<!ENTITY pref.ssltls.title                  "Transport Layer Security (SSL/TLS)">
-<!ENTITY limit.description                  "You can restrict which encryption protocols to use for secure connections. Choose a single version or a contiguous range of versions.">
+<!ENTITY pref.ssltls.title                  "SSL">
+<!ENTITY limit.description                  "You can restrict which encryption protocols to use for secure connections. Choose the lowest and highest versions to use.">
 <!ENTITY limit.enable.label                 "Enable:">
+<!ENTITY limit.min.label                    "Lowest:">
+<!ENTITY limit.max.label                    "Highest:">
 <!ENTITY limit.tls10.label                  "TLS 1.0">
 <!ENTITY limit.tls10.accesskey              "T">
 <!ENTITY limit.tls11.label                  "TLS 1.1">

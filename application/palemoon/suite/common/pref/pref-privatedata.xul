@@ -9,106 +9,113 @@
 %brandDTD;
 <!ENTITY % prefPrivateDataDTD SYSTEM "chrome://communicator/locale/pref/pref-privatedata.dtd">
 %prefPrivateDataDTD;
-<!ENTITY % prefSanitizeDTD SYSTEM "chrome://communicator/locale/sanitize.dtd">
-%prefSanitizeDTD;
+<!ENTITY % browserSanitizeDTD SYSTEM "chrome://browser/locale/sanitize.dtd">
+%browserSanitizeDTD;
 ]>
 
 <overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
   <prefpane id="privatedata_pane" label="&pref.privatedata.title;"
             script="chrome://communicator/content/pref/pref-privatedata.js">
     <preferences id="privatedata_preferences">
-      <!-- Clear Private Data -->
       <preference id="privacy.sanitize.sanitizeOnShutdown"
                   name="privacy.sanitize.sanitizeOnShutdown"
-                  type="bool"/>
-      <preference id="privacy.sanitize.promptOnSanitize"
-                  name="privacy.sanitize.promptOnSanitize"
                   type="bool"
-                  onchange="updateClearNowButtonLabel();"/>
-
-      <preference id="privacy.item.history"
-                  name="privacy.item.history"
+                  onchange="UpdateShutdownItems();"/>
+      <preference id="privacy.clearOnShutdown.history"
+                  name="privacy.clearOnShutdown.history"
+                  type="bool" onchange="SyncDownloads(this.value);"/>
+      <preference id="privacy.clearOnShutdown.cookies"
+                  name="privacy.clearOnShutdown.cookies"
                   type="bool"/>
-      <preference id="privacy.item.urlbar"
-                  name="privacy.item.urlbar"
+      <preference id="privacy.clearOnShutdown.formdata"
+                  name="privacy.clearOnShutdown.formdata"
                   type="bool"/>
-      <preference id="privacy.item.formdata"
-                  name="privacy.item.formdata"
+      <preference id="privacy.clearOnShutdown.cache"
+                  name="privacy.clearOnShutdown.cache"
                   type="bool"/>
-      <preference id="privacy.item.passwords"
-                  name="privacy.item.passwords"
+      <preference id="privacy.clearOnShutdown.passwords"
+                  name="privacy.clearOnShutdown.passwords"
                   type="bool"/>
-      <preference id="privacy.item.downloads"
-                  name="privacy.item.downloads"
+      <preference id="privacy.clearOnShutdown.sessions"
+                  name="privacy.clearOnShutdown.sessions"
                   type="bool"/>
-      <preference id="privacy.item.cookies"
-                  name="privacy.item.cookies"
+      <preference id="privacy.clearOnShutdown.offlineApps"
+                  name="privacy.clearOnShutdown.offlineApps"
                   type="bool"/>
-      <preference id="privacy.item.cache"
-                  name="privacy.item.cache"
+      <preference id="privacy.clearOnShutdown.siteSettings"
+                  name="privacy.clearOnShutdown.siteSettings"
                   type="bool"/>
-      <preference id="privacy.item.offlineApps"
-                  name="privacy.item.offlineApps"
+      <preference id="privacy.clearOnShutdown.connectivityData"
+                  name="privacy.clearOnShutdown.connectivityData"
                   type="bool"/>
-      <preference id="privacy.item.sessions"
-                  name="privacy.item.sessions"
+      <preference id="privacy.clearOnShutdown.downloads"
+                  name="privacy.clearOnShutdown.downloads"
                   type="bool"/>
     </preferences>
 
-    <!-- Clear Private Data -->
     <groupbox id="clearPrivateDataGroup">
       <caption label="&clearPrivateData.label;"/>
-
-      <hbox id="clearDataBox" align="center">
-        <checkbox id="alwaysClear" flex="1"
-                  preference="privacy.sanitize.sanitizeOnShutdown"
-                  label="&alwaysClear.label;"
-                  accesskey="&alwaysClear.accesskey;"/>
-      </hbox>
-      <hbox id="askClearBox">
-        <checkbox id="askBeforeClear" flex="1"
-                  preference="privacy.sanitize.promptOnSanitize"
-                  label="&askBeforeClear.label;"
-                  accesskey="&askBeforeClear.accesskey;"/>
-        <button id="clearDataNow" icon="clear"
-                labelDialog="&clearDataDialog.label;"
-                labelSilent="&clearDataSilent.label;"
+      <description>&clearNowDesc.label;</description>
+      <hbox pack="end">
+        <button id="clearDataNow"
+                label="&clearDataDialog.label;"
                 accesskey="&clearDataDialog.accesskey;"
                 oncommand="clearPrivateDataNow();"/>
       </hbox>
+    </groupbox>
 
-      <separator class="thin" />
-      <description>&clearDataSettings.label;</description>
-
-      <vbox class="indent">
-        <checkbox label="&itemHistory.label;"
-                  accesskey="&itemHistory.accesskey;"
-                  preference="privacy.item.history"/>
-        <checkbox label="&itemUrlBar.label;"
-                  accesskey="&itemUrlBar.accesskey;"
-                  preference="privacy.item.urlbar"/>
-        <checkbox label="&itemDownloads.label;"
-                  accesskey="&itemDownloads.accesskey;"
-                  preference="privacy.item.downloads"/>
-        <checkbox label="&itemFormSearchHistory.label;"
-                  accesskey="&itemFormSearchHistory.accesskey;"
-                  preference="privacy.item.formdata"/>
-        <checkbox label="&itemCache.label;"
-                  accesskey="&itemCache.accesskey;"
-                  preference="privacy.item.cache"/>
-        <checkbox label="&itemCookies.label;"
-                  accesskey="&itemCookies.accesskey;"
-                  preference="privacy.item.cookies"/>
-        <checkbox label="&itemOfflineApps.label;"
-                  accesskey="&itemOfflineApps.accesskey;"
-                  preference="privacy.item.offlineApps"/>
-        <checkbox label="&itemPasswords.label;"
-                  accesskey="&itemPasswords.accesskey;"
-                  preference="privacy.item.passwords"/>
-        <checkbox label="&itemSessions.label;"
-                  accesskey="&itemSessions.accesskey;"
-                  preference="privacy.item.sessions"/>
-      </vbox>
+    <groupbox id="clearOnShutdownGroup">
+      <caption label="&clearOnShutdown.label;"/>
+      <checkbox id="alwaysClear"
+                preference="privacy.sanitize.sanitizeOnShutdown"
+                label="&alwaysClear.label;"
+                accesskey="&alwaysClear.accesskey;"/>
+      <description class="indent">&clearDataSettings.label;</description>
+      <grid id="shutdownItems" class="indent">
+        <columns>
+          <column flex="1"/>
+          <column flex="1"/>
+        </columns>
+        <rows>
+          <row>
+            <checkbox label="&itemHistoryAndDownloads.label;"
+                      accesskey="&itemHistoryAndDownloads.accesskey;"
+                      preference="privacy.clearOnShutdown.history"/>
+            <checkbox label="&itemCookies.label;"
+                      accesskey="&itemCookies.accesskey;"
+                      preference="privacy.clearOnShutdown.cookies"/>
+          </row>
+          <row>
+            <checkbox label="&itemFormSearchHistory.label;"
+                      accesskey="&itemFormSearchHistory.accesskey;"
+                      preference="privacy.clearOnShutdown.formdata"/>
+            <checkbox label="&itemCache.label;"
+                      accesskey="&itemCache.accesskey;"
+                      preference="privacy.clearOnShutdown.cache"/>
+          </row>
+          <row>
+            <checkbox label="&itemPasswords.label;"
+                      accesskey="&itemPasswords.accesskey;"
+                      preference="privacy.clearOnShutdown.passwords"/>
+            <checkbox label="&itemActiveLogins.label;"
+                      accesskey="&itemActiveLogins.accesskey;"
+                      preference="privacy.clearOnShutdown.sessions"/>
+          </row>
+          <row>
+            <checkbox label="&itemOfflineApps.label;"
+                      accesskey="&itemOfflineApps.accesskey;"
+                      preference="privacy.clearOnShutdown.offlineApps"/>
+            <checkbox label="&itemSitePreferences.label;"
+                      accesskey="&itemSitePreferences.accesskey;"
+                      preference="privacy.clearOnShutdown.siteSettings"/>
+          </row>
+          <row>
+            <checkbox label="&itemConnectivityData.label;"
+                      accesskey="&itemConnectivityData.accesskey;"
+                      preference="privacy.clearOnShutdown.connectivityData"/>
+          </row>
+        </rows>
+      </grid>
     </groupbox>
   </prefpane>
 </overlay>

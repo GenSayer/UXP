@@ -9,8 +9,8 @@
 <!ENTITY popupBlock.label               "Block unrequested popup windows">
 <!ENTITY popupBlock.accesskey           "B">
 
-<!ENTITY viewPermissions.label          "Manage Permissions">
-<!ENTITY viewPermissions.accesskey      "M">
+<!ENTITY viewPermissions.label          "Allowed Sites…">
+<!ENTITY viewPermissions.accesskey      "A">
 
 <!ENTITY whenBlock.description          "When a popup window has been blocked:">
 <!ENTITY playSound.label                "Play a sound:">
@@ -31,5 +31,5 @@
 <!ENTITY displayNotification.label      "Display a notification bar at the top of the content area">
 <!ENTITY displayNotification.accesskey  "N">
 
-<!ENTITY popupNote.description          "Note: Blocking all popups may prevent important features of some websites from working, such as login windows for banks and shopping websites. For details of how to allow specific websites to use popups while blocking all others, click Help. Even if blocked, websites may use other methods to show popups.">
+<!ENTITY popupNote.description          "Note: Blocking all popups may prevent important features of some websites from working, such as login windows for banks and shopping websites. To let a website open popups while blocking all others, add it to Allowed Sites. Even if blocked, websites may use other methods to show popups.">
 

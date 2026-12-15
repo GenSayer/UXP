@@ -24,8 +24,8 @@
       <preference id="browser.link.open_newwindow.restriction"
                   name="browser.link.open_newwindow.restriction"
                   type="int"/>
-      <preference id="browser.link.open_external"
-                  name="browser.link.open_external"
+      <preference id="browser.link.open_newwindow.override.external"
+                  name="browser.link.open_newwindow.override.external"
                   type="int"/>
     </preferences>
 
@@ -67,7 +67,8 @@
       <description>&externalDescription.label;</description>
       <radiogroup id="externalGroup"
                   class="indent"
-                  preference="browser.link.open_external">
+                  preference="browser.link.open_newwindow.override.external"
+                  onsyncfrompreference="var pane = document.getElementById('links_pane'); return 'ReadExternal' in pane ? pane.ReadExternal() : undefined;">
         <radio value="1"
                label="&openCurrent.label;"
                accesskey="&externalGroupCurrent.accesskey;"/>

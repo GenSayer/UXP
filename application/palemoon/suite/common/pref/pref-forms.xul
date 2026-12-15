@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: Privacy & Security > Forms, as in Mozilla 1.4. -->
+
+<!DOCTYPE overlay [
+<!ENTITY % brandDTD SYSTEM "chrome://branding/locale/brand.dtd">
+%brandDTD;
+<!ENTITY % prefFormsDTD SYSTEM "chrome://communicator/locale/pref/pref-forms.dtd">
+%prefFormsDTD;
+]>
+
+<overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
+  <prefpane id="forms_pane"
+            label="&pref.forms.title;">
+    <preferences id="forms_preferences">
+      <preference id="browser.formfill.enable"
+                  name="browser.formfill.enable"
+                  type="bool"
+                  onchange="EnableElementById('formfillDay', this.value, false);"/>
+      <preference id="browser.formfill.expire_days"
+                  name="browser.formfill.expire_days"
+                  type="int"/>
+      <preference id="signon.autofillForms"
+                  name="signon.autofillForms"
+                  type="bool"/>
+    </preferences>
+
+    <groupbox>
+      <caption label="&formsHeader.caption;"/>
+      <description>&formsDescription.label;</description>
+      <checkbox id="formfillEnable"
+                label="&enableFormfill.label;"
+                accesskey="&enableFormfill.accesskey;"
+                preference="browser.formfill.enable"/>
+      <hbox align="center" class="indent">
+        <label value="&formfillExpire.label;"
+               accesskey="&formfillExpire.accesskey;"
+               control="formfillDay"/>
+        <textbox id="formfillDay"
+                 type="number"
+                 min="1"
+                 size="4"
+                 preference="browser.formfill.expire_days"
+                 onsyncfrompreference="EnableElement(this, document.getElementById('browser.formfill.enable').value, false);"/>
+        <label value="&formfillDays.label;"/>
+      </hbox>
+      <separator class="thin"/>
+      <checkbox id="signonAutofill"
+                label="&autofillLogins.label;"
+                accesskey="&autofillLogins.accesskey;"
+                preference="signon.autofillForms"/>
+    </groupbox>
+  </prefpane>
+</overlay>

@@ -22,6 +22,18 @@ const nsIFilePicker = Components.interfaces.nsIFilePicker;
 const nsIMIMEInfo = Components.interfaces.nsIMIMEInfo;
 const nsIPropertyBag = Components.interfaces.nsIPropertyBag;
 
+// Darkside: true for links that open in Darkside itself (mail and news
+// links in Mail & Newsgroups, irc links in ChatZilla).
+function IsHandledInternally(aScheme)
+{
+  try {
+    return !(Services.io.getProtocolHandler(aScheme) instanceof
+             Components.interfaces.nsIExternalProtocolHandler);
+  } catch (e) {
+    return false;
+  }
+}
+
 // global services
 var handlerSvc = Components.classes["@mozilla.org/uriloader/handler-service;1"]
                            .getService(Components.interfaces.nsIHandlerService);
@@ -1080,6 +1092,13 @@ var gApplicationsPane = {
 
       // Hide types handled only by plugins if so prefed.
       if (handlerInfo.handledOnlyByPlugin && !showPlugins)
+        continue;
+
+      // Darkside: links that Darkside handles itself (mail and news links
+      // in Mail & Newsgroups, irc links in ChatZilla) do not go to a helper
+      // application, so they are not listed.
+      if (!(handlerInfo.wrappedHandlerInfo instanceof nsIMIMEInfo) &&
+          IsHandledInternally(type))
         continue;
 
       // We couldn't find any reason to exclude the type, so include it.

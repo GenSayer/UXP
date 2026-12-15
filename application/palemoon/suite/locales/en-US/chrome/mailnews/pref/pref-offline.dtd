@@ -5,7 +5,7 @@
 <!-- extracted from content/pref-offline.xul -->
 
 <!--LOCALIZATION NOTE : FILE The 'Offline' preferences dialog -->
-<!ENTITY pref.network.title               "Network &amp; Storage">
+<!ENTITY pref.network.title               "Offline &amp; Disk Space">
 <!ENTITY pref.offline.caption             "Offline">
 <!ENTITY textStartUp                      "When starting up:">
 <!ENTITY textStartUp.accesskey            "W">

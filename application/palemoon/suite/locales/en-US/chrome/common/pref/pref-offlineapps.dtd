@@ -4,7 +4,7 @@
 <!-- extracted from content/pref-offlineapps.xul -->
 
 <!--LOCALIZATION NOTE : FILE Offline Apps prefs dialog -->
-<!ENTITY pref.offlineapps.title             "Offline Web Applications">
+<!ENTITY pref.offlineapps.title             "Offline Web Content">
 <!ENTITY pref.offlineCache.caption          "Offline Web Content and User Data">
 
 <!ENTITY clearOfflineAppCache.label         "Clear">
@@ -16,7 +16,7 @@
 <!ENTITY offlineExplicit.accesskey          "O">
 <!ENTITY offlineNotifyAsk.label             "Notify me when websites want to store data for offline use">
 <!ENTITY offlineNotifyAsk.accesskey         "N">
-<!ENTITY offlineNotifyPermissions.label     "Manage Permissions">
+<!ENTITY offlineNotifyPermissions.label     "Exceptions…">
 <!ENTITY offlineNotifyPermissions.accesskey "P">
 
 <!ENTITY offlineAppsUsage.label             "The following websites are using offline storage:">

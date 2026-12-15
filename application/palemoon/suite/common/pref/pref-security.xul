@@ -12,19 +12,14 @@
 ]>
 
 <overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
-  <prefpane id="security_pane" label="&pref.security.title;"
-            script="chrome://communicator/content/pref/pref-security.js">
+  <prefpane id="security_pane" label="&pref.security.title;">
     <preferences id="security_preferences">
       <!-- User Tracking -->
       <preference id="privacy.donottrackheader.enabled"
                   name="privacy.donottrackheader.enabled"
                   type="bool"/>
-      <preference id="privacy.trackingprotection.enabled"
-                  name="privacy.trackingprotection.enabled"
-                  type="bool"
-                  onchange="SetWarnTrackEnabled(this.value);"/>
-      <preference id="privacy.warn_tracking_content"
-                  name="privacy.warn_tracking_content"
+      <preference id="privacy.GPCheader.enabled"
+                  name="privacy.GPCheader.enabled"
                   type="bool"/>
 
       <!-- Location Aware Browsing -->
@@ -42,15 +37,10 @@
                 label="&doNotTrack.label;"
                 accesskey="&doNotTrack.accesskey;"
                 preference="privacy.donottrackheader.enabled"/>
-      <checkbox id="trackProtect"
-                label="&trackProtect.label;"
-                accesskey="&trackProtect.accesskey;"
-                preference="privacy.trackingprotection.enabled"/>
-      <checkbox id="warnTrackContent"
-                class="indent"
-                label="&warnTrackContent.label;"
-                accesskey="&warnTrackContent.accesskey;"
-                preference="privacy.warn_tracking_content"/>
+      <checkbox id="sendGPC"
+                label="&sendGPC.label;"
+                accesskey="&sendGPC.accesskey;"
+                preference="privacy.GPCheader.enabled"/>
     </groupbox>
 
     <!-- Location Aware Browsing -->

@@ -1286,6 +1286,15 @@ static int32_t RoundDown(double aDouble)
 
 float nsWindow::GetDPI()
 {
+  // Darkside: Windows 9x only changes the display DPI with a restart, and
+  // each GetDC is a trip through the 16-bit thunk (this runs for every
+  // document viewer), so the answer is kept.
+  static const bool sIsWin9x = (::GetVersion() & 0x80000000) != 0;
+  static float sWin9xDPI = 0.0f;
+  if (sIsWin9x && sWin9xDPI > 0.0f) {
+    return sWin9xDPI;
+  }
+
   HDC dc = ::GetDC(mWnd);
   if (!dc)
     return 96.0f;
@@ -1297,7 +1306,11 @@ float nsWindow::GetDPI()
     // Something's broken
     return 96.0f;
   }
-  return float(heightPx/heightInches);
+  float dpi = float(heightPx/heightInches);
+  if (sIsWin9x) {
+    sWin9xDPI = dpi;
+  }
+  return dpi;
 }
 
 double nsWindow::GetDefaultScaleInternal()
@@ -3901,8 +3914,9 @@ nsWindow::GetLayerManager(PLayerTransactionChild* aShadowManager,
                           LayersBackend aBackendHint,
                           LayerManagerPersistence aPersistence)
 {
-  RECT windowRect;
-  ::GetClientRect(mWnd, &windowRect);
+  // Darkside: the client rect that used to be fetched here was never used,
+  // and on Windows 9x every USER call goes through the 16-bit thunk; this
+  // runs for each display list that is built.
 
   // Try OMTC first.
   if (!mLayerManager && ShouldUseOffMainThreadCompositing()) {
