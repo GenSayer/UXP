@@ -300,6 +300,9 @@ toolbargrippy[grippyfor="nav-bar"]:hover:active {
   min-width: 0 !important;
   margin: 30px 0 0 -7px !important;
   list-style-image: url("chrome://browser/skin/suite/tbmbtn-arrow.gif") !important;
+  /* drawn over the next button (Reload overlaps Forward's), as in Netscape */
+  position: relative;
+  z-index: 1;
 }
 
 #nav-bar #print-button > .toolbarbutton-menubutton-dropmarker {
@@ -491,6 +494,8 @@ toolbargrippy[grippyfor="nav-bar"]:hover:active {
 toolbargrippy[grippyfor="PersonalToolbar"] {
   border-top: none;
   border-bottom: none;
+  /* the toolbar centres its items; the grippy spans its full height */
+  min-height: 22px;
 }
 
 /* the My Sidebar tab at the start of the Personal Toolbar */
@@ -774,9 +779,22 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
 }
 
 #addonbar-closebutton,
-#status4evar-window-gripper,
 #padlock-sb-panel {
   display: none;
+}
+
+/* The window resizer at the end of the status bar, shown while the window
+   is not maximized (status4evar's window gripper), as in Netscape 7. */
+#status4evar-window-gripper {
+  -moz-appearance: none !important;
+  width: 15px;
+  min-width: 15px;
+  min-height: 15px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: url("chrome://browser/skin/suite/resizer.png") no-repeat right bottom !important;
+  cursor: se-resize;
 }
 
 #addon-bar > toolbaritem,
@@ -824,19 +842,23 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
   padding: 0 !important;
 }
 
-/* the empty sunken panel that holds the progress meter */
+/* The progress panel keeps its bevel while idle, as in Netscape; while a
+   page loads the meter fills the whole panel inside that bevel (Mozilla
+   1.4's .progressmeter-statusbar draws the same edges as the panel). */
 #addon-bar > #status4evar-progress-widget {
   width: 128px;
   min-width: 128px !important;
   max-width: 128px !important;
-  padding: 1px 2px !important;
+  padding: 0 !important;
+  -moz-box-align: stretch !important;
 }
 
 #status4evar-progress-bar {
   -moz-box-flex: 1;
   margin: 0 !important;
+  border: none !important;
+  height: auto !important;
   min-height: 0 !important;
-  height: 10px;
 }
 
 /* ..... component bar ..... */
@@ -868,6 +890,9 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
 #mini-nav {
   list-style-image: url("chrome://browser/skin/suite/mini-nav.png") !important;
   -moz-image-region: auto !important;
+  /* The Darkside icon's light right edge reads as space: keep the gap
+     to the Mail icon the same as between the other icons. */
+  margin-right: 0 !important;
 }
 
 #mini-mail {

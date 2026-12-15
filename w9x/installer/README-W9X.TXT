@@ -3,8 +3,8 @@ Darkside, an internet suite for Windows 98 and Windows Me
 Darkside has a web browser (Navigator), Mail & Newsgroups with an Address
 Book, an HTML editor (Composer) and IRC Chat (ChatZilla). Switch between
 them with the Window menu, the icons at the left of the status bar, or
-Ctrl+1 (Navigator), Ctrl+2 (Mail & Newsgroups), Ctrl+4 (Composer), Ctrl+5
-(Address Book) and Ctrl+6 (IRC Chat).
+Ctrl+1 (Navigator), Ctrl+2 (Mail & Newsgroups), Ctrl+3 (IRC Chat), Ctrl+4
+(Composer) and Ctrl+5 (Address Book).
 
 Built from the UXP / Pale Moon source with a Windows 9x compatibility layer,
 so it runs without KernelEx. Not affiliated with or supported by Moonchild

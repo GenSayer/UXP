@@ -45,14 +45,10 @@ function networksGetDefaults()
     var networks = new Object();
 
     // Set up default network list.
-    networks["freenode"] = {
-        displayName:  "freenode",
-        servers: [{hostname: "chat.freenode.net", port:6697, isSecure: true},
-                  {hostname: "chat.freenode.net", port:7000, isSecure: true},
-                  // XXX irc.freenode.net is only here until we can link servers
-                  // to networks without them being in the network's server list
-                  {hostname: "irc.freenode.net", port:6697, isSecure: true},
-                  {hostname: "irc.freenode.net", port:7000, isSecure: true}]};
+    // Darkside: freenode's community moved to Libera.Chat in 2021.
+    networks["libera"] = {
+        displayName:  "libera",
+        servers: [{hostname: "irc.libera.chat", port:6697, isSecure: true}]};
     networks["slashnet"] = {
         displayName:  "slashnet",
         servers: [{hostname: "irc.slashnet.org", port:6697, isSecure: true}]};

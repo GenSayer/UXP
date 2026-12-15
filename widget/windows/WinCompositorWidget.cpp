@@ -93,9 +93,15 @@ WinCompositorWidget::StartRemoteDrawing()
     // once with the window's palette realized. Drawing straight into the
     // 8-bit window DC maps each color to the nearest palette entry and
     // throws away the image's color detail.
+    //
+    // Windows 9x: always composite into that buffer, and take the window DC
+    // only for the final blit. A composite takes a while on 9x hardware, and
+    // a window DC held by this thread for all of it goes on drawing where the
+    // window was when it is moved or resized meanwhile: pieces of the window
+    // left on the desktop, broken drag outlines, stale content.
     nsWindow* win = WinUtils::GetNSWindowPtr(mWnd);
     HPALETTE palette = win ? win->GetPalette() : nullptr;
-    if (palette) {
+    if (palette || (::GetVersion() & 0x80000000)) {
       LayoutDeviceIntSize clientSize = GetClientSize();
       if (clientSize.width > 0 && clientSize.height > 0) {
         IntSize size(clientSize.width, clientSize.height);
@@ -148,19 +154,23 @@ WinCompositorWidget::EndRemoteDrawing()
   MOZ_ASSERT(!mLockedBackBufferData);
 
   if (mPaletteSurface) {
-    // Present the truecolor frame to the palettized window DC with the
-    // window's logical palette realized, so GDI dithers the whole frame.
+    // Present the truecolor frame to the window DC; on a palettized display
+    // with the window's logical palette realized, so GDI dithers the whole
+    // frame. The DC is taken just for this blit (see StartRemoteDrawing).
     HDC windowDC = ::GetDC(mWnd);
     if (windowDC) {
       nsWindow* win = WinUtils::GetNSWindowPtr(mWnd);
       HPALETTE palette = win ? win->GetPalette() : nullptr;
+      HPALETTE oldPalette = nullptr;
       if (palette) {
-        HPALETTE oldPalette = (HPALETTE)::GetCurrentObject(windowDC, OBJ_PAL);
+        oldPalette = (HPALETTE)::GetCurrentObject(windowDC, OBJ_PAL);
         ::SelectPalette(windowDC, palette, FALSE);
         ::RealizePalette(windowDC);
-        IntSize size = mPaletteSurface->GetSize();
-        ::BitBlt(windowDC, 0, 0, size.width, size.height,
-                 mPaletteSurface->GetDC(), 0, 0, SRCCOPY);
+      }
+      IntSize size = mPaletteSurface->GetSize();
+      ::BitBlt(windowDC, 0, 0, size.width, size.height,
+               mPaletteSurface->GetDC(), 0, 0, SRCCOPY);
+      if (palette) {
         ::SelectPalette(windowDC,
                         oldPalette ? oldPalette :
                           (HPALETTE)::GetStockObject(DEFAULT_PALETTE),

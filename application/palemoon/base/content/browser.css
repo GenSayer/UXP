@@ -775,7 +775,7 @@ toolbarbutton[pmkit-button="true"] > .toolbarbutton-badge-stack > .toolbarbutton
   -moz-binding: url("chrome://browser/content/grippy.xml#grippy-toolbar");
 }
 
-#navigator-toolbox > toolbar[moz-collapsed="true"]:not([customizing="true"]) {
+#navigator-toolbox:not([customizing]) > toolbar[moz-collapsed="true"]:not([customizing="true"]) {
   visibility: collapse;
 }
 

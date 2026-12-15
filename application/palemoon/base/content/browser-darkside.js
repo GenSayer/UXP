@@ -457,6 +457,11 @@ var DarksideComponents = {
     wins[(i + 1) % wins.length].focus();
   },
 
+  // The window features the suite windows use (toOpenWindowByType). With
+  // "chrome,all" and no parent window, a component window could come up
+  // with its menu bar, toolbars and status bar hidden.
+  FEATURES: "chrome,extrachrome,menubar,resizable,scrollbars,status,toolbar,dialog=no",
+
   openNavigator: function() {
     this._cycleOrOpen("navigator:browser", () => OpenBrowserWindow(), true);
   },
@@ -464,15 +469,15 @@ var DarksideComponents = {
   // Mail & Newsgroups (Ctrl+2) and Address Book (Ctrl+5), when built
   openMail: function() {
     this._cycleOrOpen("mail:3pane", function() {
-      Services.ww.openWindow(null, "chrome://messenger/content/messenger.xul",
-                             "_blank", "chrome,all,dialog=no", null);
+      window.openDialog("chrome://messenger/content/messenger.xul",
+                        "_blank", DarksideComponents.FEATURES);
     }, false);
   },
 
   // Composer (Ctrl+4), File > New > Composer Page and File > Edit Page
   _newComposer: function(aURL) {
     window.openDialog("chrome://editor/content", "_blank",
-                      "chrome,all,dialog=no", aURL || "about:blank");
+                      this.FEATURES, aURL || "about:blank");
   },
 
   openComposer: function() {
@@ -500,21 +505,16 @@ var DarksideComponents = {
 
   openAddressBook: function() {
     this._cycleOrOpen("mail:addressbook", function() {
-      Services.ww.openWindow(null,
-                             "chrome://messenger/content/addressbook/addressbook.xul",
-                             "_blank", "chrome,all,dialog=no", null);
+      window.openDialog("chrome://messenger/content/addressbook/addressbook.xul",
+                        "_blank", DarksideComponents.FEATURES);
     }, false);
   },
 
-  // IRC Chat (Ctrl+6), when built
+  // IRC Chat (Ctrl+3), when built
   openIRC: function() {
     this._cycleOrOpen("irc:ambassador", function() {
-      // The features the suite windows use (toOpenWindowByType); with
-      // "chrome,all" the window comes up with its status bar hidden.
-      Services.ww.openWindow(null, "chrome://ambassador/content/ambassador.xul",
-                             "_blank",
-                             "chrome,extrachrome,menubar,resizable,scrollbars,status,toolbar",
-                             null);
+      window.openDialog("chrome://ambassador/content/ambassador.xul",
+                        "_blank", DarksideComponents.FEATURES);
     }, false);
   },
 

@@ -101,3 +101,76 @@
 .icon-addressbook16 {
   list-style-image: url("chrome://browser/skin/suite/addressbook-16.gif");
 }
+
+/* ::::: status bar ::::: */
+
+/* The status bar of Mail & Newsgroups, Composer, the Address Book and
+   ChatZilla, styled as Navigator's (browser/suite/suite.css, #addon-bar):
+   Mozilla 1.4 Classic's bevelled panels, the progress meter filling its
+   panel, and the window resizer at the end. */
+
+statusbar#status-bar {
+  -moz-appearance: none !important;
+  -moz-box-align: stretch !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-top: 1px solid ThreeDLightShadow !important;
+  border-left: 1px solid ThreeDShadow !important;
+  border-right: 1px solid ThreeDHighlight !important;
+  border-bottom: 1px solid ThreeDHighlight !important;
+  background-color: -moz-Dialog !important;
+  background-image: none !important;
+}
+
+statusbar#status-bar > statusbarpanel {
+  -moz-appearance: none !important;
+  -moz-box-align: center !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  min-width: 0 !important;
+  min-height: 21px !important;
+  border-top: 1px solid ThreeDHighlight !important;
+  border-left: 1px solid ThreeDHighlight !important;
+  border-right: 1px solid ThreeDShadow !important;
+  border-bottom: 1px solid ThreeDShadow !important;
+  background: none !important;
+}
+
+statusbar#status-bar > #component-bar {
+  padding: 0 2px !important;
+}
+
+statusbar#status-bar > .statusbarpanel-iconic {
+  padding: 0 !important;
+}
+
+statusbar#status-bar > .statusbarpanel-progress {
+  width: 135px;
+  min-width: 135px !important;
+  max-width: 135px !important;
+  -moz-box-align: center !important;
+}
+
+statusbar#status-bar > .statusbarpanel-progress > progressmeter {
+  -moz-box-flex: 1;
+  min-width: 0 !important;
+}
+
+statusbar#status-bar > .statusbar-resizerpanel {
+  -moz-box-align: end !important;
+  -moz-box-pack: end;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Online/offline and the padlock: Navigator's icons */
+#offline-status {
+  list-style-image: url("chrome://browser/skin/suite/online.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#offline-status[offline="true"] {
+  list-style-image: url("chrome://browser/skin/suite/offline.gif") !important;
+}

@@ -566,9 +566,23 @@ toolbargrippy.toolbar-grippy:hover {
 }
 
 #addonbar-closebutton,
-#status4evar-window-gripper,
 #padlock-sb-panel {
   display: none;
+}
+
+/* The window resizer at the end of the status bar, shown while the window
+   is not maximized (status4evar's window gripper), as in Netscape 7. */
+#status4evar-window-gripper {
+  -moz-appearance: resizer !important;
+  -moz-box-align: end;
+  width: 15px;
+  min-width: 15px;
+  min-height: 15px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  cursor: se-resize;
 }
 
 #addon-bar > toolbaritem,

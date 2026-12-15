@@ -322,9 +322,9 @@
 #define NUM_SELECT_TAB_MODIFIER accel
 #endif
 
-    <!-- Darkside: Ctrl+1, 2, 4, 5 and 6 switch between the suite's
-         components (Navigator, Mail & Newsgroups, Composer, Address Book,
-         IRC Chat) as in the Mozilla Suite instead of selecting tabs. -->
+    <!-- Darkside: Ctrl+1 to Ctrl+5 switch between the suite's components
+         (Navigator, Mail & Newsgroups, IRC Chat, Composer, Address Book)
+         instead of selecting tabs 1-5. -->
     <key id="key_navigator" key="1" modifiers="accel"
          oncommand="DarksideComponents.openNavigator();"/>
 #ifdef MOZ_MAILNEWS
@@ -334,11 +334,10 @@
          oncommand="DarksideComponents.openComposer();"/>
     <key id="key_addressBook" key="5" modifiers="accel"
          oncommand="DarksideComponents.openAddressBook();"/>
-    <key id="key_irc" key="6" modifiers="accel"
+    <key id="key_irc" key="3" modifiers="accel"
          oncommand="DarksideComponents.openIRC();"/>
-#else
-#expand    <key id="key_selectTab6" oncommand="gBrowser.selectTabAtIndex(5, event);" key="6" modifiers="__NUM_SELECT_TAB_MODIFIER__"/>
 #endif
+#expand    <key id="key_selectTab6" oncommand="gBrowser.selectTabAtIndex(5, event);" key="6" modifiers="__NUM_SELECT_TAB_MODIFIER__"/>
 #expand    <key id="key_selectTab7" oncommand="gBrowser.selectTabAtIndex(6, event);" key="7" modifiers="__NUM_SELECT_TAB_MODIFIER__"/>
 #expand    <key id="key_selectTab8" oncommand="gBrowser.selectTabAtIndex(7, event);" key="8" modifiers="__NUM_SELECT_TAB_MODIFIER__"/>
 #expand    <key id="key_selectLastTab" oncommand="gBrowser.selectTabAtIndex(-1, event);" key="9" modifiers="__NUM_SELECT_TAB_MODIFIER__"/>

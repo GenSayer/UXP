@@ -562,6 +562,12 @@
                           accesskey="&mailCmd.accesskey;"
                           key="key_mail"
                           oncommand="DarksideComponents.openMail();"/>
+                <menuitem id="menu_windowIRC"
+                          class="menuitem-iconic icon-irc16"
+                          label="&ircCmd.label;"
+                          accesskey="&ircCmd.accesskey;"
+                          key="key_irc"
+                          oncommand="DarksideComponents.openIRC();"/>
                 <menuitem id="menu_windowComposer"
                           class="menuitem-iconic icon-composer16"
                           label="&composerCmd.label;"
@@ -574,12 +580,6 @@
                           accesskey="&addressBookCmd.accesskey;"
                           key="key_addressBook"
                           oncommand="DarksideComponents.openAddressBook();"/>
-                <menuitem id="menu_windowIRC"
-                          class="menuitem-iconic icon-irc16"
-                          label="&ircCmd.label;"
-                          accesskey="&ircCmd.accesskey;"
-                          key="key_irc"
-                          oncommand="DarksideComponents.openIRC();"/>
 #endif
                 <menuseparator id="windowMenuWindowsSeparator"/>
               </menupopup>

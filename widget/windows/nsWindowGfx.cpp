@@ -336,6 +336,12 @@ bool nsWindow::OnPaint(HDC aDC, uint32_t aNestingLevel)
   // Re-get the listener since the will paint notification may have killed it.
   listener = GetPaintListener();
   if (!listener) {
+    // End the paint we began, so Windows doesn't keep a paint in progress.
+    if (!aDC) {
+      ::EndPaint(mWnd, &ps);
+    }
+    mPaintDC = nullptr;
+    mPainting = false;
     return false;
   }
 

@@ -41,6 +41,9 @@
 #mini-nav {
   list-style-image: url("chrome://browser/skin/suite/mini-nav.png");
   -moz-image-region: auto;
+  /* The Darkside icon's light right edge reads as space: keep the gap
+     to the Mail icon the same as between the other icons. */
+  margin-right: 0 !important;
 }
 
 #mini-mail {
@@ -94,4 +97,85 @@
 
 .icon-addressbook16 {
   list-style-image: url("chrome://browser/skin/suite/addressbook-16.gif");
+}
+
+/* ::::: status bar ::::: */
+
+/* The status bar of Mail & Newsgroups, Composer, the Address Book and
+   ChatZilla, styled as Navigator's (browser/suite/suite.css, #addon-bar):
+   Netscape 7's textured grey-blue bar with bevelled panels, the progress
+   meter filling its panel, and the window resizer at the end. */
+
+statusbar#status-bar {
+  -moz-appearance: none !important;
+  -moz-box-align: stretch !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 1px 0 !important;
+  border: none !important;
+  background: #C0C8D0 url("chrome://browser/skin/suite/statusbar-bg.png") repeat 0 0 !important;
+  color: #22262F;
+}
+
+statusbar#status-bar > statusbarpanel {
+  -moz-appearance: none !important;
+  -moz-box-align: center !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: none !important;
+  border-top: 1px solid #D8E8F0 !important;
+  border-left: 1px solid #D8E8F0 !important;
+  border-right: 1px solid #80909A !important;
+  background: none !important;
+}
+
+statusbar#status-bar > #component-bar {
+  padding: 0 1px 0 3px !important;
+}
+
+statusbar#status-bar > .statusbarpanel-iconic {
+  padding: 0 !important;
+}
+
+statusbar#status-bar > .statusbarpanel-progress {
+  width: 128px;
+  min-width: 128px !important;
+  max-width: 128px !important;
+  padding: 0 !important;
+  -moz-box-align: stretch !important;
+}
+
+statusbar#status-bar > .statusbarpanel-progress > progressmeter {
+  -moz-box-flex: 1;
+  margin: 0 !important;
+  border: none !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+statusbar#status-bar > .statusbar-resizerpanel {
+  -moz-box-align: end !important;
+  -moz-box-pack: end;
+  padding: 0 !important;
+  border: none !important;
+}
+
+statusbar#status-bar > .statusbar-resizerpanel > resizer {
+  -moz-appearance: none;
+  width: 15px;
+  height: 15px;
+  background: url("chrome://browser/skin/suite/resizer.png") no-repeat right bottom;
+}
+
+/* Online/offline and the padlock: Navigator's icons */
+#offline-status {
+  list-style-image: url("chrome://browser/skin/suite/online.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#offline-status[offline="true"] {
+  list-style-image: url("chrome://browser/skin/suite/offline.gif") !important;
 }
