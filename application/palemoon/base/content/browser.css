@@ -787,6 +787,67 @@ toolbarbutton[pmkit-button="true"] > .toolbarbutton-badge-stack > .toolbarbutton
   -moz-box-ordinal-group: 1000; /* below the toolbars */
 }
 
+/* Grippies for themes other than Modern and Classic (Strata, add-on
+   themes), which have no toolbargrippy styles: without these the grippies
+   had no size and vanished. Mozilla 1.4 Classic's look, in system colours.
+   DarksideGrippy.init sets darksidegrippy="fallback" for such themes. */
+:root[darksidegrippy="fallback"] toolbargrippy.toolbar-grippy {
+  -moz-appearance: none;
+  -moz-box-orient: vertical;
+  -moz-box-direction: normal;
+  -moz-box-align: center;
+  -moz-box-pack: start;
+  width: 10px;
+  min-width: 10px;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 1px;
+  border: 1px solid;
+  border-color: ThreeDHighlight ThreeDShadow ThreeDShadow ThreeDHighlight;
+  background: none;
+  list-style-image: url("chrome://browser/content/grippy/tbgrip-arrow.gif");
+}
+
+:root[darksidegrippy="fallback"] toolbargrippy.toolbar-grippy:hover {
+  background-color: Highlight;
+}
+
+:root[darksidegrippy="fallback"] .toolbar-grippy > .toolbargrippy-arrow {
+  margin: 0;
+  width: 6px;
+  height: 3px;
+}
+
+:root[darksidegrippy="fallback"] .toolbar-grippy > .toolbargrippy-texture {
+  margin-top: 2px;
+  width: 6px;
+  background: url("chrome://browser/content/grippy/tbgrip-texture.gif");
+}
+
+:root[darksidegrippy="fallback"] #collapsed-tray > toolbargrippy.toolbar-grippy {
+  -moz-box-orient: horizontal;
+  -moz-box-align: center;
+  width: 40px;
+  height: 11px;
+  padding: 1px 2px;
+  border-bottom: none;
+  list-style-image: url("chrome://browser/content/grippy/tbgrip-arrow-clps.gif");
+}
+
+:root[darksidegrippy="fallback"] #collapsed-tray > toolbargrippy > .toolbargrippy-arrow {
+  width: 3px;
+  height: 5px;
+}
+
+:root[darksidegrippy="fallback"] #collapsed-tray > toolbargrippy > .toolbargrippy-texture {
+  display: none;
+}
+
+:root[darksidegrippy="fallback"] #collapsed-tray-holder {
+  border-bottom: 1px solid ThreeDShadow;
+  background-color: -moz-Dialog;
+}
+
 #collapsed-tray-holder[hidden="true"],
 #main-window[inFullscreen] #collapsed-tray-holder {
   display: none;

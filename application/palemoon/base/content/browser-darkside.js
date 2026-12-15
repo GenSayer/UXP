@@ -17,6 +17,15 @@ var DarksideGrippy = {
   },
 
   init: function() {
+    // Only the Modern and Classic themes style grippies; any other theme
+    // gets the fallback in browser.css, or the grippies have no size.
+    let skin = "";
+    try {
+      skin = Services.prefs.getCharPref("general.skins.selectedSkin");
+    } catch (e) {}
+    if (skin != "darkside-modern" && skin != "darkside-classic") {
+      document.documentElement.setAttribute("darksidegrippy", "fallback");
+    }
     for (let toolbar of this._toolbars()) {
       if (toolbar.getAttribute("moz-collapsed") == "true") {
         this._addTab(toolbar);
