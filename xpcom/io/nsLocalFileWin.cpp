@@ -177,6 +177,22 @@ private:
       return NS_ERROR_FILE_INVALID_PATH;
     }
 
+    // Windows 9x has no ILCreateFromPathW, and Windows 98 no
+    // SHOpenFolderAndSelectItems: ask Explorer to open the folder, or the
+    // file's folder with the file selected.
+    if (::GetVersion() & 0x80000000) {
+      nsAutoString params;
+      if (!(attributes & FILE_ATTRIBUTE_DIRECTORY)) {
+        params.AssignLiteral(u"/select,");
+      }
+      params.Append(u'"');
+      params.Append(mResolvedPath);
+      params.Append(u'"');
+      HINSTANCE r = ::ShellExecuteW(nullptr, L"open", L"explorer.exe",
+                                    params.get(), nullptr, SW_SHOWNORMAL);
+      return (INT_PTR)r > 32 ? NS_OK : NS_ERROR_FAILURE;
+    }
+
     HRESULT hr;
     if (attributes & FILE_ATTRIBUTE_DIRECTORY) {
       // We have a directory so we should open the directory itself.

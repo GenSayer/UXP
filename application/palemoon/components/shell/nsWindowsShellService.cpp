@@ -9,6 +9,7 @@
 #include "imgIRequest.h"
 #include "mozilla/gfx/2D.h"
 #include "mozilla/RefPtr.h"
+#include "mozilla/UniquePtr.h"
 #include "nsIDOMElement.h"
 #include "nsIDOMHTMLImageElement.h"
 #include "nsIImageLoadingContent.h"
@@ -1005,8 +1006,11 @@ WriteBitmap(nsIFile* aFile, imgIContainer* aImage)
 
   int32_t width = dataSurface->GetSize().width;
   int32_t height = dataSurface->GetSize().height;
-  int32_t bytesPerPixel = 4 * sizeof(uint8_t);
-  uint32_t bytesPerRow = bytesPerPixel * width;
+  // Darkside: a 24-bit bitmap, which every version of Windows can show as
+  // wallpaper; Windows 9x doesn't take 32-bit ones. Rows are padded to a
+  // multiple of 4 bytes.
+  int32_t bytesPerPixel = 3 * sizeof(uint8_t);
+  uint32_t bytesPerRow = (bytesPerPixel * width + 3) & ~3;
 
   // initialize these bitmap structs which we will later
   // serialize directly to the head of the bitmap file
@@ -1050,10 +1054,19 @@ WriteBitmap(nsIFile* aFile, imgIContainer* aImage)
       if (written == sizeof(BITMAPINFOHEADER)) {
         // write out the image data backwards because the desktop won't
         // show bitmaps with negative heights for top-to-bottom
+        UniquePtr<char[]> row = MakeUnique<char[]>(bytesPerRow);
+        memset(row.get(), 0, bytesPerRow);
         uint32_t i = map.mStride * height;
         do {
           i -= map.mStride;
-          stream->Write(((const char*)map.mData) + i, bytesPerRow, &written);
+          const uint8_t* src = map.mData + i;
+          char* dst = row.get();
+          for (int32_t x = 0; x < width; x++, src += 4, dst += 3) {
+            dst[0] = src[0];  // B
+            dst[1] = src[1];  // G
+            dst[2] = src[2];  // R
+          }
+          stream->Write(row.get(), bytesPerRow, &written);
           if (written == bytesPerRow) {
             rv = NS_OK;
           } else {
@@ -1169,6 +1182,12 @@ nsWindowsShellService::SetDesktopBackground(nsIDOMElement* aElement,
         style.Assign('6');
         tile.Assign('0');
         break;
+    }
+    // Windows 9x knows only tiled, centred and stretched (WallpaperStyle 0
+    // and 2): stretch for Fill and Fit, which came with Windows 7.
+    if ((::GetVersion() & 0x80000000) &&
+        (aPosition == BACKGROUND_FILL || aPosition == BACKGROUND_FIT)) {
+      style.Assign('2');
     }
 
     rv = regKey->WriteStringValue(NS_LITERAL_STRING("TileWallpaper"), tile);

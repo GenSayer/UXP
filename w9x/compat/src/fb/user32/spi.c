@@ -34,6 +34,21 @@ BOOL WINAPI w9x_SystemParametersInfoW(UINT act, UINT param, PVOID pv, UINT ini)
             return r;
         }
     }
+    if (act == SPI_SETDESKWALLPAPER || act == SPI_GETDESKWALLPAPER) {
+        /* the wallpaper path: convert it here and call the ANSI version,
+           rather than rely on unicows converting this action's string. */
+        char a[MAX_PATH];
+        if (act == SPI_SETDESKWALLPAPER) {
+            if (!pv)
+                return SystemParametersInfoA(act, param, 0, ini);
+            if (!WideCharToMultiByte(CP_ACP, 0, (LPCWSTR)pv, -1, a, MAX_PATH, 0, 0))
+                return FALSE;
+            return SystemParametersInfoA(act, 0, a, ini);
+        }
+        if (!pv || !SystemParametersInfoA(act, MAX_PATH, a, ini))
+            return FALSE;
+        return MultiByteToWideChar(CP_ACP, 0, a, -1, (LPWSTR)pv, param ? param : MAX_PATH) != 0;
+    }
     if (act == SPI_GETHIGHCONTRAST && param == 0)
         param = sizeof(HIGHCONTRASTW);
     r = spi(act, param, pv, ini);
