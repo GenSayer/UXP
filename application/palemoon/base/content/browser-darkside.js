@@ -506,6 +506,18 @@ var DarksideComponents = {
     }, false);
   },
 
+  // IRC Chat (Ctrl+6), when built
+  openIRC: function() {
+    this._cycleOrOpen("irc:ambassador", function() {
+      // The features the suite windows use (toOpenWindowByType); with
+      // "chrome,all" the window comes up with its status bar hidden.
+      Services.ww.openWindow(null, "chrome://ambassador/content/ambassador.xul",
+                             "_blank",
+                             "chrome,extrachrome,menubar,resizable,scrollbars,status,toolbar",
+                             null);
+    }, false);
+  },
+
   fillWindowMenu: function(aPopup) {
     let sep = document.getElementById("windowMenuWindowsSeparator");
     while (sep.nextSibling) {

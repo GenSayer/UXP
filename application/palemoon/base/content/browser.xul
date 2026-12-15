@@ -1020,6 +1020,9 @@
         <toolbarbutton id="mini-addr" class="component-button"
                        tooltiptext="&addressBookComponent.tooltip;"
                        oncommand="DarksideComponents.openAddressBook();"/>
+        <toolbarbutton id="mini-irc" class="component-button"
+                       tooltiptext="&ircComponent.tooltip;"
+                       oncommand="DarksideComponents.openIRC();"/>
 #endif
       </toolbaritem>
       <toolbarbutton id="offline-button" removable="true"

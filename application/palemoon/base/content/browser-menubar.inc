@@ -574,6 +574,12 @@
                           accesskey="&addressBookCmd.accesskey;"
                           key="key_addressBook"
                           oncommand="DarksideComponents.openAddressBook();"/>
+                <menuitem id="menu_windowIRC"
+                          class="menuitem-iconic icon-irc16"
+                          label="&ircCmd.label;"
+                          accesskey="&ircCmd.accesskey;"
+                          key="key_irc"
+                          oncommand="DarksideComponents.openIRC();"/>
 #endif
                 <menuseparator id="windowMenuWindowsSeparator"/>
               </menupopup>

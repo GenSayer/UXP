@@ -1,9 +1,10 @@
 Darkside, an internet suite for Windows 98 and Windows Me
 
 Darkside has a web browser (Navigator), Mail & Newsgroups with an Address
-Book, and an HTML editor (Composer). Switch between them with the Window
-menu, the icons at the left of the status bar, or Ctrl+1 (Navigator),
-Ctrl+2 (Mail & Newsgroups), Ctrl+4 (Composer) and Ctrl+5 (Address Book).
+Book, an HTML editor (Composer) and IRC Chat. Switch between them with the
+Window menu, the icons at the left of the status bar, or Ctrl+1
+(Navigator), Ctrl+2 (Mail & Newsgroups), Ctrl+4 (Composer), Ctrl+5
+(Address Book) and Ctrl+6 (IRC Chat).
 
 Built from the UXP / Pale Moon source with a Windows 9x compatibility layer,
 so it runs without KernelEx. Not affiliated with or supported by Moonchild
@@ -14,8 +15,9 @@ darkside.exe. unicows.dll (Microsoft Layer for Unicode) must stay next to
 darkside.exe. Needs a Pentium III or newer. The first start takes a while;
 the splash screen stays up until the first window appears.
 
-To start in Mail & Newsgroups, run darkside.exe -mail; for Composer, run
-darkside.exe -edit. The setup program adds Start menu shortcuts for both.
+To start in Mail & Newsgroups, run darkside.exe -mail; for Composer,
+darkside.exe -edit; for IRC Chat, darkside.exe -chat. The setup program
+adds Start menu shortcuts for all three.
 The first time Mail & Newsgroups opens, the Account Wizard sets up a mail
 or news account. Mail is kept in the Darkside profile folder.
 

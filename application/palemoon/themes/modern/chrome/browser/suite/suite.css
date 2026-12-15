@@ -898,6 +898,12 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
   list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook-act.gif") !important;
 }
 
+/* IRC Chat: Mozilla 1.4 ChatZilla's icon, the same in both themes */
+#mini-irc {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-irc.gif") !important;
+  -moz-image-region: auto !important;
+}
+
 /* ..... Window menu icons, as in the other components' windows ..... */
 
 .icon-navigator16 {
@@ -911,6 +917,9 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
 }
 .icon-addressbook16 {
   list-style-image: url("chrome://browser/skin/suite/addressbook-16.gif");
+}
+.icon-irc16 {
+  list-style-image: url("chrome://browser/skin/suite/irc-16.gif");
 }
 
 /* ..... online/offline and the padlock ..... */

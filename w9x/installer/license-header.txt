@@ -3,6 +3,8 @@ under the Mozilla Public License 2.0 (below). Other parts:
 
 - Mail & Newsgroups, the Address Book and Composer come from SeaMonkey, by
   way of roytam1's iceape-uxp and icedove-uxp ports (MPL 2.0).
+- IRC Chat is Ambassador by Ascrod, a UXP port of ChatZilla (MPL 2.0),
+  with ChatZilla's icons from Mozilla 1.4 (MPL 1.1 / GPL 2.0 / LGPL 2.1).
 - The Modern theme is based on Past Modern Revisited by Lootyhoof (MPL 2.0),
   with images from the Mozilla 1.4 Modern theme (MPL 1.1 / GPL 2.0 /
   LGPL 2.1).

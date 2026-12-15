@@ -8,6 +8,7 @@
 DIRS += [
     'common',
     'editor',
+    'irc',
     'locales',
     'mailnews',
     'navigator',

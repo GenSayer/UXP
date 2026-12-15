@@ -35,6 +35,8 @@
 <!ENTITY editPageCmd.accesskey        "i">
 <!ENTITY addressBookCmd.label         "Address Book">
 <!ENTITY addressBookCmd.accesskey     "A">
+<!ENTITY ircCmd.label                 "IRC Chat">
+<!ENTITY ircCmd.accesskey             "I">
 <!ENTITY newNavigatorWindow.label     "Navigator Window">
 <!ENTITY newNavigatorWindow.accesskey "N">
 <!ENTITY newNavigatorTab.label        "Navigator Tab">
@@ -51,6 +53,7 @@
 <!ENTITY mailComponent.tooltip        "Mail &amp; Newsgroups">
 <!ENTITY composerComponent.tooltip   "Composer">
 <!ENTITY addressBookComponent.tooltip "Address Book">
+<!ENTITY ircComponent.tooltip "IRC Chat">
 <!ENTITY onlineStatus.tooltip         "You are online. Click to work offline.">
 <!ENTITY offlineStatus.tooltip        "You are offline. Click to go online.">
 <!ENTITY applyTheme.label             "Apply Theme">
