@@ -19,8 +19,8 @@ function showErrorDlg(message)
     const XUL_KEY = "http://www.mozilla.org/keymaster/" +
                     "gatekeeper/there.is.only.xul";
 
-    const TITLE = "Ambassador run-time error";
-    const HEADER = "There was a run-time error with Ambassador. " +
+    const TITLE = "ChatZilla run-time error";
+    const HEADER = "There was a run-time error with ChatZilla. " +
                    "Please report the following information:";
 
     const OL_JS = "document.getElementById('tb').value = '%S';";
