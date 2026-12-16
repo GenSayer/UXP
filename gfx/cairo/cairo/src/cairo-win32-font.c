@@ -990,6 +990,11 @@ _cairo_win32_scaled_font_init_glyph_metrics (cairo_win32_scaled_font_t *scaled_f
 		 */
 		metrics.gmptGlyphOrigin.x -= 1;
 		metrics.gmBlackBoxX += 3;
+		/* Darkside: and a pixel above and below, since smoothed glyphs
+		 * on Windows 9x also bleed past the top of the reported box (the
+		 * tops of "f" and digits were cut off). */
+		metrics.gmptGlyphOrigin.y += 1;
+		metrics.gmBlackBoxY += 2;
 	    }
 	}
 	cairo_win32_scaled_font_done_font (&scaled_font->base);

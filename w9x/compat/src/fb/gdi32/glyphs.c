@@ -204,11 +204,29 @@ DWORD WINAPI w9x_GetGlyphOutlineW(HDC hdc, UINT ch, UINT fmt, LPGLYPHMETRICS gm,
     if (r == GDI_ERROR && (fmt & 0x0F) == GGO_METRICS && gm) {
         /* 9x rejects GGO_METRICS with ERROR_INVALID_PARAMETER; asking for the
            size of the outline fills in the metrics too. */
-        GLYPHMETRICS g2;
-        r = GetGlyphOutlineA(hdc, ch, (fmt & ~0x0Fu) | GGO_NATIVE, &g2, 0, 0, m);
-        if (r == GDI_ERROR)
-            r = GetGlyphOutlineA(hdc, ch, (fmt & ~0x0Fu) | GGO_BITMAP, &g2, 0, 0, m);
-        if (r != GDI_ERROR) {
+        /* GGO_NATIVE measures the unhinted outline, but GDI draws the hinted
+           glyph, which can stand a pixel taller (f, digits, accents) or
+           wider. cairo sizes each glyph's image from these metrics, so the
+           tops of such glyphs were cut off. Take the union of the hinted
+           bitmap's box and the outline's box. (cairo adds a pixel of slop
+           around antialiased glyphs itself.) */
+        GLYPHMETRICS gn, gb;
+        DWORD rn = GetGlyphOutlineA(hdc, ch, (fmt & ~0x0Fu) | GGO_NATIVE, &gn, 0, 0, m);
+        DWORD rb = GetGlyphOutlineA(hdc, ch, (fmt & ~0x0Fu) | GGO_BITMAP, &gb, 0, 0, m);
+        if (rn != GDI_ERROR || rb != GDI_ERROR) {
+            GLYPHMETRICS g2 = rb != GDI_ERROR ? gb : gn;
+            if (rn != GDI_ERROR && rb != GDI_ERROR && gn.gmBlackBoxX && gn.gmBlackBoxY) {
+                LONG l = min(gn.gmptGlyphOrigin.x, gb.gmptGlyphOrigin.x);
+                LONG t = max(gn.gmptGlyphOrigin.y, gb.gmptGlyphOrigin.y);
+                LONG rt = max(gn.gmptGlyphOrigin.x + (LONG)gn.gmBlackBoxX,
+                              gb.gmptGlyphOrigin.x + (LONG)gb.gmBlackBoxX);
+                LONG b = min(gn.gmptGlyphOrigin.y - (LONG)gn.gmBlackBoxY,
+                             gb.gmptGlyphOrigin.y - (LONG)gb.gmBlackBoxY);
+                g2.gmptGlyphOrigin.x = l;
+                g2.gmptGlyphOrigin.y = t;
+                g2.gmBlackBoxX = rt - l;
+                g2.gmBlackBoxY = t - b;
+            }
             *gm = g2;
             r = 0;
         }
