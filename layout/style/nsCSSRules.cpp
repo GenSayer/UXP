@@ -252,11 +252,15 @@ GroupRuleRuleList::IndexedGetter(uint32_t aIndex, bool& aFound)
 
 ImportRule::ImportRule(nsMediaList* aMedia, const nsString& aURLSpec,
                        const nsString& aLayerName,
+                       const nsTArray<nsString>& aLayerPath,
+                       const bool aIsAnonymousLayer,
                        uint32_t aLineNumber, uint32_t aColumnNumber)
   : Rule(aLineNumber, aColumnNumber)
   , mURLSpec(aURLSpec)
   , mMedia(aMedia)
   , mLayerName(aLayerName)
+  , mLayerPath(aLayerPath)
+  , mIsAnonymousLayer(aIsAnonymousLayer)
 {
   MOZ_ASSERT(aMedia);
   // XXXbz This is really silly.... the mMedia here will be replaced
@@ -268,6 +272,8 @@ ImportRule::ImportRule(const ImportRule& aCopy)
   : Rule(aCopy)
   , mURLSpec(aCopy.mURLSpec)
   , mLayerName(aCopy.mLayerName)
+  , mLayerPath(aCopy.mLayerPath)
+  , mIsAnonymousLayer(aCopy.mIsAnonymousLayer)
 {
   // Whether or not an @import rule has a null sheet is a permanent
   // property of that @import rule, since it is null only if the target
@@ -377,6 +383,13 @@ ImportRule::GetCssTextImpl(nsAString& aCssText) const
   aCssText.AssignLiteral("@import url(");
   nsStyleUtil::AppendEscapedCSSString(mURLSpec, aCssText);
   aCssText.Append(')');
+  if (mIsAnonymousLayer) {
+    aCssText.AppendLiteral(" layer");
+  } else if (!mLayerName.IsEmpty()) {
+    aCssText.AppendLiteral(" layer(");
+    aCssText.Append(mLayerName);
+    aCssText.Append(')');
+  }
   if (mMedia) {
     nsAutoString mediaText;
     mMedia->GetText(mediaText);
@@ -420,10 +433,20 @@ ImportRule::GetStyleSheet(nsIDOMCSSStyleSheet * *aStyleSheet)
 }
 
 NS_IMETHODIMP
-ImportRule::GetLayerName(nsAString & aLayerName)
+ImportRule::GetLayerName(nsAString& aLayerName)
 {
-  aLayerName = mLayerName;
+  if (!mIsAnonymousLayer && mLayerName.IsEmpty()) {
+    SetDOMStringToNull(aLayerName);
+  } else {
+    aLayerName = mLayerName;
+  }
   return NS_OK;
+}
+
+void
+ImportRule::GetLayerPath(nsTArray<nsString>& aResult)
+{
+  aResult = mLayerPath;
 }
 
 /* virtual */ size_t
@@ -942,7 +965,25 @@ MediaRule::SetConditionText(const nsAString& aConditionText,
     }
     mConditions = conditions;
 
-    ContainerStampData stamp(conditions);
+    // Conditions accumulate down the group hierarchy, so replacing an inner
+    // rule's conditionText has to restamp the outer levels with it or they are
+    // dropped.  Only @container ancestors are collected: an @media or
+    // @supports that did not match never reached the cascade, and one that did
+    // is filtered there rather than per element.
+    nsContainerConditionSet ancestors;
+    for (Rule* r = GetParentRule(); r; r = r->GetParentRule()) {
+      if (r->GetType() == css::Rule::CONTAINER_RULE) {
+        ancestors.AppendElement(
+            static_cast<MediaRule*>(r)->GetContainerConditions());
+      }
+    }
+
+    ContainerStampData stamp;
+    // Collected innermost first; the chain reads outer first.
+    for (size_t i = ancestors.Length(); i > 0; --i) {
+      stamp.mConditions.AppendElement(ancestors[i - 1]);
+    }
+    stamp.mConditions.AppendElement(conditions);
     EnumerateRulesForwards(StampContainerCondition, &stamp);
 
     sheet->DidDirty();
@@ -1081,7 +1122,17 @@ StampContainerCondition(css::Rule* aRule, void* aData)
         data->mConditions);
     return true;
   }
-  if (css::Rule::MEDIA_RULE == type || css::Rule::CONTAINER_RULE == type ||
+  if (css::Rule::CONTAINER_RULE == type) {
+    // Nesting is a conjunction, so the inner alternatives go on their own
+    // level instead of replacing the outer ones.
+    auto* container = static_cast<css::MediaRule*>(aRule);
+    data->mConditions.AppendElement(container->GetContainerConditions());
+    const bool ok = static_cast<css::GroupRule*>(aRule)->EnumerateRulesForwards(
+        StampContainerCondition, aData);
+    data->mConditions.TruncateLength(data->mConditions.Length() - 1);
+    return ok;
+  }
+  if (css::Rule::MEDIA_RULE == type ||
       css::Rule::SUPPORTS_RULE == type || css::Rule::LAYER_BLOCK_RULE == type) {
     return static_cast<css::GroupRule*>(aRule)->EnumerateRulesForwards(
         StampContainerCondition, aData);
@@ -3711,8 +3762,11 @@ CSSLayerBlockRule::Type() const
 void
 CSSLayerBlockRule::GetCssTextImpl(nsAString& aCssText) const
 {
-  aCssText.AssignLiteral("@layer ");
-  aCssText.Append(mName);
+  aCssText.AssignLiteral("@layer");
+  if (!mName.IsEmpty()) {
+    aCssText.Append(' ');
+    aCssText.Append(mName);
+  }
   css::GroupRule::AppendRulesToCssText(aCssText);
 }
 
