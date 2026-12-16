@@ -749,7 +749,15 @@ ModifierKeyState::Update()
   if (IS_VK_DOWN(VK_MENU)) {
     mModifiers |= MODIFIER_ALT;
   }
-  if (IS_VK_DOWN(VK_LWIN) || IS_VK_DOWN(VK_RWIN)) {
+  // Darkside: the Windows logo key counts as pressed only while the keyboard
+  // says so too. The thread's key state can keep it "down" after the key-up
+  // went elsewhere (the shell takes it to open the Start menu on Windows 9x,
+  // and VirtualBox on a Mac turns Cmd into it and can lose the release on
+  // Cmd+Tab). Editors ignore keys while it is down, so every text field
+  // stopped taking typing and Backspace until Darkside was restarted, while
+  // shortcuts, which ignore the key on Windows, still worked.
+  if ((IS_VK_DOWN(VK_LWIN) && ::GetAsyncKeyState(VK_LWIN) < 0) ||
+      (IS_VK_DOWN(VK_RWIN) && ::GetAsyncKeyState(VK_RWIN) < 0)) {
     mModifiers |= MODIFIER_OS;
   }
   if (::GetKeyState(VK_CAPITAL) & 1) {
