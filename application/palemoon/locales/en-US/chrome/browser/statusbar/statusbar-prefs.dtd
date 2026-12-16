@@ -1,8 +1,7 @@
-<!ENTITY status4evar.window.title "Darkside status bar preferences">
 
-<!ENTITY status4evar.pane.status "Status">
-<!ENTITY status4evar.pane.progress "Progress">
-<!ENTITY status4evar.pane.download "Download">
+<!ENTITY status4evar.pane.status "Status Text">
+<!ENTITY status4evar.pane.progress "Progress Meter">
+<!ENTITY status4evar.pane.download "Download Status">
 <!ENTITY status4evar.pane.statusbar "Status Bar">
 <!ENTITY status4evar.pane.advanced "Advanced">
 

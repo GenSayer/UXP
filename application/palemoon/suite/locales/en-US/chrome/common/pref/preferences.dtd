@@ -48,3 +48,10 @@
 <!ENTITY system.label "System">
 
 <!ENTITY focusSearch.key "f">
+
+<!-- Darkside: the status bar pages -->
+<!ENTITY statusbar.label         "Status Bar">
+<!ENTITY statusText.label        "Status Text">
+<!ENTITY statusProgress.label    "Progress Meter">
+<!ENTITY statusDownload.label    "Download Status">
+<!ENTITY statusAdvanced.label    "Advanced">

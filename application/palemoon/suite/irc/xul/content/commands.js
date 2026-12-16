@@ -3929,14 +3929,17 @@ function cmdDoCommand(e)
 {
     if (e.cmdName == "cmd_mozillaPrefs")
     {
-        // open Mozilla/SeaMonkey preferences
-        const PREF_URL = 'chrome://ambassador/content/pref-irc.xul';
-        if (goPreferences.length == 1) // SeaMonkey 2.x
-            goPreferences('navigator_pane');
-        else // Mozilla, SeaMonkey 1.x, etc.
-            goPreferences('navigator', PREF_URL, 'navigator');
+        // Darkside: ChatZilla's settings are in the suite Preferences window
+        goPreferences('ambassador_pane');
     }
     else if (e.cmdName == "cmd_ambassadorPrefs")
+    {
+        // Darkside: likewise; the ChatZilla pages there have a button for
+        // the settings of single networks, channels and users
+        goPreferences('ambassador_pane');
+        return;
+    }
+    else if (e.cmdName == "cmd_ambassadorObjectPrefs")
     {
         var prefWin = getWindowByType("irc:ambassador:config");
         if (!prefWin)

@@ -1008,23 +1008,11 @@
                       align="center"
                       pack="end"
                       anonid="tabstrip-closebutton">
-              <xul:toolbarbutton class="close-button tabs-closebutton"
+              <!-- Darkside: the same close button as Navigator's tab bar;
+                   Navigator has no all-tabs dropmarker, so neither does Mail -->
+              <xul:toolbarbutton class="close-button tabs-closebutton close-icon"
                                  tooltiptext="&tabmailCloseButton.tooltip;"/>
             </xul:hbox>
-            <xul:stack align="center" pack="end" class="tabs-alltabs-stack">
-              <xul:hbox flex="1" class="tabs-alltabs-box" anonid="alltabs-box"/>
-              <xul:hbox flex="1"
-                        class="tabs-alltabs-box-animate"
-                        anonid="alltabs-box-animate"/>
-              <xul:toolbarbutton class="tabs-alltabs-button"
-                                 type="menu"
-                                 anonid="alltabs-button"
-                                 tooltipstring="&tabmailAllTabs.tooltip;">
-                <xul:menupopup class="tabs-alltabs-popup"
-                               anonid="alltabs-popup"
-                               position="after_end"/>
-              </xul:toolbarbutton>
-            </xul:stack>
           </xul:hbox>
         </xul:stack>
       </xul:stack>
@@ -1159,21 +1147,12 @@
         </body>
       </method>
 
-      <field name="mAllTabsPopup">
-        document.getAnonymousElementByAttribute(this, "anonid", "alltabs-popup");
-      </field>
 
-      <field name="mAllTabsBoxAnimate">
-        document.getAnonymousElementByAttribute(this, "anonid", "alltabs-box-animate");
-      </field>
 
       <field name="mDownBoxAnimate">
         this.mTabstrip._scrollButtonDownBoxAnimate;
       </field>
 
-      <field name="mAllTabsButton">
-        document.getAnonymousElementByAttribute(this, "anonid", "alltabs-button");
-      </field>
 
       <field name="_animateTimer">null</field>
       <field name="_animateStep">-1</field>
@@ -1196,7 +1175,6 @@
                 this._animateTimer.cancel();
 
               this._animateStep = -1;
-              this.mAllTabsBoxAnimate.style.opacity = 0.0;
               this.mDownBoxAnimate.style.opacity = 0.0;
             }
           ]]>
@@ -1244,7 +1222,6 @@
               aTimer.cancel();
 
             let percent = this._animatePercents[this._animateStep];
-            this.mAllTabsBoxAnimate.style.opacity = percent;
             this.mDownBoxAnimate.style.opacity = percent;
 
             if (this._animateStep < (this._animatePercents.length - 1))
@@ -1277,20 +1254,6 @@
     <handlers>
       <handler event="TabSelect" action="this._handleTabSelect();"/>
 
-      <handler event="mouseover">
-        <![CDATA[
-          if (event.originalTarget == this.mAllTabsButton)
-          {
-            this.mAllTabsButton
-                .setAttribute("tooltiptext",
-                              this.mAllTabsButton.getAttribute("tooltipstring"));
-          }
-          else
-          {
-            this.mAllTabsButton.removeAttribute("tooltiptext");
-          }
-        ]]>
-      </handler>
     </handlers>
   </binding>
 

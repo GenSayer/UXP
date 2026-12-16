@@ -303,7 +303,7 @@
     </tree>
     <splitter collapse="none" persist="state"></splitter>
     <vbox id="contentView" flex="4">
-      <toolbox id="searchModifiers" hidden="true">
+      <toolbox id="searchModifiers" hidden="true" xpfe="false">
         <toolbar id="organizerScopeBar" class="chromeclass-toolbar" align="center">
           <label id="scopeBarTitle" value="&search.in.label;"/>
           <toolbarbutton id="scopeBarAll" class="small-margin"

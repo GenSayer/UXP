@@ -4,29 +4,9 @@
 
 <!ENTITY pref-irc.window.title "ChatZilla">
 
-<!ENTITY pref-irc.identity.caption  "Identity">
-<!ENTITY pref-irc.nickname.label    "Nickname:">
-<!ENTITY pref-irc.nickname.accesskey "N">
-<!ENTITY pref-irc.username.label    "User name:">
-<!ENTITY pref-irc.username.accesskey "U">
-<!ENTITY pref-irc.desc.label        "Description:">
-<!ENTITY pref-irc.desc.accesskey    "D">
-<!ENTITY pref-irc.messages.caption  "Messages">
-<!ENTITY pref-irc.timestamps.label  "Show the time of each message">
-<!ENTITY pref-irc.timestamps.accesskey "t">
-<!ENTITY pref-irc.colors.label      "Show colors sent by other users">
-<!ENTITY pref-irc.colors.accesskey  "c">
-<!ENTITY pref-irc.sounds.label      "Play sounds">
-<!ENTITY pref-irc.sounds.accesskey  "P">
-<!ENTITY pref-irc.notify.label      "Flash the window when my nickname is mentioned">
-<!ENTITY pref-irc.notify.accesskey  "F">
-<!ENTITY pref-irc.rejoin.label      "Rejoin channels after being kicked">
-<!ENTITY pref-irc.rejoin.accesskey  "R">
-<!ENTITY pref-irc.note              "Changes take effect the next time ChatZilla opens.">
-
-<!ENTITY pref-irc.open.title     "ChatZilla's Preferences">
-<!ENTITY pref-irc.open.desc      "Networks, channels, logging and the other ChatZilla settings are in ChatZilla's own preferences window.">
-<!ENTITY pref-irc.open.label     "More ChatZilla Preferences…">
-<!ENTITY pref-irc.open.accesskey "M">
+<!ENTITY pref-irc.open.title     "Networks, Channels and Users">
+<!ENTITY pref-irc.open.desc      "A network, channel or user can have its own settings that override the ones in these pages.">
+<!ENTITY pref-irc.open.label     "Settings for Networks, Channels and Users…">
+<!ENTITY pref-irc.open.accesskey "S">
 <!ENTITY startup.chat.label "ChatZilla">
 <!ENTITY startup.chat.accesskey "Z">

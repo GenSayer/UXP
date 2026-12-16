@@ -711,7 +711,9 @@ var DARKSIDE_ADVANCED_TABS = {
 };
 
 function openPreferences(paneID, extraArgs) {
-  let pane = DARKSIDE_PREF_PANES[paneID] || null;
+  // Pale Moon pane names map to suite panes; suite pane ids pass through
+  let pane = DARKSIDE_PREF_PANES[paneID] ||
+             (/_pane$|^status4evar-pane-/.test(paneID) ? paneID : null);
   if (extraArgs && extraArgs["advancedTab"]) {
     pane = DARKSIDE_ADVANCED_TABS[extraArgs["advancedTab"]] || pane;
   }

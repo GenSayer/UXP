@@ -106,7 +106,7 @@ function initMenus()
         getContext: getDefaultContext,
         items:
         [
-         ["cmd-prefs"],
+         ["cmd-prefs",      {visibleif: "!(" + Mozilla + ")"}],
          ["about-profiles", {visibleif: XULRunner}],
          ["install-plugin"],
          ["goto-startup"],

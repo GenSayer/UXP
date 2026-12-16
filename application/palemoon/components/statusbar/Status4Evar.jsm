@@ -132,31 +132,11 @@ Status4Evar.prototype =
     // * updateWindowGripper(true)
   },
 
+  // Darkside: the status bar settings are pages of the suite Preferences
+  // window (Navigator > Status Bar), not a window of their own.
   launchOptions: function(currentWindow)
   {
-    let optionsURL = "chrome://browser/content/statusbar/prefs.xul";
-    let windows = Services.wm.getEnumerator(null);
-    while (windows.hasMoreElements())
-    {
-      let win = windows.getNext();
-      if (win.document.documentURI == optionsURL)
-      {
-        win.focus();
-        return;
-      }
-    }
-    
-    let features = "chrome,titlebar,toolbar,centerscreen";
-    try
-    {
-      let instantApply = Services.prefs.getBoolPref("browser.preferences.instantApply");
-      features += instantApply ? ",dialog=no" : ",modal";
-    }
-    catch(e)
-    {
-      features += ",modal";
-    }
-    currentWindow.openDialog(optionsURL, "", features);
+    currentWindow.openPreferences("status4evar-pane-addonbar");
   }
 
 };

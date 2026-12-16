@@ -7,15 +7,56 @@
 <!-- Darkside: ChatZilla in the suite Preferences window and in the
      Appearance pane's startup list. -->
 
-<!DOCTYPE overlay SYSTEM "chrome://ambassador/locale/pref-irc.dtd">
+<!DOCTYPE overlay [
+<!ENTITY % ircPrefDTD SYSTEM "chrome://ambassador/locale/pref-irc.dtd">
+%ircPrefDTD;
+<!ENTITY % ircPanesDTD SYSTEM "chrome://ambassador/locale/pref-irc-panes.dtd">
+%ircPanesDTD;
+]>
 
 <overlay id="ovABPrefs"
          xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
   <treechildren id="prefsPanelChildren">
-    <treeitem id="ambassadorItem"
+    <treeitem container="true"
+              id="ambassadorItem"
               label="&pref-irc.window.title;"
               prefpane="ambassador_pane"
-              url="chrome://ambassador/content/pref-irc-toolkit.xul"/>
+              url="chrome://ambassador/content/pref-irc-toolkit.xul">
+      <treechildren id="ambassadorChildren">
+        <treeitem id="ircAppearanceItem"
+                  label="&irc.pane.ircAppearance_pane;"
+                  prefpane="ircAppearance_pane"
+                  url="chrome://ambassador/content/pref-irc-appearance.xul"/>
+        <treeitem id="ircInterfaceItem"
+                  label="&irc.pane.ircInterface_pane;"
+                  prefpane="ircInterface_pane"
+                  url="chrome://ambassador/content/pref-irc-interface.xul"/>
+        <treeitem id="ircNotifyItem"
+                  label="&irc.pane.ircNotify_pane;"
+                  prefpane="ircNotify_pane"
+                  url="chrome://ambassador/content/pref-irc-notify.xul"/>
+        <treeitem id="ircFormattingItem"
+                  label="&irc.pane.ircFormatting_pane;"
+                  prefpane="ircFormatting_pane"
+                  url="chrome://ambassador/content/pref-irc-formatting.xul"/>
+        <treeitem id="ircListsItem"
+                  label="&irc.pane.ircLists_pane;"
+                  prefpane="ircLists_pane"
+                  url="chrome://ambassador/content/pref-irc-lists.xul"/>
+        <treeitem id="ircLoggingItem"
+                  label="&irc.pane.ircLogging_pane;"
+                  prefpane="ircLogging_pane"
+                  url="chrome://ambassador/content/pref-irc-logging.xul"/>
+        <treeitem id="ircDCCItem"
+                  label="&irc.pane.ircDCC_pane;"
+                  prefpane="ircDCC_pane"
+                  url="chrome://ambassador/content/pref-irc-dcc.xul"/>
+        <treeitem id="ircStartupItem"
+                  label="&irc.pane.ircStartup_pane;"
+                  prefpane="ircStartup_pane"
+                  url="chrome://ambassador/content/pref-irc-startup.xul"/>
+      </treechildren>
+    </treeitem>
   </treechildren>
 
   <preferences id="appearance_preferences">

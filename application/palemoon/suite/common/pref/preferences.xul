@@ -129,6 +129,31 @@
                     label="&download.label;"
                     prefpane="download_pane"
                     url="chrome://communicator/content/pref/pref-download.xul"/>
+          <!-- Darkside: was the separate Status Bar Preferences window -->
+          <treeitem container="true"
+                    id="statusbarItem"
+                    label="&statusbar.label;"
+                    prefpane="status4evar-pane-addonbar"
+                    url="chrome://browser/content/statusbar/pref-statusbar.xul">
+            <treechildren id="statusbarChildren">
+              <treeitem id="statusTextItem"
+                        label="&statusText.label;"
+                        prefpane="status4evar-pane-status"
+                        url="chrome://browser/content/statusbar/pref-statusbar-text.xul"/>
+              <treeitem id="statusProgressItem"
+                        label="&statusProgress.label;"
+                        prefpane="status4evar-pane-progress"
+                        url="chrome://browser/content/statusbar/pref-statusbar-progress.xul"/>
+              <treeitem id="statusDownloadItem"
+                        label="&statusDownload.label;"
+                        prefpane="status4evar-pane-download"
+                        url="chrome://browser/content/statusbar/pref-statusbar-download.xul"/>
+              <treeitem id="statusAdvancedItem"
+                        label="&statusAdvanced.label;"
+                        prefpane="status4evar-pane-advanced"
+                        url="chrome://browser/content/statusbar/pref-statusbar-advanced.xul"/>
+            </treechildren>
+          </treeitem>
         </treechildren>
       </treeitem>
 

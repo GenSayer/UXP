@@ -143,6 +143,7 @@
 
 </keyset>
 
+<toolbox id="sp-toolbox">
 <menubar id="sp-menubar">
   <menu id="sp-file-menu" label="&fileMenu.label;" accesskey="&fileMenu.accesskey;">
     <menupopup id="sp-menu-filepopup">
@@ -355,6 +356,7 @@
                  label="&pprint.label;"
                  command="sp-cmd-pprint"/>
 </toolbar>
+</toolbox>
 
 
 <popupset id="scratchpad-popups">
