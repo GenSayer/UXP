@@ -118,8 +118,9 @@ this.ZipUtils = {
     return Task.spawn(function* () {
       // Helper function to validate and resolve target paths
       function getTargetPath(basePath, entry) {
-        // Validate path components
-        let parts = entry.split("/");
+        // Validate path components. Directory entries end in "/", which is
+        // not an empty path component.
+        let parts = entry.replace(/\/$/, "").split("/");
         for (let part of parts) {
           // Reject empty parts, '.', and '..' to prevent directory traversal
           if (!part || part === "." || part === "..") {
@@ -134,9 +135,11 @@ this.ZipUtils = {
         
         // Verify the resolved path is within the target directory
         // Add path separator to avoid prefix matching issues
+        // (OS.Path has no "sep" here, so the separator is spelled out.)
+        let sep = OS.Constants.Win ? "\\" : "/";
         let baseDirPath = normalizedBase;
-        if (!baseDirPath.endsWith(OS.Path.sep)) {
-          baseDirPath += OS.Path.sep;
+        if (!baseDirPath.endsWith(sep)) {
+          baseDirPath += sep;
         }
         
         if (!normalizedPath.startsWith(baseDirPath) && normalizedPath !== normalizedBase) {
@@ -165,7 +168,8 @@ this.ZipUtils = {
             yield OS.File.makeDir(path);
           }
           catch (e) {
-            // Directory creation failed, continue
+            dump("extractFilesAsync: failed to create directory " + path + "\n");
+            throw e;
           }
         }
         else {
@@ -178,7 +182,8 @@ this.ZipUtils = {
               yield saveStreamAsync(path, zipReader.getInputStream(entryName), file);
           }
           catch (e) {
-            // File extraction failed, continue
+            dump("extractFilesAsync: failed to extract file " + path + "\n");
+            throw e;
           }
         }
       }
@@ -202,8 +207,9 @@ this.ZipUtils = {
     function getTargetFile(aDir, entry) {
       let target = aDir.clone();
       
-      // Validate path components
-      let parts = entry.split("/");
+      // Validate path components. Directory entries end in "/", which is
+      // not an empty path component.
+      let parts = entry.replace(/\/$/, "").split("/");
       for (let part of parts) {
         // Reject empty parts, '.', and '..' to prevent directory traversal
         if (!part || part === "." || part === "..") {
@@ -240,7 +246,7 @@ this.ZipUtils = {
                           FileUtils.PERMS_DIRECTORY);
           }
           catch (e) {
-            // Directory creation failed, continue
+            dump("extractFiles: failed to create target directory for extraction file = " + target.path + "\n");
           }
         }
       }
