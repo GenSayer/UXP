@@ -179,3 +179,15 @@ statusbar#status-bar > .statusbar-resizerpanel > resizer {
 #offline-status[offline="true"] {
   list-style-image: url("chrome://browser/skin/suite/offline.gif") !important;
 }
+
+/* ::::: IRC Chat: Darkside Modern's own icons (the ChatZilla skin that every
+   theme shares has the Mozilla 1.4 ones) ::::: */
+
+#mini-irc {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-irc.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#tasksMenuIRC {
+  list-style-image: url("chrome://browser/skin/suite/irc-16.gif") !important;
+}

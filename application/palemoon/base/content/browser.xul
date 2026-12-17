@@ -16,6 +16,8 @@
 <?xml-stylesheet href="chrome://devtools/skin/devtools-browser.css" type="text/css"?>
 #endif
 <?xml-stylesheet href="chrome://browser/skin/" type="text/css"?>
+<?xml-stylesheet href="chrome://communicator/skin/tasksOverlay.css" type="text/css"?>
+<?xml-stylesheet href="chrome://ambassador/skin/ambassadorOverlay.css" type="text/css"?>
 <?xml-stylesheet href="chrome://browser/skin/suite/suite.css" type="text/css"?>
 
 <?xul-overlay href="chrome://global/content/editMenuOverlay.xul"?>
@@ -1006,7 +1008,10 @@
                      tooltiptext="&addonBarCloseButton.tooltip;"
                      oncommand="setToolbarVisibility(this.parentNode, false);"/>
       <toolbaritem id="component-bar" removable="true" align="center"
-                   title="&componentBar.label;">
+                   title="&componentBar.label;"
+                   label="&componentBar.label;"
+                   accesskey="&componentBar.accesskey;"
+                   persist="collapsed">
         <toolbarbutton id="mini-nav" class="component-button"
                        tooltiptext="&navigatorComponent.tooltip;"
                        oncommand="DarksideComponents.openNavigator();"/>

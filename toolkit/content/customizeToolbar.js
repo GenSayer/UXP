@@ -18,6 +18,14 @@ function onLoad()
   if ("arguments" in window && window.arguments[0]) {
     InitWithToolbox(window.arguments[0]);
     repositionDialog(window);
+    // Darkside: without a persisted size the window only gets its real size
+    // after loading, so place it again once it has one.
+    let reposition = function() { repositionDialog(window); };
+    window.addEventListener("resize", reposition, false);
+    setTimeout(function() {
+      reposition();
+      window.removeEventListener("resize", reposition, false);
+    }, 1500);
   }
   else if (window.frameElement &&
            "toolbox" in window.frameElement) {
@@ -113,6 +121,19 @@ function repositionDialog(aWindow)
   var screenX = gToolbox.boxObject.screenX
                 + ((gToolbox.boxObject.width - width) / 2);
   var screenY = gToolbox.boxObject.screenY + gToolbox.boxObject.height;
+
+  // Darkside: keep it on the screen. At 800x600 it ran off the right edge,
+  // hiding the Done button.
+  if (aWindow == window) {
+    let w = window.outerWidth || parseInt(width) || 0;
+    let h = window.outerHeight || 0;
+    if (isNaN(screenX))
+      screenX = gToolbox.boxObject.screenX;
+    screenX = Math.max(screen.availLeft,
+                       Math.min(screenX, screen.availLeft + screen.availWidth - w));
+    screenY = Math.max(screen.availTop,
+                       Math.min(screenY, screen.availTop + screen.availHeight - h));
+  }
 
   aWindow.moveTo(screenX, screenY);
 }

@@ -2,14 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Darkside: the IRC Chat icons of Mozilla 1.4's ChatZilla, kept with the
-   other component icons in the theme (chrome://browser/skin/suite/). */
+/* Darkside: the IRC Chat icons of Mozilla 1.4's ChatZilla. This is the
+   classic/1.0 skin every theme falls back to, so it carries its own copies;
+   Darkside Modern swaps in its own icons (communicator/tasksOverlay.css). */
 
 #mini-irc {
-  list-style-image: url("chrome://browser/skin/suite/taskbar-irc.gif");
+  list-style-image: url("chrome://ambassador/skin/images/taskbar-irc.gif");
   -moz-image-region: auto;
 }
 
 #tasksMenuIRC {
-  list-style-image: url("chrome://browser/skin/suite/irc-16.gif");
+  list-style-image: url("chrome://ambassador/skin/images/irc-16.gif");
 }

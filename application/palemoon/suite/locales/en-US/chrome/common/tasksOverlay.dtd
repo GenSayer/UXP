@@ -58,3 +58,7 @@
 <!ENTITY syncSetup.accesskey       "S">
 <!ENTITY syncSyncNowItem.label     "Sync Now">
 <!ENTITY syncSyncNowItem.accesskey "S">
+
+<!-- Darkside: View > Show/Hide and the toolbar context menu -->
+<!ENTITY componentBar.label "Component Bar">
+<!ENTITY componentBar.accesskey "o">

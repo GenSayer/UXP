@@ -80,6 +80,8 @@ browser.jar:
 	content/ambassador/devtools.js                                  (xul/content/devtools.js)
 	skin/classic/ambassador/ambassador.css                          (xul/skin/ambassador.css)
 	skin/classic/ambassador/ambassadorOverlay.css                   (xul/skin/ambassadorOverlay.css)
+	skin/classic/ambassador/images/taskbar-irc.gif                  (xul/skin/images/taskbar-irc.gif)
+	skin/classic/ambassador/images/irc-16.gif                       (xul/skin/images/irc-16.gif)
 	skin/classic/ambassador/channels.css                            (xul/skin/channels.css)
 	skin/classic/ambassador/security-info.css                       (xul/skin/security-info.css)
 	skin/classic/ambassador/install-plugin.css                      (xul/skin/install-plugin.css)

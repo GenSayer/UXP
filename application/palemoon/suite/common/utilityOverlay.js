@@ -345,6 +345,9 @@ function onViewToolbarsPopupShowing(aEvent, aInsertPoint)
   var deadItems = popup.getElementsByAttribute("toolbarid", "*");
   for (let i = deadItems.length - 1; i >= 0; --i)
     deadItems[i].remove();
+  deadItems = popup.getElementsByAttribute("darksideToggle", "*");
+  for (let i = deadItems.length - 1; i >= 0; --i)
+    deadItems[i].remove();
 
   // Thunderbird/Lightning function signature is:
   // onViewToolbarsPopupShowing(aEvent, toolboxIds, aInsertPoint)
@@ -385,6 +388,43 @@ function onViewToolbarsPopupShowing(aEvent, aInsertPoint)
     menuItem.setAttribute("checked", !isHidden);
     popup.insertBefore(menuItem, firstMenuItem);
   });
+
+  // Darkside: the status bar (the View menu has its own item) and the
+  // Component Bar, as in Navigator's menus.
+  var statusItem = document.getElementById("menu_showTaskbar");
+  var statusBar = document.getElementById("status-bar");
+  if (statusBar && popup.id == "toolbar-context-menu") {
+    let menuItem = document.createElement("menuitem");
+    menuItem.setAttribute("darksideToggle", "status-bar");
+    menuItem.setAttribute("type", "checkbox");
+    menuItem.setAttribute("label", statusItem ? statusItem.getAttribute("label") : "");
+    menuItem.setAttribute("accesskey", statusItem ? statusItem.getAttribute("accesskey") : "");
+    menuItem.setAttribute("checked", statusBar.getAttribute("hidden") != "true");
+    menuItem.addEventListener("command", function() {
+      goToggleToolbar("status-bar", "menu_showTaskbar");
+    }, false);
+    popup.insertBefore(menuItem, firstMenuItem);
+  }
+
+  var componentBar = document.getElementById("component-bar");
+  if (componentBar && componentBar.hasAttribute("menulabel")) {
+    let menuItem = document.createElement("menuitem");
+    menuItem.setAttribute("darksideToggle", "component-bar");
+    menuItem.setAttribute("type", "checkbox");
+    menuItem.setAttribute("label", componentBar.getAttribute("menulabel"));
+    menuItem.setAttribute("accesskey", componentBar.getAttribute("menuaccesskey"));
+    menuItem.setAttribute("checked", componentBar.getAttribute("collapsed") != "true");
+    menuItem.addEventListener("command", function(aEvent) {
+      let show = aEvent.originalTarget.getAttribute("checked") == "true";
+      componentBar.setAttribute("collapsed", !show);
+      document.persist("component-bar", "collapsed");
+    }, false);
+    // after Status Bar in the View menu
+    if (statusItem && statusItem.parentNode == popup)
+      popup.insertBefore(menuItem, statusItem.nextSibling);
+    else
+      popup.insertBefore(menuItem, firstMenuItem);
+  }
 }
 
 function onToolbarModePopupShowing(aEvent)

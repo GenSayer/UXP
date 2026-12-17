@@ -7486,6 +7486,14 @@ nsWindow::GetAccessible()
 
 void nsWindow::SetWindowTranslucencyInner(nsTransparencyMode aMode)
 {
+  // Darkside: Windows 9x has no layered windows (UpdateLayeredWindow is a
+  // stub there), so a see-through window is never drawn at all: add-on
+  // install balloons and other arrow panels were invisible. Keep such
+  // windows opaque; the themes draw arrow panels as plain boxes.
+  static const bool sIsWin9x = (::GetVersion() & 0x80000000) != 0;
+  if (sIsWin9x && aMode == eTransparencyTransparent)
+    aMode = eTransparencyOpaque;
+
   if (aMode == mTransparencyMode)
     return;
 

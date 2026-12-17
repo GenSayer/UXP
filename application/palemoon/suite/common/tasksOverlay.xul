@@ -103,7 +103,9 @@
       </menu>
 
 
-  <statusbarpanel id="component-bar" persist="collapsed">
+  <statusbarpanel id="component-bar" persist="collapsed"
+                  menulabel="&componentBar.label;"
+                  menuaccesskey="&componentBar.accesskey;">
     <toolbarbutton class="taskbutton" id="mini-nav" oncommand="toNavigator();"
                    tooltiptext="&taskNavigator.tooltip;"/>
   </statusbarpanel>

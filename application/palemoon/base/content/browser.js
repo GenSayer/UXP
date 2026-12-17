@@ -4444,7 +4444,8 @@ function onViewToolbarsPopupShowing(aEvent, aInsertPoint) {
   // Empty the menu
   for (var i = popup.childNodes.length-1; i >= 0; --i) {
     var deadItem = popup.childNodes[i];
-    if (deadItem.hasAttribute("toolbarId")) {
+    if (deadItem.hasAttribute("toolbarId") ||
+        deadItem.hasAttribute("darksideToggle")) {
       popup.removeChild(deadItem);
     }
   }
@@ -4483,6 +4484,41 @@ function onViewToolbarsPopupShowing(aEvent, aInsertPoint) {
 
       menuItem.addEventListener("command", onViewToolbarCommand, false);
     }
+  }
+
+  // Darkside: the Component Bar, as in Netscape 7's View > Show/Hide, and
+  // (in the toolbar context menu; the View menu has it at the top) My
+  // Sidebar.
+  let componentBar = document.getElementById("component-bar");
+  if (componentBar && componentBar.parentNode &&
+      componentBar.parentNode.localName == "toolbar") {
+    let menuItem = document.createElement("menuitem");
+    menuItem.setAttribute("id", popup.id + "_componentBar");
+    menuItem.setAttribute("darksideToggle", "component-bar");
+    menuItem.setAttribute("type", "checkbox");
+    menuItem.setAttribute("label", componentBar.getAttribute("label"));
+    menuItem.setAttribute("accesskey", componentBar.getAttribute("accesskey"));
+    menuItem.setAttribute("checked", componentBar.getAttribute("collapsed") != "true");
+    menuItem.addEventListener("command", function(aEvent) {
+      let show = aEvent.originalTarget.getAttribute("checked") == "true";
+      componentBar.setAttribute("collapsed", !show);
+      document.persist("component-bar", "collapsed");
+    }, false);
+    popup.insertBefore(menuItem, firstMenuItem);
+  }
+
+  if (popup.id == "toolbar-context-menu") {
+    let sidebarItem = document.getElementById("menu_mySidebar");
+    let menuItem = document.createElement("menuitem");
+    menuItem.setAttribute("id", popup.id + "_mySidebar");
+    menuItem.setAttribute("darksideToggle", "sidebar");
+    menuItem.setAttribute("type", "checkbox");
+    menuItem.setAttribute("observes", "viewMySidebar");
+    if (sidebarItem) {
+      menuItem.setAttribute("label", sidebarItem.getAttribute("label"));
+      menuItem.setAttribute("accesskey", sidebarItem.getAttribute("accesskey"));
+    }
+    popup.insertBefore(menuItem, firstMenuItem);
   }
 }
 

@@ -48,6 +48,7 @@
 <!ENTITY showHideMenu.label           "Show/Hide">
 <!ENTITY showHideMenu.accesskey       "w">
 <!ENTITY componentBar.label           "Component Bar">
+<!ENTITY componentBar.accesskey       "o">
 <!ENTITY componentBar.accesskey       "C">
 <!ENTITY navigatorComponent.tooltip   "Navigator">
 <!ENTITY mailComponent.tooltip        "Mail &amp; Newsgroups">

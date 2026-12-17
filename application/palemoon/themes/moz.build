@@ -9,3 +9,7 @@ if toolkit in ('gtk2', 'gtk3', 'qt'):
     DIRS += ['linux']
 else:
     DIRS += ['windows']
+
+# Darkside: SeaMonkey 2's Classic skins as the fallback for themes that have
+# none for the suite's packages (see seamonkey/jar.mn).
+DIRS += ['seamonkey']
