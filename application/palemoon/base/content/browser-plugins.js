@@ -472,11 +472,52 @@ var gPluginHandler = {
   _clickToPlayNotificationEventCallback: function(event) {
     if (event == "showing") {
       gPluginHandler._makeCenterActions(this);
+      if (Services.prefs.getBoolPref("darkside.notifications.dialogs", true))
+        gPluginHandler._makeDialogActions(this);
     } else if (event == "dismissed") {
       // Once the popup is dismissed, clicking the icon should show the full
       // list again
       this.options.primaryPlugin = null;
     }
+  },
+
+  // Darkside: plug-in notifications are asked in a dialog (see
+  // PopupNotifications.jsm), which has buttons rather than the balloon's
+  // per-plug-in menus. Ask about the plug-in that was clicked, or about all
+  // of the page's plug-ins that aren't running yet.
+  _makeDialogActions: function(notification) {
+    let actions = notification.options.centerActions || [];
+    let primary = notification.options.primaryPlugin;
+    let asked = actions.filter(a => primary ? a.permissionString == primary :
+                                    a.fallbackType == Ci.nsIObjectLoadingContent.PLUGIN_CLICK_TO_PLAY);
+    notification.mainAction = null;
+    notification.secondaryActions = null;
+    if (!asked.length) {
+      notification.message = "";
+      return;
+    }
+    let host = notification.browser.currentURI.host || notification.browser.currentURI.spec;
+    notification.message = asked.length == 1 ?
+      gNavigatorBundle.getFormattedString("pluginActivateNew.message", [asked[0].pluginName, host]) :
+      gNavigatorBundle.getFormattedString("pluginActivateMultiple.message", [host]);
+    let apply = state => () => {
+      for (let info of asked)
+        gPluginHandler._updatePluginPermission(notification, info, state);
+    };
+    notification.mainAction = {
+      label: gNavigatorBundle.getString("pluginActivateNow.label"),
+      accessKey: gNavigatorBundle.getString("pluginActivateNow.accesskey"),
+      callback: apply("allownow")
+    };
+    notification.secondaryActions = [{
+      label: gNavigatorBundle.getString("pluginActivateAlways.label"),
+      accessKey: gNavigatorBundle.getString("pluginActivateAlways.accesskey"),
+      callback: apply("allowalways")
+    }, {
+      label: gNavigatorBundle.getString("pluginBlockNow.label"),
+      accessKey: gNavigatorBundle.getString("pluginBlockNow.accesskey"),
+      callback: apply("block")
+    }];
   },
 
   _makeCenterActions: function(notification) {

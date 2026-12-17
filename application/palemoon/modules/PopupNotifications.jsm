@@ -19,6 +19,13 @@ const ICON_ATTRIBUTE_SHOWING = "showing";
 
 const PREF_SECURITY_DELAY = "security.notification_enable_delay";
 
+// Darkside: notifications are asked in dialogs, as in Netscape 7 and
+// Mozilla 1.4, not in a balloon hanging off the address bar.
+const DIALOG_URL = "chrome://browser/content/notificationDialog.xul";
+const PREF_USE_DIALOGS = "darkside.notifications.dialogs";
+// informational notifications a dialog would only get in the way of
+const DIALOG_SILENT = new Set(["pointerLock"]);
+
 var popupNotificationsMap = new WeakMap();
 var gNotificationParents = new WeakMap;
 
@@ -136,6 +143,10 @@ this.PopupNotifications = function PopupNotifications(tabbrowser, panel, iconBox
   this.tabbrowser = tabbrowser;
   this.iconBox = iconBox;
   this.buttonDelay = Services.prefs.getIntPref(PREF_SECURITY_DELAY);
+  this._useDialogs = Services.prefs.getBoolPref(PREF_USE_DIALOGS, true);
+  this._dialogQueue = [];
+  this._dialogOpen = false;
+  this._dialogTimer = null;
 
   this.panel.addEventListener("popuphidden", this, true);
 
@@ -353,6 +364,9 @@ PopupNotifications.prototype = {
    * Returns true if the notification popup is currently being displayed.
    */
   get isPanelOpen() {
+    if (this._useDialogs)
+      return this._dialogOpen;
+
     let panelState = this.panel.state;
 
     return panelState == "showing" || panelState == "open";
@@ -654,6 +668,11 @@ PopupNotifications.prototype = {
   },
 
   _showPanel: function(notificationsToShow, anchorElement) {
+    if (this._useDialogs) {
+      this._queueDialogs(notificationsToShow);
+      return;
+    }
+
     this.panel.hidden = false;
 
     notificationsToShow.forEach(function(n) {
@@ -986,6 +1005,153 @@ PopupNotifications.prototype = {
 
     this._remove(target.notification);
     this._update();
+  },
+
+  /* ::::: Darkside: notifications as dialogs ::::: */
+
+  _queueDialogs: function(aNotifications) {
+    aNotifications.forEach(function(n) {
+      if (n != this._dialogNotification && this._dialogQueue.indexOf(n) == -1)
+        this._dialogQueue.push(n);
+    }, this);
+    // Open the dialog from the event loop, not from show(): callers expect
+    // show() to return before the notification is answered.
+    if (!this._dialogOpen && !this._dialogTimer) {
+      this._dialogTimer = this.window.setTimeout(() => {
+        this._dialogTimer = null;
+        this._nextDialog();
+      }, 0);
+    }
+  },
+
+  _isCurrent: function(n) {
+    let notifications = this._getNotificationsForBrowser(n.browser);
+    return notifications && notifications.indexOf(n) != -1 &&
+           !n.dismissed && n.browser == this.tabbrowser.selectedBrowser;
+  },
+
+  _nextDialog: function() {
+    let n;
+    while ((n = this._dialogQueue.shift())) {
+      if (!this._isCurrent(n))
+        continue;
+      if (DIALOG_SILENT.has(n.id)) {
+        n.dismissed = true;
+        continue;
+      }
+      break;
+    }
+    if (!n)
+      return;
+
+    // The showing event may fill in the message and actions (plug-ins do).
+    this._fireCallback(n, NOTIFICATION_EVENT_SHOWING);
+    if (!n.message && !n.mainAction) {
+      n.dismissed = true;
+      this._update();
+      this._nextDialogLater();
+      return;
+    }
+
+    let bundle = Services.strings.createBundle(
+      "chrome://browser/locale/notificationDialog.properties");
+    let brandName = Services.strings.createBundle(
+      "chrome://branding/locale/brand.properties").GetStringFromName("brandShortName");
+    let string = function(aName) {
+      try {
+        return bundle.GetStringFromName(aName);
+      } catch (e) {
+        return aName;
+      }
+    };
+
+    let title = brandName;
+    if (/^(addon|xpinstall)/.test(n.id))
+      title = string("title.softwareInstall");
+    else if (/password/.test(n.id))
+      title = string("title.passwordManager");
+    else if (/plugin/.test(n.id))
+      title = string("title.plugins");
+
+    let buttons = [];
+    if (n.mainAction) {
+      buttons.push(n.mainAction);
+      (n.secondaryActions || []).forEach(a => buttons.push(a));
+      buttons.push({ label: string("notNow"), accessKey: string("notNow.accesskey") });
+    } else {
+      buttons.push({ label: string("ok"), accessKey: "" });
+    }
+
+    let icon = n.mainAction ? "question" : "message";
+    if (/(failed|error|blocked|disabled|cancelled)/.test(n.id))
+      icon = "alert";
+
+    let args = {
+      title: title,
+      message: n.message,
+      icon: icon,
+      buttons: buttons.map(b => ({ label: b.label, accessKey: b.accessKey })),
+      defaultButton: 0,
+      delay: n.mainAction ? this.buttonDelay : 0,
+      checkbox: null
+    };
+    let checkbox = n.options.checkbox;
+    if (checkbox && checkbox.label) {
+      args.checkbox = {
+        label: checkbox.label,
+        checked: n._checkboxChecked != null ? n._checkboxChecked : !!checkbox.checked,
+        checkedState: checkbox.checkedState,
+        uncheckedState: checkbox.uncheckedState
+      };
+    }
+    args.wrappedJSObject = args;
+
+    this._dialogNotification = n;
+    this._dialogOpen = true;
+    n.timeShown = this.window.performance.now();
+    this._fireCallback(n, NOTIFICATION_EVENT_SHOWN);
+    try {
+      this.window.openDialog(DIALOG_URL, "_blank",
+                             "chrome,modal,centerscreen,dialog,titlebar", args);
+    } catch (e) {
+      Cu.reportError(e);
+    }
+    this._dialogOpen = false;
+    this._dialogNotification = null;
+
+    let notifications = this._getNotificationsForBrowser(n.browser);
+    if (notifications && notifications.indexOf(n) != -1) {
+      if (args.checkbox)
+        n._checkboxChecked = args.checkboxChecked;
+      let result = args.result;
+      let actionCount = n.mainAction ? 1 + (n.secondaryActions || []).length : 0;
+      if (result >= 0 && result < actionCount) {
+        let action = result == 0 ? n.mainAction : n.secondaryActions[result - 1];
+        try {
+          action.callback.call(undefined, { checkboxChecked: !!args.checkboxChecked });
+        } catch (e) {
+          Cu.reportError(e);
+        }
+        this._remove(n);
+      } else if (n.options.removeOnDismissal || !n.mainAction) {
+        // "Not Now", OK or the close box
+        this._remove(n);
+      } else {
+        n.dismissed = true;
+        this._fireCallback(n, NOTIFICATION_EVENT_DISMISSED);
+      }
+    }
+    this._update();
+    this._nextDialogLater();
+  },
+
+  _nextDialogLater: function() {
+    if (this._dialogQueue.length && !this._dialogTimer) {
+      this._dialogTimer = this.window.setTimeout(() => {
+        this._dialogTimer = null;
+        this._nextDialog();
+      }, 0);
+    }
   },
 
   _notify: function(topic) {

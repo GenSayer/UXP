@@ -153,6 +153,15 @@ const gXPInstallObserver = {
           options.contentWindow = null;
           options.sourceURI = null;
         };
+        // Darkside: a progress window with a Cancel button, as Mozilla 1.4's
+        // Software Installation progress, instead of a balloon.
+        if (Services.prefs.getBoolPref("darkside.notifications.dialogs", true)) {
+          let args = { installs: installInfo.installs };
+          args.wrappedJSObject = args;
+          window.openDialog("chrome://browser/content/xpinstallProgress.xul",
+                            "_blank", "chrome,dialog,centerscreen,dependent", args);
+          break;
+        }
         PopupNotifications.show(browser, notificationID, messageString, anchorID,
                                 null, null, options);
         break;

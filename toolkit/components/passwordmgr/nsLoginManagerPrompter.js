@@ -1473,6 +1473,11 @@ LoginManagerPrompter.prototype = {
   _getPopupNote : function () {
     let popupNote = null;
 
+    // Ask in dialogs, as the old Password Manager did, when the application
+    // wants that (Darkside).
+    if (Services.prefs.getBoolPref("signon.useDialogs", false))
+      return null;
+
     try {
       let { win: notifyWin } = this._getNotifyWindow();
 
@@ -1492,6 +1497,9 @@ LoginManagerPrompter.prototype = {
    */
   _getNotifyBox : function () {
     let notifyBox = null;
+
+    if (Services.prefs.getBoolPref("signon.useDialogs", false))
+      return null;
 
     try {
       let { win: notifyWin } = this._getNotifyWindow();

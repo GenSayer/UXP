@@ -39,6 +39,10 @@
                               accesskey="&newMessage.accesskey;"
                               key="key_newMessage"
                               oncommand="DarksideComponents.newMessage();"/>
+                    <menuitem id="menu_newContact"
+                              label="&newContact.label;"
+                              accesskey="&newContact.accesskey;"
+                              oncommand="window.openDialog('chrome://messenger/content/addressbook/abNewCardDialog.xul', '', 'chrome,modal,resizable=no,centerscreen');"/>
                     <menuitem id="menu_newComposer"
                               label="&newComposerPage.label;"
                               accesskey="&newComposerPage.accesskey;"
@@ -435,6 +439,10 @@
                 label="&bookmarkThisPageCmd.label;"
                 command="Browser:AddBookmarkAs"
                 key="addBookmarkAsKb"/>
+      <menuitem id="menu_fileBookmark"
+                class="menuitem-iconic"
+                label="&fileBookmarkCmd.label;"
+                command="Browser:FileBookmark"/>
       <menuitem id="bookmarksShowAll"
                 class="menuitem-iconic"
                 label="&manageBookmarks.label;"

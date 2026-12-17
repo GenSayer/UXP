@@ -969,6 +969,12 @@ pref("browser.bookmarks.editDialog.firstEditField", "namePicker");
 // Prompt for master password on application startup?
 pref("signon.startup.prompt", false);
 
+// Darkside: ask notifications ("Remember this password?", "Allow this site to
+// install software?") in dialogs, as Netscape 7 and Mozilla 1.4 did, instead
+// of in balloons hanging off the address bar.
+pref("darkside.notifications.dialogs", true);
+pref("signon.useDialogs", true);
+
 // Whether to use a panel that looks like an OS X sheet for customization
 pref("toolbar.customization.usesheet", false);
 

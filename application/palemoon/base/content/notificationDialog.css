@@ -1,0 +1,25 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+#notificationDialog {
+  min-width: 26em;
+}
+
+#notificationMessage {
+  max-width: 30em;
+  margin-bottom: 8px;
+}
+
+#notificationWarning {
+  max-width: 30em;
+  font-weight: bold;
+}
+
+#notificationButtons {
+  margin-top: 10px;
+}
+
+#notificationButtons > button {
+  min-width: 6.3em;
+}

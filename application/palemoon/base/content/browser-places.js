@@ -279,6 +279,40 @@ var PlacesCommandHook = {
   bookmarkPage: function(aBrowser, aParent, aShowEditUI) {
     var uri = aBrowser.currentURI;
     var itemId = PlacesUtils.getMostRecentBookmarkForURI(uri);
+
+    // Darkside: no balloon. Ask in the Add Bookmark dialog (File Bookmark...)
+    // or the bookmark's Properties, as Netscape 7 did.
+    if (aShowEditUI &&
+        Services.prefs.getBoolPref("darkside.notifications.dialogs", true)) {
+      if (gURLBar) {
+        gURLBar.handleRevert();
+      }
+      if (itemId != -1) {
+        PlacesUIUtils.showBookmarkDialog({ action: "edit",
+                                           type: "bookmark",
+                                           itemId: itemId,
+                                           hiddenRows: [ "folderPicker" ] },
+                                         window);
+        return;
+      }
+      let title;
+      try {
+        let doc = aBrowser.webNavigation.document;
+        title = /^about:(neterror|certerror|blocked)/.test(doc.documentURI) ?
+                PlacesUtils.history.getPageTitle(uri) : doc.title;
+      } catch (e) {}
+      PlacesUIUtils.showBookmarkDialog({ action: "add",
+                                         type: "bookmark",
+                                         uri: uri,
+                                         title: title || uri.spec,
+                                         hiddenRows: [ "description",
+                                                       "location",
+                                                       "loadInSidebar",
+                                                       "keyword" ] },
+                                       window);
+      return;
+    }
+
     if (itemId == -1) {
       // Copied over from addBookmarkForBrowser:
       // Bug 52536: We obtain the URL and title from the nsIWebNavigation

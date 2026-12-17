@@ -858,23 +858,32 @@ toolbarbutton[pmkit-button="true"] > .toolbarbutton-badge-stack > .toolbarbutton
   -moz-box-orient: vertical;
 }
 
-/* Darkside: arrow panels as plain boxes on Windows 98/Me, which can't draw
-   see-through windows (the panel was invisible). Set on the window by
-   DarksideDelayedStartup(); applies whatever the theme. */
-:root[darkside-win9x] panel[type="arrow"] {
+/* Darkside: no balloons. The few panels left that are drawn as balloons
+   (date and time pickers, form validation messages) are plain boxes, as
+   Netscape 7's popups were, whatever the theme. Windows 98/Me also can't
+   draw the see-through balloon windows at all. */
+panel[type="arrow"] {
   -moz-appearance: none !important;
-  background: -moz-Dialog !important;
+  background: transparent !important;
   margin: 0 !important;
   padding: 0 !important;
   border: none !important;
 }
 
-:root[darkside-win9x] panel[type="arrow"] .panel-arrowbox {
+panel[type="arrow"] .panel-arrowbox {
   display: none !important;
 }
 
-:root[darkside-win9x] panel[type="arrow"] .panel-arrowcontent {
+panel[type="arrow"] .panel-arrowcontent {
+  -moz-appearance: none !important;
   margin: 0 !important;
+  border: 1px solid ThreeDShadow !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+  background: -moz-Dialog !important;
+  color: -moz-DialogText !important;
+}
+
+:root[darkside-win9x] panel[type="arrow"] {
+  background: -moz-Dialog !important;
 }

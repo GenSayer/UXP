@@ -21,6 +21,11 @@ browser.jar:
   content/browser/browser-title.css             (content/browser-title.css)
 * content/browser/browser.js                    (content/browser.js)
 * content/browser/browser.xul                   (content/browser.xul)
+  content/browser/notificationDialog.xul        (content/notificationDialog.xul)
+  content/browser/notificationDialog.js         (content/notificationDialog.js)
+  content/browser/notificationDialog.css        (content/notificationDialog.css)
+  content/browser/xpinstallProgress.xul         (content/xpinstallProgress.xul)
+  content/browser/xpinstallProgress.js          (content/xpinstallProgress.js)
 #ifdef MOZ_DEVTOOLS
   content/browser/browser-devtools-theme.js     (content/browser-devtools-theme.js)
 #endif

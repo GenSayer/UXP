@@ -11,10 +11,10 @@
 <!ENTITY enter.accesskey "E">
 <!ENTITY chooseFile.label "Choose File…">
 <!ENTITY chooseFile.accesskey "C">
-<!ENTITY newPrivate.label "New private window">
-<!ENTITY newWindow.label "New browser window">
-<!ENTITY newTab.label "New browser tab">
-<!ENTITY currentTab.label "Current browser tab">
+<!ENTITY newPrivate.label "New private Navigator window">
+<!ENTITY newWindow.label "New Navigator window">
+<!ENTITY newTab.label "New Navigator tab">
+<!ENTITY currentTab.label "Current Navigator tab">
 <!ENTITY editNewWindow.label "New Composer window">
 <!ENTITY open.label "Open">
 <!ENTITY caption.label "Open Web Location">

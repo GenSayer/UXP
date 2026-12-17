@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: the progress of an add-on download in a small window with a
+     Cancel button, as Mozilla 1.4's Software Installation progress window,
+     instead of a balloon. Opened by browser-addons.js. -->
+
+<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+
+<dialog id="xpinstallProgress"
+        xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+        buttons="cancel"
+        style="min-width: 28em;"
+        onload="XPInstallProgress.init();"
+        onunload="XPInstallProgress.uninit();"
+        ondialogcancel="return XPInstallProgress.cancel();">
+
+  <script type="application/javascript"
+          src="chrome://browser/content/xpinstallProgress.js"/>
+
+  <vbox id="installs" flex="1"/>
+</dialog>

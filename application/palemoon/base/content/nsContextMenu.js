@@ -1463,7 +1463,7 @@ nsContextMenu.prototype = {
   },
 
   bookmarkThisPage: function() {
-    window.top.PlacesCommandHook.bookmarkPage(this.browser, PlacesUtils.bookmarksMenuFolderId, true);
+    window.top.PlacesCommandHook.bookmarkPage(this.browser, PlacesUtils.bookmarksMenuFolderId, false);
   },
 
   bookmarkLink: function() {

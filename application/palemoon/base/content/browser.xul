@@ -581,6 +581,10 @@
                     label="&bookmarkThisPageCmd.label;"
                     command="Browser:AddBookmarkAs"
                     key="addBookmarkAsKb"/>
+          <menuitem id="BMB_fileBookmark"
+                    class="menuitem-iconic"
+                    label="&fileBookmarkCmd.label;"
+                    command="Browser:FileBookmark"/>
           <menuitem id="BMB_subscribeToPageMenuitem"
                     class="menuitem-iconic"
                     label="&subscribeToPageMenuitem.label;"

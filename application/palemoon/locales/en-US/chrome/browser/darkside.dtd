@@ -30,7 +30,9 @@
 <!ENTITY newMessage.label             "Message">
 <!ENTITY newMessage.accesskey         "M">
 <!ENTITY newComposerPage.label        "Composer Page">
-<!ENTITY newComposerPage.accesskey    "C">
+<!ENTITY newContact.label            "Contact…">
+<!ENTITY newContact.accesskey        "C">
+<!ENTITY newComposerPage.accesskey    "P">
 <!ENTITY editPageCmd.label            "Edit Page">
 <!ENTITY editPageCmd.accesskey        "i">
 <!ENTITY addressBookCmd.label         "Address Book">
