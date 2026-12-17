@@ -468,8 +468,9 @@ var gPopupBlockerObserver = {
       return;
     }
 
+    // Darkside: the icon is in the status bar, so open the menu upwards
     document.getElementById("blockedPopupOptions")
-            .openPopup(this._reportButton, "after_end", 0, 2, false, false, aEvent);
+            .openPopup(this._reportButton, "before_end", 0, -2, false, false, aEvent);
   },
 
   handleEvent: function(aEvent) {
@@ -477,20 +478,19 @@ var gPopupBlockerObserver = {
       return;
     }
 
-    if (!this._reportButton && gURLBar) {
-      this._reportButton = document.getElementById("page-report-button");
-    }
+    // Darkside: the icon is in the status bar, and may have been
+    // customized away
+    this._reportButton = document.getElementById("page-report-button");
 
     if (!gBrowser.selectedBrowser.blockedPopups ||
         !gBrowser.selectedBrowser.blockedPopups.length) {
-      // Hide the icon in the location bar (if the location bar exists)
-      if (gURLBar) {
+      if (this._reportButton) {
         this._reportButton.hidden = true;
       }
       return;
     }
 
-    if (gURLBar) {
+    if (this._reportButton) {
       this._reportButton.hidden = false;
     }
 

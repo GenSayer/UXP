@@ -77,3 +77,4 @@
 <!ENTITY downloadManagerCloseButton.label "Close">
 <!ENTITY downloadManagerClose.commandkey "w">
 <!ENTITY manageBookmarks.label      "Manage Bookmarks…">
+<!ENTITY pageStatusIcons.label      "Page Status Icons">

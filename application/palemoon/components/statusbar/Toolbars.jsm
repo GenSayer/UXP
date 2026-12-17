@@ -195,6 +195,28 @@ ClassicS4EToolbars.prototype =
           this._window.setToolbarVisibility(addon_bar, true);
         }
       }
+
+      // Darkside: the page icons (blocked pop-ups, feeds, put-off requests)
+      // moved from the location bar to the status bar. Add them once to a
+      // status bar set up before then; after that, they're the user's to
+      // remove.
+      const PAGE_ICONS_PREF = "darkside.statusbar.pageIconsAdded";
+      if (!Services.prefs.getBoolPref(PAGE_ICONS_PREF, false))
+      {
+        Services.prefs.setBoolPref(PAGE_ICONS_PREF, true);
+        let items = addon_bar.currentSet.split(",");
+        if (items.indexOf("page-status-icons") == -1)
+        {
+          let before = ["offline-button", "security-button", "status-bar"]
+                         .map(id => items.indexOf(id)).filter(i => i > -1);
+          let at = before.length ? before[0] : items.length;
+          items.splice(at, 0, "page-status-icons");
+          let currentSet = items.join(",");
+          addon_bar.currentSet = currentSet;
+          addon_bar.setAttribute("currentset", currentSet);
+          document.persist(addon_bar.id, "currentset");
+        }
+      }
     }
   },
 

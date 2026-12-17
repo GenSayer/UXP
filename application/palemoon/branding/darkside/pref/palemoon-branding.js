@@ -51,3 +51,7 @@ pref("layout.frame_rate", 30);
 
 // Netscape keeps "Document: Done" in the status bar until the next load
 pref("status4evar.status.timeout", 0);
+
+// Netscape 7's location bar had only the page icon and the address: no site
+// name or padlock next to the icon (the padlock is in the status bar)
+pref("browser.identity.ssl_domain_display", 0);

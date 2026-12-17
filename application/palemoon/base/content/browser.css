@@ -887,3 +887,97 @@ panel[type="arrow"] .panel-arrowcontent {
 :root[darkside-win9x] panel[type="arrow"] {
   background: -moz-Dialog !important;
 }
+
+/* Darkside: the page icons in the status bar. The themes draw the request
+   icons as a tab hanging off the location bar; in the status bar they are
+   plain icons. The status bar's panels are 13px inside their borders, so
+   the 16px icons overhang their panel (over the icons' transparent edges)
+   instead of making the whole bar taller. */
+#page-status-icons > #notification-popup-box {
+  background: none !important;
+  border: none !important;
+  -moz-border-image: none !important;
+  border-image: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+#page-status-icons > #page-report-button,
+#page-status-icons > #ub-feed-button,
+#page-status-icons .notification-anchor-icon {
+  -moz-appearance: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-height: 0 !important;
+  margin: -2px 2px -1px !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* the feed icon is a solid square, so it can't overhang the panel's top
+   edge without covering it: draw it at 14px instead */
+#page-status-icons > #ub-feed-button {
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 2px -1px !important;
+}
+
+#page-status-icons > #ub-feed-button > .button-box,
+#page-status-icons > #ub-feed-button .button-icon {
+  min-height: 0 !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+#page-status-icons .notification-anchor-icon {
+  cursor: pointer;
+}
+
+/* Darkside: no site or organization name next to the page icon, as in
+   Netscape 7. The status bar padlock and Page Info say who the site is. */
+#identity-icon-labels {
+  display: none !important;
+}
+
+/* Darkside: the online/offline icon and padlock for themes that don't draw
+   them (Strata and other Pale Moon themes), from the communicator skin,
+   which falls back to SeaMonkey's. Darkside's own themes draw their own. */
+#offline-button {
+  list-style-image: url("chrome://communicator/skin/icons/online.png");
+}
+
+#offline-button[checked="true"] {
+  list-style-image: url("chrome://communicator/skin/icons/offline.png");
+}
+
+#security-button {
+  list-style-image: url("chrome://communicator/skin/icons/lock-insecure-16.png");
+}
+
+#security-button[level="high"],
+#security-button[level="low"] {
+  list-style-image: url("chrome://communicator/skin/icons/lock-secure-16.png");
+}
+
+#security-button[level="broken"] {
+  list-style-image: url("chrome://communicator/skin/icons/lock-broken-16.png");
+}
+
+/* Darkside: Pale Moon parts that Netscape 7 didn't have, hidden whatever the
+   theme (Darkside's own themes hide them too):
+   - the bookmark star (Bookmark This Page and File Bookmark... remain)
+   - the New Tab button after the last tab (it is at the start of the strip)
+   - the status bar's close button and Pale Moon's second padlock */
+#star-button,
+#addonbar-closebutton,
+#padlock-sb-panel {
+  display: none !important;
+}
+
+.tabs-newtab-button {
+  visibility: collapse !important;
+}

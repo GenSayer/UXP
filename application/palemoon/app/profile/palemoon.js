@@ -340,7 +340,8 @@ pref("browser.urlbar.suggest.openpage",             true);
 // Typed suggestion works only if history is set to true.
 pref("browser.urlbar.suggest.history.onlyTyped",    false);
 
-pref("browser.urlbar.formatting.enabled", true);
+// Darkside: the whole address in the same color, as in Netscape 7
+pref("browser.urlbar.formatting.enabled", false);
 pref("browser.urlbar.trimURLs", false);
 
 // Display punycode in identity panel:
@@ -1164,7 +1165,9 @@ pref("dom.debug.propagate_gesture_events_through_content", false);
 pref("geo.wifi.uri", "http://ip-api.com/json/?fields=lat,lon,status,message");
 
 //Pale Moon padlock overlay preferences
-pref("browser.padlock.shown", true);
+// Darkside: the padlock is in the status bar, as in Netscape 7, so not in
+// the location bar too
+pref("browser.padlock.shown", false);
 /* Where to show the padlock
    1 = inside identity button, right side
    2 = inside identity button, left side

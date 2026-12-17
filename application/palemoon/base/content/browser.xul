@@ -436,24 +436,6 @@
                  pageproxystate="invalid"
                  onfocus="document.getElementById('identity-box').style.MozUserFocus= 'normal'"
                  onblur="setTimeout(function() document.getElementById('identity-box').style.MozUserFocus = '', 0);">
-          <box id="notification-popup-box" hidden="true" align="center">
-            <image id="default-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="geo-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="addons-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="indexedDB-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="password-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="plugins-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="web-notifications-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="alert-plugins-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="blocked-plugins-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="mixed-content-blocked-notification-icon" class="notification-anchor-icon" role="button"/>
-#ifdef MOZ_WEBRTC
-            <image id="webRTC-shareDevices-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="webRTC-sharingDevices-notification-icon" class="notification-anchor-icon" role="button"/>
-#endif
-            <image id="pointerLock-notification-icon" class="notification-anchor-icon" role="button"/>
-            <image id="servicesInstall-notification-icon" class="notification-anchor-icon" role="button"/>
-          </box>
           <!-- Use onclick instead of normal popup= syntax since the popup
                code fires onmousedown, and hence eats our favicon drag events.
                We only add the identity-box button to the tab order when the location bar
@@ -475,24 +457,6 @@
             <label id="urlbar-display" value="&urlbar.switchToTab.label;"/>
           </box>
           <hbox id="urlbar-icons">
-            <image id="page-report-button"
-                   class="urlbar-icon"
-                   hidden="true"
-                   tooltiptext="&pageReportIcon.tooltip;"
-                   onclick="gPopupBlockerObserver.onReportButtonClick(event);"/>
-            <button type="menu"
-                    style="-moz-user-focus: none"
-                    class="plain urlbar-icon"
-                    id="ub-feed-button"
-                    collapsed="true"
-                    tooltiptext="&feedButton.tooltip;"
-                    onclick="return FeedHandler.onFeedButtonPMClick(event);">
-              <menupopup position="after_end"
-                         id="ub-feed-menu"
-                         onpopupshowing="return FeedHandler.buildFeedList(this);"
-                         oncommand="return FeedHandler.subscribeToFeed(null, event);"
-                         onclick="checkForMiddleClick(this, event);"/>
-            </button>                   
             <image id="star-button"
                    class="urlbar-icon"
                    onclick="BookmarkingUI.onCommand(event);"/>
@@ -1004,7 +968,7 @@
              context="toolbar-context-menu" toolboxid="navigator-toolbox"
              mode="icons" iconsize="small" defaulticonsize="small"
              lockiconsize="true"
-             defaultset="component-bar,spring,offline-button,security-button,status-bar"
+             defaultset="component-bar,spring,page-status-icons,offline-button,security-button,status-bar"
              customizable="true"
              key="key_toggleAddonBar">
       <toolbarbutton id="addonbar-closebutton"
@@ -1033,6 +997,49 @@
                        tooltiptext="&addressBookComponent.tooltip;"
                        oncommand="DarksideComponents.openAddressBook();"/>
 #endif
+      </toolbaritem>
+      <!-- Darkside: icons about the page shown, in the status bar as in
+           Netscape 7 and Mozilla 1.4, not in the location bar: blocked
+           pop-ups, feeds, and requests (plug-ins, add-ons, passwords...)
+           that were put off with Not Now. Click one to deal with it. -->
+      <toolbaritem id="page-status-icons" removable="true" align="center"
+                   title="&pageStatusIcons.label;">
+        <image id="page-report-button"
+               class="urlbar-icon"
+               hidden="true"
+               tooltiptext="&pageReportIcon.tooltip;"
+               onclick="gPopupBlockerObserver.onReportButtonClick(event);"/>
+        <button type="menu"
+                style="-moz-user-focus: none"
+                class="plain urlbar-icon"
+                id="ub-feed-button"
+                collapsed="true"
+                tooltiptext="&feedButton.tooltip;"
+                onclick="return FeedHandler.onFeedButtonPMClick(event);">
+          <menupopup position="before_end"
+                     id="ub-feed-menu"
+                     onpopupshowing="return FeedHandler.buildFeedList(this);"
+                     oncommand="return FeedHandler.subscribeToFeed(null, event);"
+                     onclick="checkForMiddleClick(this, event);"/>
+        </button>
+    <box id="notification-popup-box" hidden="true" align="center">
+      <image id="default-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="geo-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="addons-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="indexedDB-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="password-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="plugins-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="web-notifications-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="alert-plugins-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="blocked-plugins-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="mixed-content-blocked-notification-icon" class="notification-anchor-icon" role="button"/>
+#ifdef MOZ_WEBRTC
+      <image id="webRTC-shareDevices-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="webRTC-sharingDevices-notification-icon" class="notification-anchor-icon" role="button"/>
+#endif
+      <image id="pointerLock-notification-icon" class="notification-anchor-icon" role="button"/>
+      <image id="servicesInstall-notification-icon" class="notification-anchor-icon" role="button"/>
+    </box>
       </toolbaritem>
       <toolbarbutton id="offline-button" removable="true"
                      class="chromeclass-toolbar-additional"
