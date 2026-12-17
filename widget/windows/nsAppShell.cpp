@@ -323,6 +323,66 @@ nsAppShell::ScheduleNativeEventCallback()
   ::PostMessage(mEventWnd, sAppShellGeckoMsgId, 0, reinterpret_cast<LPARAM>(this));
 }
 
+// Darkside: put right modifier keys whose release never reached us.
+//
+// The thread's key state says a key is down from its key-down message until
+// its key-up message. When the key-up goes elsewhere, the key stays "down"
+// for good: Ctrl+Alt+Delete on Windows 9x (the Close Program dialog takes
+// the releases), standby and resume, the Windows key opening the Start menu,
+// or a virtual machine window losing the keyboard. With Ctrl or Alt stuck,
+// TranslateMessage makes control characters of all typing and editors take
+// every key as a shortcut, so text fields stop taking typing and Backspace
+// in every window until Darkside is restarted; tapping the key fixed it.
+//
+// So before a key press is translated: a modifier the thread thinks is down
+// while the keyboard says it is up has lost its release, unless a key
+// message is still waiting in our queue (on a slow machine the key may have
+// been let go after this press, with its release still to come).
+static void
+FixLostModifierReleases(const MSG& aMsg)
+{
+  static const int kModifiers[][4] = {
+    // key asked about, then the keys to clear with it
+    { VK_SHIFT, VK_SHIFT, VK_LSHIFT, VK_RSHIFT },
+    { VK_CONTROL, VK_CONTROL, VK_LCONTROL, VK_RCONTROL },
+    { VK_MENU, VK_MENU, VK_LMENU, VK_RMENU },
+    { VK_LWIN, VK_LWIN, VK_LWIN, VK_LWIN },
+    { VK_RWIN, VK_RWIN, VK_RWIN, VK_RWIN },
+  };
+
+  BYTE state[256];
+  bool lost = false;
+  for (const auto& keys : kModifiers) {
+    if (!(::GetKeyState(keys[0]) & 0x8000) ||
+        ::GetAsyncKeyState(keys[0]) < 0) {
+      continue;
+    }
+    // the key being pressed now is down, whatever the keyboard says
+    bool pressedNow = false;
+    for (int i = 1; i < 4; i++) {
+      pressedNow |= aMsg.wParam == WPARAM(keys[i]);
+    }
+    if (pressedNow) {
+      continue;
+    }
+    if (!lost) {
+      MSG pending;
+      if (::PeekMessageW(&pending, nullptr, WM_KEYFIRST, WM_KEYLAST,
+                         PM_NOREMOVE | PM_NOYIELD) ||
+          !::GetKeyboardState(state)) {
+        return;
+      }
+      lost = true;
+    }
+    for (int i = 1; i < 4; i++) {
+      state[keys[i]] &= ~0x80;
+    }
+  }
+  if (lost) {
+    ::SetKeyboardState(state);
+  }
+}
+
 bool
 nsAppShell::ProcessNextNativeEvent(bool mayWait)
 {
@@ -400,6 +460,10 @@ nsAppShell::ProcessNextNativeEvent(bool mayWait)
             msg.message == MOZ_WM_PRINTER_PROPERTIES_FAILURE) {
           mMsgsToRepost.push_back(msg);
           continue;
+        }
+
+        if (msg.message == WM_KEYDOWN || msg.message == WM_SYSKEYDOWN) {
+          FixLostModifierReleases(msg);
         }
 
         ::TranslateMessage(&msg);
