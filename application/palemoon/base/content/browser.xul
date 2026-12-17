@@ -445,8 +445,12 @@
                onclick="gIdentityHandler.handleIdentityButtonEvent(event);"
                onkeypress="gIdentityHandler.handleIdentityButtonEvent(event);"
                ondragstart="gIdentityHandler.onDragStart(event);">
+            <!-- Darkside: a site icon that fails to load (most often a
+                 missing /favicon.ico) leaves the theme's page icon showing,
+                 as on the tab, instead of an empty space -->
             <image id="page-proxy-favicon"
                    onclick="PageProxyClickHandler(event);"
+                   onerror="PageProxyClearIcon();"
                    pageproxystate="invalid"/>
             <hbox id="identity-icon-labels">
               <label id="identity-icon-label" class="plain" flex="1"/>

@@ -981,3 +981,19 @@ panel[type="arrow"] .panel-arrowcontent {
 .tabs-newtab-button {
   visibility: collapse !important;
 }
+
+/* Darkside: the page icon in the location bar is just the page's icon, as
+   in Netscape 7 and Mozilla 1.4, whatever the theme: not colored by the
+   site's security (the status bar padlock shows that) and not a button. */
+#identity-box.verifiedDomain,
+#identity-box.verifiedIdentity,
+#identity-box.mixedContent,
+#identity-box.mixedActiveContent,
+#identity-box.mixedDisplayContent,
+#identity-box[open="true"],
+#identity-box:hover:active {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}

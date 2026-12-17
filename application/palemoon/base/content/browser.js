@@ -6896,9 +6896,9 @@ var gIdentityHandler = {
       return;
     }
 
-    // Darkside: as the padlock in Netscape 7 and the Mozilla Suite, open
-    // the page's security information in Page Info rather than a popup.
-    BrowserPageInfo(null, "securityTab");
+    // Darkside: as in Netscape 7 and Mozilla 1.4, clicking the page icon
+    // does nothing (it is there to be dragged); the status bar padlock
+    // opens the page's security information.
     return;
 
     // Make sure that the display:none style we set in xul is removed now that
