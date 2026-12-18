@@ -568,3 +568,26 @@ function getAccessKeyForMenu(labelString)
 }
 
 
+
+// Darkside: the throbber goes to the Darkside home page, in a new tab of
+// the most recent Navigator window, or in a new Navigator window
+function ambassadorClickThrobber(event)
+{
+    if (event.button > 1)
+        return;
+    var prefs = Components.classes["@mozilla.org/preferences-service;1"]
+                          .getService(Components.interfaces.nsIPrefBranch);
+    var url = prefs.getCharPref("app.vendorURL", "");
+    if (!url)
+        return;
+    var win = getWindowByType("navigator:browser");
+    if (win)
+    {
+        win.focus();
+        win.gBrowser.selectedTab = win.gBrowser.addTab(url);
+    }
+    else
+    {
+        openTopWin(url);
+    }
+}

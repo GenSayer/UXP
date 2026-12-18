@@ -1,0 +1,86 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Darkside: one throbber, Darkside's moon, in every component (Navigator,
+   Mail & Newsgroups, Composer, the Address Book and ChatZilla) whatever the
+   theme. It still turns while a page or message loads, sits at the right
+   end of its toolbar, and takes you to the Darkside home page when clicked.
+   Themes may space it, but not replace it. */
+
+@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
+#navigator-throbber {
+  -moz-appearance: none !important;
+  -moz-user-focus: ignore;
+  -moz-box-align: center;
+  -moz-box-pack: center;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  width: auto !important;
+  list-style-image: url("chrome://branding/content/throbber/throbber36-still.png") !important;
+}
+
+button#navigator-throbber {
+  -moz-binding: url("chrome://global/content/bindings/button.xml#button-image") !important;
+}
+
+#navigator-throbber[busy="true"] {
+  list-style-image: url("chrome://branding/content/throbber/throbber36.png") !important;
+}
+
+#navigator-throbber > image,
+#navigator-throbber .button-icon {
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  -moz-image-region: auto !important;
+}
+
+/* small: text-only toolbars, toolbars of small icons without labels,
+   windows without toolbars, and ChatZilla's menu bar. A toolbar of small
+   icons with labels (Strata's) is as tall as the large moon. */
+toolbar[iconsize="small"][mode="icons"] #navigator-throbber,
+toolbar[mode="text"] #navigator-throbber,
+window[chromehidden~="toolbar"] #navigator-throbber,
+menubar #navigator-throbber {
+  list-style-image: url("chrome://branding/content/throbber/throbber16-still.png") !important;
+}
+
+toolbar[iconsize="small"][mode="icons"] #navigator-throbber[busy="true"],
+toolbar[mode="text"] #navigator-throbber[busy="true"],
+window[chromehidden~="toolbar"] #navigator-throbber[busy="true"],
+menubar #navigator-throbber[busy="true"] {
+  list-style-image: url("chrome://branding/content/throbber/throbber16.png") !important;
+}
+
+toolbar[iconsize="small"][mode="icons"] #navigator-throbber > image,
+toolbar[iconsize="small"][mode="icons"] #navigator-throbber .button-icon,
+toolbar[mode="text"] #navigator-throbber > image,
+toolbar[mode="text"] #navigator-throbber .button-icon,
+window[chromehidden~="toolbar"] #navigator-throbber > image,
+window[chromehidden~="toolbar"] #navigator-throbber .button-icon,
+menubar #navigator-throbber > image,
+menubar #navigator-throbber .button-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* the throbber in the Customize Toolbar palette */
+#wrapper-navigator-throbber > #navigator-throbber,
+#wrapper-throbber-box > #throbber-box > #navigator-throbber {
+  list-style-image: url("chrome://branding/content/throbber/throbber16-still.png") !important;
+}
+
+#wrapper-navigator-throbber > #navigator-throbber > image,
+#wrapper-throbber-box > #throbber-box > #navigator-throbber .button-icon {
+  width: 16px !important;
+  height: 16px !important;
+}

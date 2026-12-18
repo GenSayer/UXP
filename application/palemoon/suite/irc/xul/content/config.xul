@@ -27,6 +27,8 @@
   <script src="chrome://ambassador/content/lib/js/message-manager.js"/>
   <script src="chrome://ambassador/content/prefs.js"/>
   <script src="chrome://ambassador/content/messages.js"/>
+  <script src="chrome://ambassador/content/lib/js/text-serializer.js"/>
+  <script src="chrome://ambassador/content/networks.js"/>
   <script src="config.js"/>
   <script src="chrome://ambassador/content/static.js"/>
 
@@ -72,7 +74,7 @@
               accesskey="&object.reset.accesskey;" 
               oncommand="gPrefWindow.onResetObject();"/>
           <spacer flex="1"/>
-          <html:a onclick="" target="_blank" href="&homepage.url;" 
+          <html:a id="pref-homepage-link" onclick="" target="_blank" href="&homepage.url;" 
               style="display: block; color: blue; text-decoration: 
               underline;">&homepage.label;</html:a>
         </hbox>

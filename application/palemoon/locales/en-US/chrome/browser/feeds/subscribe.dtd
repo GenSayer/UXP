@@ -8,3 +8,6 @@
   "Subscribe Now">
 <!ENTITY feedLiveBookmarks
   "Live Bookmarks">
+<!-- Darkside: subscribe in Mail & Newsgroups' Feeds account -->
+<!ENTITY feedMessenger
+  "Mail &amp; Newsgroups">

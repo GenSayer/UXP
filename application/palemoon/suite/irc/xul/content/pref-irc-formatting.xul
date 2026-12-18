@@ -31,7 +31,6 @@
       <preference id="extensions.irc.munger.mailto" name="extensions.irc.munger.mailto" type="bool"/>
       <preference id="extensions.irc.munger.quote" name="extensions.irc.munger.quote" type="bool"/>
       <preference id="extensions.irc.munger.rheet" name="extensions.irc.munger.rheet" type="bool"/>
-      <preference id="extensions.irc.munger.talkback-link" name="extensions.irc.munger.talkback-link" type="bool"/>
       <preference id="extensions.irc.munger.teletype" name="extensions.irc.munger.teletype" type="bool"/>
       <preference id="extensions.irc.munger.underline" name="extensions.irc.munger.underline" type="bool"/>
       <preference id="extensions.irc.munger.word-hyphenator" name="extensions.irc.munger.word-hyphenator" type="bool"/>
@@ -70,9 +69,6 @@
                   onsyncfrompreference="return IRCPrefs.read(this);"
                   onsynctopreference="return IRCPrefs.write(this);"/>
       <checkbox label="&irc.munger.rheet.label;" preference="extensions.irc.munger.rheet" tooltiptext="&irc.munger.rheet.help;" ircpref="munger.rheet"
-                  onsyncfrompreference="return IRCPrefs.read(this);"
-                  onsynctopreference="return IRCPrefs.write(this);"/>
-      <checkbox label="&irc.munger.talkback_link.label;" preference="extensions.irc.munger.talkback-link" tooltiptext="&irc.munger.talkback_link.help;" ircpref="munger.talkback-link"
                   onsyncfrompreference="return IRCPrefs.read(this);"
                   onsynctopreference="return IRCPrefs.write(this);"/>
       <checkbox label="&irc.munger.teletype.label;" preference="extensions.irc.munger.teletype" tooltiptext="&irc.munger.teletype.help;" ircpref="munger.teletype"

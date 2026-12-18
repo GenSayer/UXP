@@ -4,7 +4,7 @@
 
 <!ENTITY pref.junk.title "Junk &amp; Suspect Mail">
 <!ENTITY junkSettings.caption "Global Junk Mail Settings">
-<!ENTITY junkMail.intro "Goto Account Settings to configure account specific junk mail settings.">
+<!ENTITY junkMail.intro "Junk mail settings for a single account are in Account Settings.">
 
 <!-- Junk Mail Controls -->
 <!ENTITY manualMark.label               "When I mark messages as junk:">

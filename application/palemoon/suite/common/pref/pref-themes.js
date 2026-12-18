@@ -7,6 +7,15 @@ Components.utils.import("resource://gre/modules/AddonManager.jsm");
 // Darkside Modern and Classic first, in Netscape 7's order, then the rest
 const kBuiltInThemes = ["modern@darkside", "classic@darkside"];
 
+// Pictures of the themes that come with Darkside, all taken the same way:
+// Navigator's toolbars at the same size
+const kStrataID = "{972ce4c6-7e08-4474-a285-3208198ce6fd}";
+const kPreviews = {
+  "modern@darkside": "chrome://communicator/content/pref/theme-modern.png",
+  "classic@darkside": "chrome://communicator/content/pref/theme-classic.png",
+  [kStrataID]: "chrome://communicator/content/pref/theme-strata.png"
+};
+
 var gThemes = [];
 
 function Startup()
@@ -51,11 +60,18 @@ function ShowThemeDetails()
   var theme = GetSelectedTheme();
   var preview = document.getElementById("themePreview");
   var screenshot = theme && theme.screenshots && theme.screenshots[0];
-  preview.src = screenshot ? screenshot.url : (theme && theme.iconURL) || "";
+  // a preview picture, never the add-on's icon: icons are drawn at all
+  // sorts of sizes and look like nothing of the theme
+  preview.src = theme && (kPreviews[theme.id] ||
+                          (screenshot && screenshot.url)) || "";
   preview.hidden = !preview.src;
+  document.getElementById("themeNoPreview").hidden = !theme || !!preview.src;
   document.getElementById("themeName").value = theme ? theme.name : "";
+  var bundle = document.getElementById("bundle_prefutilities");
+  var creator = theme && theme.creator ? theme.creator.name : "";
   document.getElementById("themeCreator").textContent =
-    theme && theme.creator ? theme.creator.name : "";
+    creator && bundle ? bundle.getFormattedString("themeCreator", [creator])
+                      : creator;
   document.getElementById("themeDescription").textContent =
     theme && theme.description || "";
   document.getElementById("themeRestartNote").hidden =

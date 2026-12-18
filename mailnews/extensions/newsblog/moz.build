@@ -2,8 +2,9 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-# ISP data is looked up next to the executable, outside any DIST_SUBDIR.
-isp_files = FINAL_TARGET_FILES['..'].isp if CONFIG['MOZ_BUILD_APP'] == 'application/palemoon' else FINAL_TARGET_FILES.isp
+# ISP data is looked up in the application directory (XCurProcD), which
+# for Darkside is browser/, like the rest of the application's files.
+isp_files = FINAL_TARGET_FILES.isp
 
 EXTRA_COMPONENTS += [
     'js/newsblog.js',

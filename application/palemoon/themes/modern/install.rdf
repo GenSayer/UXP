@@ -9,9 +9,9 @@
 
   <Description about="urn:mozilla:install-manifest">
     <em:id>modern@darkside</em:id>
-    <em:version>2.11.1</em:version>
+    <em:version>2.11.2</em:version>
     <em:name>Modern</em:name>
-    <em:description>The Darkside default theme, in the spirit of Netscape and the Mozilla Suite. Based on Past Modern Revisited by Lootyhoof.</em:description>
+    <em:description>The Darkside default theme: the blue-grey Modern look of Netscape 7 and the Mozilla Suite.</em:description>
     <em:creator>Lootyhoof (Past Modern Revisited)</em:creator>
     <em:type>4</em:type>
     <em:internalName>darkside-modern</em:internalName>

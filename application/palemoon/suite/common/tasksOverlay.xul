@@ -4,6 +4,7 @@
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 
 <?xml-stylesheet href="chrome://communicator/skin/tasksOverlay.css" type="text/css"?>
+<?xml-stylesheet href="chrome://communicator/content/throbber.css" type="text/css"?>
 
 <!DOCTYPE overlay [
 <!ENTITY % tasksDTD SYSTEM "chrome://communicator/locale/tasksOverlay.dtd" >

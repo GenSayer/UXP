@@ -90,6 +90,14 @@
         <!-- Mac expects a help menu with this ID, and there is nothing we can
              do about it. -->
         <menu id="menu_Help"/>
+
+        <!-- Darkside: the throbber at the right end, as in the other
+             components (ChatZilla has no toolbar of its own) -->
+        <spacer flex="1"/>
+        <hbox id="throbber-box" align="center">
+          <button id="navigator-throbber" tooltiptext="&throbber.tooltip;"
+                  onclick="ambassadorClickThrobber(event);"/>
+        </hbox>
       </menubar>  
 
     </toolbox>  

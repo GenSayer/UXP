@@ -10,7 +10,7 @@
 <!ENTITY siteIcons.label                        "Website icons">
 <!ENTITY useSiteIcons.label                     "Show website icons">
 <!ENTITY useSiteIcons.accesskey                 "S">
-<!ENTITY useFavIcons2.label                     "Try to use the servers favicon when the page doesn&apos;t define an icon">
+<!ENTITY useFavIcons2.label                     "Use the site&apos;s icon (favicon.ico) when a page doesn&apos;t specify one">
 <!ENTITY useFavIcons2.accesskey                 "i">
 
 <!ENTITY scrolling.label                        "Scrolling">

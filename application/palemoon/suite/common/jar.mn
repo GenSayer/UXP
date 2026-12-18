@@ -47,6 +47,7 @@ browser.jar:
    content/communicator/tasksOverlay.js
    content/communicator/grippyToolbars.css
    content/communicator/tasksOverlay.xul
+   content/communicator/throbber.css
    content/communicator/utilityOverlay.js
    content/communicator/contextHelp.js
    content/communicator/sidebar/sidebarOverlay.xul                  (sidebarOverlayStub.xul)
@@ -145,6 +146,9 @@ browser.jar:
    content/communicator/pref/pref-system.xul                       (pref/pref-system.xul)
    content/communicator/pref/pref-themes.js                        (pref/pref-themes.js)
    content/communicator/pref/pref-themes.xul                       (pref/pref-themes.xul)
+   content/communicator/pref/theme-modern.png                      (pref/theme-modern.png)
+   content/communicator/pref/theme-classic.png                     (pref/theme-classic.png)
+   content/communicator/pref/theme-strata.png                      (pref/theme-strata.png)
    content/communicator/pref/pref-validation.xul                   (pref/pref-validation.xul)
    content/communicator/pref/pref-tabs.xul                          (pref/pref-tabs.xul)
    content/communicator/aboutSyncTabs.xul                           (sync/aboutSyncTabs.xul)

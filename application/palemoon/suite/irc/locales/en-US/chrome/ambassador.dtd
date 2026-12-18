@@ -17,3 +17,6 @@
 <!ENTITY Normal.label                "Normal">
 <!ENTITY Color.label                 "Color">
 <!ENTITY ForeBack.label              "xx=Fore yy=Back">
+
+<!-- Darkside: the throbber at the right end of the menu bar -->
+<!ENTITY throbber.tooltip "Go to the Darkside home page">

@@ -56,9 +56,9 @@
 
 <!ENTITY status4evar.status.toolbar.maxLength.label "Max status text length:">
 
-<!ENTITY status4evar.status.urlbar.firefox.builtin.caption "Firefox compatibility features">
+<!ENTITY status4evar.status.urlbar.firefox.builtin.caption "Location Bar">
 <!ENTITY browser.urlbar.formatting.enabled.label "Enable domain highlighting">
-<!ENTITY browser.urlbar.trimming.enabled.label "Enable protocol hiding (http:// and ftp://)">
+<!ENTITY browser.urlbar.trimming.enabled.label "Hide http:// and ftp:// at the start of addresses">
 
 <!ENTITY status4evar.status.popup.invertMirror.label "Default to the right side">
 <!ENTITY status4evar.status.popup.mouseMirror.label "Swap sides when moused over">

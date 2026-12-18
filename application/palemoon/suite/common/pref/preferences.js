@@ -152,6 +152,20 @@ var DarksidePrefs = {
                                         "resizable", null);
   },
 
+  // Opens the address in a pref (formatted, as with %LOCALE%) in a
+  // Navigator tab, or a new Navigator window when there is none.
+  openURLPref: function(aPrefName) {
+    var url = Services.urlFormatter.formatURLPref(aPrefName);
+    var win = Services.wm.getMostRecentWindow("navigator:browser");
+    if (win) {
+      win.openUILinkIn(url, "tab");
+      win.focus();
+    } else {
+      openDialog("chrome://browser/content/browser.xul", "_blank",
+                 "chrome,all,dialog=no", url);
+    }
+  },
+
   openAddons: function(aView) {
     var win = Services.wm.getMostRecentWindow("navigator:browser");
     if (win) {

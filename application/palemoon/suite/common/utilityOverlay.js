@@ -613,9 +613,11 @@ function toolboxCustomizeChange(toolbox, event)
   }
 }
 
+// Darkside: every component's throbber goes to the Darkside home page
+// (app.vendorURL), whatever pref its window names.
 function goClickThrobber(urlPref, aEvent)
 {
-  var url = GetLocalizedStringPref(urlPref);
+  var url = Services.prefs.getCharPref("app.vendorURL", "");
   if (url)
     openUILinkIn(url, whereToOpenLink(aEvent, false, true, true));
 }

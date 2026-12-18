@@ -75,8 +75,7 @@ function initMunger()
     munger.addRule("channel-link",
                 /(?:[^\w#]|^)[@%+]?(#[^<>,\[\](){}\"\s\u201d]*[^:,.<>\[\](){}\'\"\s\u201d])/i,
                    insertChannelLink, NORMAL_PRIORITY, NORMAL_PRIORITY);
-    munger.addRule("talkback-link", /(?:\W|^)(TB\d{8,}[A-Z]?)(?:\W|$)/,
-                   insertTalkbackLink, NORMAL_PRIORITY, NORMAL_PRIORITY);
+    // Darkside: no Talkback links; Mozilla's Talkback crash server is gone
 
     munger.addRule("face",
          /((^|\s)(?:[>]?[B8=:;(xX][~']?[-^v"]?(?:[)|(PpSs0oO\?\[\]\/\\]|D+)|>[-^v]?\)|[oO9][._][oO9])(\s|$))/,
@@ -273,34 +272,6 @@ function insertChannelLink(matchText, containerTag, eventData, mungerEntry)
     client.munger.munge(matchText, anchor, eventData);
     mungerEntry.enabled = true;
     delete eventData.inLink;
-    containerTag.appendChild(anchor);
-}
-
-function insertTalkbackLink(matchText, containerTag, eventData, mungerEntry)
-{
-    if (("inLink" in eventData) && eventData.inLink)
-    {
-        mungerEntry.enabled = false;
-        client.munger.munge(matchText, containerTag, eventData);
-        mungerEntry.enabled = true;
-        return;
-    }
-
-    var anchor = document.createElementNS(XHTML_NS, "html:a");
-
-    anchor.setAttribute("href", "http://talkback-public.mozilla.org/" +
-                        "search/start.jsp?search=2&type=iid&id=" + matchText);
-
-    // Carry over formatting.
-    var otherFormatting = calcClass(eventData);
-    if (otherFormatting)
-        anchor.setAttribute("class", "ambassador-link " + otherFormatting);
-    else
-        anchor.setAttribute("class", "ambassador-link");
-
-    mungerEntry.enabled = false;
-    client.munger.munge(matchText, anchor, eventData);
-    mungerEntry.enabled = true;
     containerTag.appendChild(anchor);
 }
 

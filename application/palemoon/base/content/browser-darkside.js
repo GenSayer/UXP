@@ -512,6 +512,18 @@ var DarksideComponents = {
     this._newComposer(url.replace(/^view-source:/, "").replace(/#.*/, ""));
   },
 
+  // The throbber: the Darkside home page, as Netscape 7's went to
+  // Netscape.com. A middle click opens it in a new tab.
+  clickThrobber: function(aEvent) {
+    if (aEvent.button > 1) {
+      return;
+    }
+    let url = Services.prefs.getCharPref("app.vendorURL", "");
+    if (url) {
+      openUILinkIn(url, whereToOpenLink(aEvent, false, true));
+    }
+  },
+
   openAddressBook: function() {
     this._cycleOrOpen("mail:addressbook", function() {
       window.openDialog("chrome://messenger/content/addressbook/addressbook.xul",

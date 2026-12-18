@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: ChatZilla > Networks, Channels and Users in the Preferences
+     window: the settings of single networks, channels and users, which
+     ChatZilla used to keep in a window of its own. The page is ChatZilla's
+     own settings editor (config.xul), shown inside the pane; OK saves it. -->
+
+<!DOCTYPE overlay [
+<!ENTITY % ircPrefDTD SYSTEM "chrome://ambassador/locale/pref-irc.dtd">
+%ircPrefDTD;
+]>
+
+<overlay xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
+  <prefpane id="ircObjects_pane" label="&pref-irc.open.title;"
+            onpaneload="IRCObjectPrefs.init();">
+    <script type="application/javascript"><![CDATA[
+      var IRCObjectPrefs = {
+        init: function() {
+          window.addEventListener("dialogaccept", this, false);
+        },
+        get editor() {
+          var frame = document.getElementById("ircObjectsFrame");
+          return frame && frame.contentWindow &&
+                 frame.contentWindow.gPrefWindow;
+        },
+        handleEvent: function(aEvent) {
+          var editor = this.editor;
+          if (editor && editor.loaded)
+            editor.onApply();
+        }
+      };
+    ]]></script>
+    <description>&pref-irc.objects.desc;</description>
+    <iframe id="ircObjectsFrame" flex="1" style="min-height: 330px; min-width: 470px;"
+            src="chrome://ambassador/content/config.xul?embedded"/>
+  </prefpane>
+</overlay>

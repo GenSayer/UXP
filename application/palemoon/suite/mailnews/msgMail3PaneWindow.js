@@ -676,7 +676,11 @@ function OnLoadMessenger()
   Services.prefs.addObserver("mail.showCondensedAddresses", MailPrefObserver, false);
   UpdateMailPaneConfig();
   Create3PaneGlobals();
-  verifyAccounts(null, false);
+  // Darkside: Mail opened to subscribe to a feed makes its own Feeds
+  // account, so it doesn't need the Account Wizard
+  if (!("arguments" in window && window.arguments.length &&
+        /^feed:/i.test(window.arguments[0])))
+    verifyAccounts(null, false);
   msgDBCacheManager.init();
 
   // set the messenger default window size relative to the screen size

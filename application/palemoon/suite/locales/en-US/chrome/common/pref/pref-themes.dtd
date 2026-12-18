@@ -6,6 +6,7 @@
 <!ENTITY themesIntro.label     "Themes change the appearance of &brandShortName;. Select a theme:">
 <!ENTITY restartNote.label     "The new theme will be applied when you restart &brandShortName;.">
 <!ENTITY getThemes.label       "Get New Themes">
+<!ENTITY noPreview.label       "No preview available">
 <!ENTITY uninstall.label       "Uninstall Theme">
 <!ENTITY uninstall.accesskey   "U">
 <!ENTITY restart.title         "Apply Theme">

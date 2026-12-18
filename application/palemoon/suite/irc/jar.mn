@@ -43,6 +43,7 @@ browser.jar:
 	content/ambassador/pref-irc-dcc.xul                                        (xul/content/pref-irc-dcc.xul)
 	content/ambassador/pref-irc-startup.xul                                    (xul/content/pref-irc-startup.xul)
 	content/ambassador/pref-irc-toolkit.xul                         (xul/content/pref-irc-toolkit.xul)
+	content/ambassador/pref-irc-objects.xul                         (xul/content/pref-irc-objects.xul)
 	content/ambassador/ambassador.xul                               (xul/content/ambassador.xul)
 	content/ambassador/scripts.xul                                  (xul/content/scripts.xul)
 	content/ambassador/menus.xul                                    (xul/content/menus.xul)

@@ -52,8 +52,8 @@
                 </menu>
                 <menuitem id="menu_openLocation"
                           label="&openWebLocation.label;"
-                          command="Browser:OpenLocation"
-                          key="focusURLBar"
+                          command="Browser:OpenLocationDialog"
+                          key="key_openLocationDialog"
                           accesskey="&openWebLocation.accesskey;"/>
                 <menuitem id="menu_openFile"
                           label="&openFileCmd.label;"
@@ -341,7 +341,7 @@
                     <menuitem id="menu_getNewThemes"
                               label="&getNewThemes.label;"
                               accesskey="&getNewThemes.accesskey;"
-                              oncommand="event.stopPropagation(); openUILinkIn('https://addons.palemoon.org/themes/', 'tab');"/>
+                              oncommand="event.stopPropagation(); openUILinkIn(Services.urlFormatter.formatURLPref('extensions.getMoreThemesURL'), 'tab');"/>
                     <menuseparator id="applyThemeSeparator"/>
                   </menupopup>
                 </menu>

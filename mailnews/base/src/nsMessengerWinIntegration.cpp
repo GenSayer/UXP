@@ -446,8 +446,9 @@ nsresult nsMessengerWinIntegration::ShowAlertMessage(const nsString& aAlertTitle
   nsCOMPtr<nsIPrefBranch> prefBranch(do_GetService(NS_PREFSERVICE_CONTRACTID, &rv));
   NS_ENSURE_SUCCESS(rv, rv);
 
+  // Darkside: no balloon tips from the tray icon; the new mail alert is
+  // the slide-in window
   bool showBalloon = false;
-  prefBranch->GetBoolPref(SHOW_BALLOON_PREF, &showBalloon);
   sBiffIconData.szInfo[0] = '\0';
   if (showBalloon) {
     ::wcsncpy( sBiffIconData.szInfoTitle, aAlertTitle.get(), kMaxBalloonTitle);
@@ -495,8 +496,9 @@ nsresult nsMessengerWinIntegration::ShowNewAlertNotification(bool aUserInitiated
   nsCOMPtr<nsIPrefBranch> prefBranch(do_GetService(NS_PREFSERVICE_CONTRACTID, &rv));
   NS_ENSURE_SUCCESS(rv, rv);
 
+  // Darkside: no balloon tips from the tray icon; the new mail alert is
+  // the slide-in window
   bool showBalloon = false;
-  prefBranch->GetBoolPref(SHOW_BALLOON_PREF, &showBalloon);
   sBiffIconData.szInfo[0] = '\0';
   if (showBalloon) {
     ::wcsncpy( sBiffIconData.szInfoTitle, aAlertTitle.get(), kMaxBalloonTitle);

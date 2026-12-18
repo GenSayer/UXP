@@ -90,6 +90,10 @@
     <command id="cmd_gestureRotateRight" oncommand="gGestureSupport.rotate(event.sourceEvent)"/>
     <command id="cmd_gestureRotateEnd" oncommand="gGestureSupport.rotateEnd()"/>
     <command id="Browser:OpenLocation" oncommand="openLocation();"/>
+    <!-- Darkside: File > Open Web Location... asks in its own window, as in
+         Netscape 7 and Mozilla 1.4 (Ctrl+Shift+L); Ctrl+L and Alt+D go to
+         the location bar. -->
+    <command id="Browser:OpenLocationDialog" oncommand="openLocationDialog();"/>
     <command id="Browser:RestoreLastSession" oncommand="restoreLastSession();" disabled="true"/>
 
     <command id="Tools:Search" oncommand="BrowserSearch.webSearch();"/>
@@ -182,6 +186,8 @@
          modifiers="accel"/>
     <key id="focusURLBar2" key="&urlbar.accesskey;" command="Browser:OpenLocation"
          modifiers="alt"/>
+    <key id="key_openLocationDialog" key="&openCmd.commandkey;"
+         command="Browser:OpenLocationDialog" modifiers="accel,shift"/>
 
 #
 # Search Command Key Logic works like this:

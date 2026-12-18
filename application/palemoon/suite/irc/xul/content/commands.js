@@ -3941,16 +3941,8 @@ function cmdDoCommand(e)
     }
     else if (e.cmdName == "cmd_ambassadorObjectPrefs")
     {
-        var prefWin = getWindowByType("irc:ambassador:config");
-        if (!prefWin)
-        {
-            window.openDialog('chrome://ambassador/content/config.xul', '',
-                              'chrome,resizable,dialog=no', window);
-        }
-        else
-        {
-            prefWin.focus();
-        }
+        // Darkside: Preferences > ChatZilla > Networks, Channels and Users
+        goPreferences('ircObjects_pane');
     }
     else if (e.cmdName == "cmd_selectAll")
     {

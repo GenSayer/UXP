@@ -767,6 +767,8 @@ pref("browser.contentHandlers.types.5.uri", "chrome://browser-region/locale/regi
 pref("browser.contentHandlers.types.5.type", "application/vnd.mozilla.maybe.feed");
 
 pref("browser.feeds.handler", "ask");
+// Darkside: offer Mail & Newsgroups first when subscribing to a feed
+pref("browser.feeds.handler.default", "messenger");
 pref("browser.videoFeeds.handler", "ask");
 pref("browser.audioFeeds.handler", "ask");
 
@@ -1180,6 +1182,14 @@ pref("browser.padlock.style", 1);
 // Darkside: no tinted location bar on secure sites; Netscape 7 showed
 // security only with the status bar padlock
 pref("browser.padlock.urlbar_background", 0);
+
+// Darkside: where File > Open Web Location... last opened a page (0 this
+// window, 1 new window, 2 Composer, 3 new tab)
+pref("general.open_location.last_window_choice", 0);
+
+// Darkside: how long the new mail alert stays up, in milliseconds (Mail &
+// Newsgroups > Notifications shows it in seconds)
+pref("alerts.totalOpenTime", 4000);
 
 //Pale Moon standalone image background color
 pref("browser.display.standalone_images.background_color", "#2E3B41");

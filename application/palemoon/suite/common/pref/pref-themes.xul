@@ -27,12 +27,24 @@
     <hbox flex="1">
       <listbox id="themeList" width="140" rows="8"
                onselect="ShowThemeDetails();"/>
+      <!-- every theme gets the same frame: its preview picture scaled to
+           fit, or a note that it has none -->
       <vbox id="themeDetails" flex="1" width="0">
         <hbox pack="center">
-          <image id="themePreview" style="max-width: 16em; max-height: 12em;"/>
+          <stack id="themePreviewFrame"
+                 style="width: 202px; height: 152px; border: 1px solid ThreeDShadow; background-color: -moz-Field;">
+            <hbox pack="center" align="center">
+              <image id="themePreview" style="max-width: 200px; max-height: 150px;"/>
+            </hbox>
+            <hbox pack="center" align="center">
+              <label id="themeNoPreview" value="&noPreview.label;" hidden="true"/>
+            </hbox>
+          </stack>
         </hbox>
+        <separator class="thin"/>
         <label id="themeName" class="header" crop="end"/>
         <description id="themeCreator"/>
+        <separator class="thin"/>
         <description id="themeDescription"/>
       </vbox>
     </hbox>
@@ -40,7 +52,7 @@
     <hbox align="center">
       <label class="text-link"
              value="&getThemes.label;"
-             onclick="if (event.button == 0) DarksidePrefs.openAddons('addons://list/theme');"/>
+             onclick="if (event.button == 0) DarksidePrefs.openURLPref('extensions.getMoreThemesURL');"/>
       <spacer flex="1"/>
       <button id="uninstallTheme"
               label="&uninstall.label;"

@@ -86,7 +86,6 @@ var IRCPrefs = {
     "munger.mailto": true,
     "munger.quote": true,
     "munger.rheet": true,
-    "munger.talkback-link": true,
     "munger.teletype": true,
     "munger.underline": true,
     "munger.word-hyphenator": true,

@@ -909,11 +909,35 @@ FeedWriter.prototype = {
       }
       case "bookmarks":
       default: {
+        if (handler == "messenger" && this._selectMessenger())
+          break;
         var liveBookmarksMenuItem = this._getUIElement("liveBookmarksMenuItem");
         if (liveBookmarksMenuItem)
           this._safeDoCommand(liveBookmarksMenuItem);
       } 
     }
+  },
+
+  /**
+   * Darkside: selects Mail & Newsgroups in the list. The item is also marked
+   * selected="true", which the list picks up if its binding isn't attached yet.
+   */
+  _selectMessenger: function() {
+    var messengerMenuItem = this._getUIElement("messengerMenuItem");
+    var liveBookmarksMenuItem = this._getUIElement("liveBookmarksMenuItem");
+    if (!messengerMenuItem || !this._handlersMenuList)
+      return false;
+    this._contentSandbox.handlersMenuList = this._handlersMenuList;
+    this._contentSandbox.messengerMenuItem = messengerMenuItem;
+    this._contentSandbox.liveBookmarksMenuItem = liveBookmarksMenuItem;
+    var codeStr = "if (liveBookmarksMenuItem) " +
+                  "  liveBookmarksMenuItem.removeAttribute('selected'); " +
+                  "messengerMenuItem.setAttribute('selected', 'true'); " +
+                  "messengerMenuItem.doCommand();";
+    Cu.evalInSandbox(codeStr, this._contentSandbox);
+    this._contentSandbox.messengerMenuItem = null;
+    this._contentSandbox.liveBookmarksMenuItem = null;
+    return true;
   },
 
   _initSubscriptionUI: function() {
@@ -1264,6 +1288,9 @@ FeedWriter.prototype = {
           case "liveBookmarksMenuItem":
             defaultHandler = "bookmarks";
             prefs.setCharPref(getPrefReaderForType(feedType), "bookmarks");
+            break;
+          case "messengerMenuItem":
+            prefs.setCharPref(getPrefReaderForType(feedType), "messenger");
             break;
         }
         var feedService = Cc["@mozilla.org/browser/feeds/result-service;1"].

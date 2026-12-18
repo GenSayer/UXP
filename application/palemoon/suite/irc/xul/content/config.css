@@ -31,3 +31,16 @@ scroller {
 listbox {
 	min-height: 7em;
 }
+
+/* Darkside: inside the Preferences window, fit the pane and let the tabs
+ * scroll instead. */
+dialog[embedded="true"] #pref-object-deck {
+	min-width: 0;
+	min-height: 0;
+	width: auto;
+	height: auto;
+}
+
+dialog[embedded="true"] #pref-objects {
+	min-width: 18ex;
+}

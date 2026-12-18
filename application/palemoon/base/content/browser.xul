@@ -16,6 +16,7 @@
 <?xml-stylesheet href="chrome://devtools/skin/devtools-browser.css" type="text/css"?>
 #endif
 <?xml-stylesheet href="chrome://browser/skin/" type="text/css"?>
+<?xml-stylesheet href="chrome://communicator/content/throbber.css" type="text/css"?>
 <?xml-stylesheet href="chrome://communicator/skin/tasksOverlay.css" type="text/css"?>
 <?xml-stylesheet href="chrome://ambassador/skin/ambassadorOverlay.css" type="text/css"?>
 <?xml-stylesheet href="chrome://browser/skin/suite/suite.css" type="text/css"?>
@@ -838,8 +839,11 @@
                      oncommand="gSyncUI.handleToolbarButton()"/>
 #endif
 
+      <!-- Darkside: as in Netscape 7, clicking the throbber goes to the
+           project's home page -->
       <toolbaritem id="navigator-throbber" title="&throbberItem.title;" align="center" pack="center"
-                   mousethrough="always">
+                   tooltiptext="&throbber.tooltip;"
+                   onclick="DarksideComponents.clickThrobber(event);">
         <image/>
       </toolbaritem>
     </toolbarpalette>

@@ -16,6 +16,7 @@
 
 #include "nsMailDirServiceDefs.h"
 #include "nsDirectoryServiceUtils.h"
+#include "nsUnicharUtils.h"
 #include "nsDirectoryServiceDefs.h"
 #include "nsISimpleEnumerator.h"
 #include "nsIDirectoryEnumerator.h"
@@ -104,7 +105,10 @@ void nsMsgServiceProviderService::LoadISPFilesFromDir(nsIFile* aDir)
   while (NS_SUCCEEDED(files->GetNextFile(getter_AddRefs(file))) && file) {
     nsAutoString leafName;
     file->GetLeafName(leafName);
-    if (!StringEndsWith(leafName, NS_LITERAL_STRING(".rdf")))
+    // Darkside: in any case; FAT 8.3 names and CD file systems can come
+    // back as RSS.RDF
+    if (!StringEndsWith(leafName, NS_LITERAL_STRING(".rdf"),
+                        nsCaseInsensitiveStringComparator()))
       continue;
 
     nsAutoCString urlSpec;

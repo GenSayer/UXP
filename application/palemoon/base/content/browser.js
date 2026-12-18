@@ -1713,6 +1713,38 @@ function openLocation() {
              "chrome,modal,titlebar", window);
 }
 
+// Darkside: File > Open Web Location... asks in its own window, whether or
+// not the location bar is showing: the suite's, as in Netscape 7 and Mozilla
+// 1.4 (Choose File..., and open in this window, a new tab or window, a
+// private window, or Composer).
+function openLocationDialog() {
+  let params = { action: "0", url: "" };
+  openDialog("chrome://communicator/content/openLocation.xul", "_blank",
+             "chrome,modal,titlebar,centerscreen", params);
+  if (!params.url) {
+    return;
+  }
+  switch (params.action) {
+    case "0": // current tab
+      openUILinkIn(params.url, "current", { allowThirdPartyFixup: true });
+      break;
+    case "1": // new Navigator window
+      openUILinkIn(params.url, "window", { allowThirdPartyFixup: true });
+      break;
+    case "2": // Composer
+      DarksideComponents._newComposer(params.url);
+      break;
+    case "3": // new tab
+      openUILinkIn(params.url, "tab", { allowThirdPartyFixup: true,
+                                        inBackground: false });
+      break;
+    case "4": // private window
+      openUILinkIn(params.url, "window", { allowThirdPartyFixup: true,
+                                           private: true });
+      break;
+  }
+}
+
 function openLocationCallback() {
   // make sure the DOM is ready
   setTimeout(function() { this.openLocation(); }, 0);

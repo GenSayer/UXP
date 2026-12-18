@@ -5,7 +5,9 @@
 <!ENTITY pref-irc.window.title "ChatZilla">
 
 <!ENTITY pref-irc.open.title     "Networks, Channels and Users">
+<!ENTITY pref-irc.objects.label  "Networks">
 <!ENTITY pref-irc.open.desc      "A network, channel or user can have its own settings that override the ones in these pages.">
+<!ENTITY pref-irc.objects.desc   "Pick a network, channel or user to give it settings of its own, which override the other ChatZilla pages. Channels and users are listed once you have used them in ChatZilla.">
 <!ENTITY pref-irc.open.label     "Settings for Networks, Channels and Users…">
 <!ENTITY pref-irc.open.accesskey "S">
 <!ENTITY startup.chat.label "ChatZilla">

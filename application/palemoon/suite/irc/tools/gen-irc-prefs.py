@@ -223,17 +223,6 @@ for pid, title, fname, groups in PANES:
     if tabbed:
         body += '      </tabpanels>\n    </tabbox>\n'
     extra = ''
-    if pid == 'ambassador_pane':
-        extra = '''    <groupbox id="ircObjectSettings">
-      <caption label="&pref-irc.open.title;"/>
-      <description>&pref-irc.open.desc;</description>
-      <hbox pack="end">
-        <button label="&pref-irc.open.label;"
-                accesskey="&pref-irc.open.accesskey;"
-                oncommand="IRCPrefs.openObjectSettings();"/>
-      </hbox>
-    </groupbox>
-'''
     xul = '''<?xml version="1.0"?>
 
 <!-- This Source Code Form is subject to the terms of the Mozilla Public

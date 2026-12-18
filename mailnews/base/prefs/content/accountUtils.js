@@ -206,8 +206,13 @@ function initAccountWizardTB(args) {
                 type == "movemail" ? "Movemail" : null;
   let accountwizard = document.getElementById("AccountWizard");
   let acctyperadio = document.getElementById("acctyperadio");
+  // Thunderbird makes feed accounts from a menu item of their own; in the
+  // suite (Darkside), Blogs & News Feeds is one of the wizard's choices, as
+  // in SeaMonkey.
+  let appID = Components.classes["@mozilla.org/xre/app-info;1"]
+                        .getService(Components.interfaces.nsIXULAppInfo).ID;
   let feedRadio = acctyperadio.querySelector("radio[value='Feeds']");
-  if (feedRadio)
+  if (feedRadio && appID == "{3550f703-e582-4d05-9a08-453d09bdfdc6}")
     feedRadio.remove();
   if (selType) {
     acctyperadio.selectedItem = acctyperadio.querySelector("radio[value='"+selType+"']");

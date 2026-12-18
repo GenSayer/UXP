@@ -3,18 +3,20 @@
     <Description about="urn:mozilla:install-manifest">
         <!-- General -->
         <em:id>classic@darkside</em:id>
-        <em:version>1.0.10.1</em:version>
+        <em:version>1.0.10.2</em:version>
         <em:type>4</em:type>
         <em:internalName>darkside-classic</em:internalName>
         <em:skinnable>true</em:skinnable>
 
         <!-- Front-end metadata -->
         <em:name>Classic</em:name>
-        <em:description>The Netscape 7 and Mozilla Suite Classic theme for Darkside, in your Windows colours. Based on XPFE-Classic by 길고, a fork of Moonscape by FranklinDM.</em:description>
+        <em:description>The Classic look of Netscape 7 and the Mozilla Suite, drawn in your Windows colors.</em:description>
         <em:homepageURL>http://franklindm.github.io/</em:homepageURL>
 
         <!-- Authors -->
-        <em:creator>FranklinDM (Original), Netscape Navigator Developers (Extra Source Codes), 길고 (Fork)</em:creator>
+        <em:creator>FranklinDM (Moonscape), Gilgo (XPFE-Classic)</em:creator>
+        <em:contributor>길고 (Gilgo), XPFE-Classic fork</em:contributor>
+        <em:contributor>Netscape Navigator Developers (extra source code)</em:contributor>
         <em:contributor>Michael Walden (creator of FOXSCAPE)</em:contributor>
         <em:contributor>Netscape</em:contributor>
         <em:contributor>The Darkside project (Darkside adaptation)</em:contributor>

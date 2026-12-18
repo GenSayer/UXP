@@ -930,6 +930,10 @@ function pwin_setTooltipState(visible)
 
 /** Window event handlers **/
 
+// Darkside: true when this editor is the Networks, Channels and Users page
+// of the Preferences window rather than a window of its own
+var gEmbedded = /embedded/.test(location.search);
+
 /* Initalises, and loads all the data/utilities and prefs. */
 PrefWindow.prototype.onLoad =
 function pwin_onLoad()
@@ -954,7 +958,10 @@ function pwin_onLoad()
     // pref-change notifications. In fact, it's not easy to cope with.
     // Save it for some time later. :)
     
-    enumerator.getNext();
+    // Darkside: in the Preferences window this page is a frame, not a window
+    // of its own, so the enumerator may be empty
+    if (!gEmbedded)
+        enumerator.getNext();
     if (enumerator.hasMoreElements())
     {
         alert(MSG_PREFS_ALREADYOPEN);
@@ -1027,16 +1034,25 @@ function pwin_onLoad()
     var currentView = null;
     
     // Enumerate source window's tab list...
+    // Darkside: in the Preferences window, ChatZilla's window (if open)
+    var czSource = null;
     if (("arguments" in window) && (0 in window.arguments) && ("client" in window.arguments[0]))
+        czSource = window.arguments[0];
+    else if (gEmbedded)
+        czSource = getWindowByType("irc:ambassador");
+    if (czSource && ("client" in czSource))
     {
         /* Make sure we survive this, external data could be bad. :) */
         try
         {
-            var czWin = window.arguments[0];
+            var czWin = czSource;
             var s;
             var n, c, u;
             this.ownerClient = czWin.client;
-            this.ownerClient.configWindow = window;
+            // Darkside: ChatZilla closes its settings window when it closes,
+            // but not the Preferences window
+            if (!gEmbedded)
+                this.ownerClient.configWindow = window;
 
             /* Go nick the source window's view list. We can then show items in
              * the tree for the currently connected/shown networks, channels
@@ -1085,8 +1101,48 @@ function pwin_onLoad()
         {}
     }
 
+    // Darkside: list every network ChatZilla knows, so any of them can be
+    // given settings here, not only those that have some already
+    if (gEmbedded)
+    {
+        try
+        {
+            var netList;
+            if (czSource && ("client" in czSource) &&
+                ("networkList" in czSource.client))
+            {
+                netList = czSource.client.networkList;
+            }
+            else
+            {
+                netList = networksLoadList();
+                if (netList.length == 0)
+                {
+                    var defaults = networksGetDefaults();
+                    for (var name in defaults)
+                    {
+                        defaults[name].name = name;
+                        netList.push(defaults[name]);
+                    }
+                }
+            }
+            for (i = 0; i < netList.length; i++)
+            {
+                if (netList[i] && netList[i].name)
+                    new PrefNetwork(client, netList[i].name.toLowerCase(),
+                                    false, true);
+            }
+        }
+        catch(ex)
+        {}
+    }
+
     // Add the client object...
     this.prefObjects.addObject(client);
+    // Darkside: the global settings are the other ChatZilla pages of the
+    // Preferences window, so the page lists only networks, channels and users
+    if (gEmbedded)
+        client.privateData.treeContainer.hidden = true;
     // ...and everyone else.
     var i, j;
     /* We sort the keys (property names, i.e. network names). This means the UI
@@ -1118,10 +1174,12 @@ function pwin_onLoad()
     {
         if (this.prefObjects.objects[i] == currentView)
         {
+            // Darkside: the global row is hidden in the Preferences window
+            var row = gEmbedded ? i - 1 : i;
             if ("selection" in prefTree.treeBoxObject)
-                prefTree.treeBoxObject.selection.select(i);
+                prefTree.treeBoxObject.selection.select(row);
             else
-                prefTree.view.selection.select(i);
+                prefTree.view.selection.select(row);
         }
     }
     
@@ -1131,6 +1189,9 @@ function pwin_onLoad()
     document.getElementById("loadDeck").selectedIndex = 1;
     // This allows [OK] to actually save, without this it'll just close.
     this.loaded = true;
+
+    if (gEmbedded)
+        return;
 
     // Force the window to be the right size now, not later.
     window.sizeToContent();
@@ -1324,17 +1385,21 @@ function pwin_onSelectObject()
 {
     var prefTree = document.getElementById("pref-tree-object");
     var rv = new Object();
-    if ("selection" in prefTree.treeBoxObject)
-        prefTree.treeBoxObject.selection.getRangeAt(0, rv, {});
-    else
-        prefTree.view.selection.getRangeAt(0, rv, {});
+    // Darkside: the list can be empty, or have nothing selected
+    try
+    {
+        if ("selection" in prefTree.treeBoxObject)
+            prefTree.treeBoxObject.selection.getRangeAt(0, rv, {});
+        else
+            prefTree.view.selection.getRangeAt(0, rv, {});
+    }
+    catch(ex)
+    {
+        return;
+    }
     var prefTreeIndex = rv.value;
-    
-    var delButton = document.getElementById("object-delete");
-    if (prefTreeIndex > 0)
-        delButton.removeAttribute("disabled");
-    else
-        delButton.setAttribute("disabled", "true");
+    if (prefTreeIndex < 0 || prefTreeIndex >= prefTree.view.rowCount)
+        return;
     
     var prefItem = prefTree.contentView.getItemAtIndex(prefTreeIndex);
     
@@ -1344,6 +1409,16 @@ function pwin_onSelectObject()
     if (!ASSERT(pObject, "Object not found for index! " + 
                 prefItem.getAttribute("prefobjectindex")))
         return;
+    
+    // Darkside: in the Preferences window the networks are always listed,
+    // so only channels and users can be deleted; Reset clears a network
+    var delButton = document.getElementById("object-delete");
+    var canDelete = gEmbedded ? (pObject.parent.TYPE != "PrefNetwork")
+                              : (prefTreeIndex > 0);
+    if (canDelete)
+        delButton.removeAttribute("disabled");
+    else
+        delButton.setAttribute("disabled", "true");
     
     pObject.loadXUL(this.prefTabOrder);
     
@@ -1764,6 +1839,24 @@ function getPrefTags()
 // Sets up the "extra1" button (Apply).
 function setupButtons()
 {
+    // Darkside: in the Preferences window, its OK and Cancel do the work
+    if (gEmbedded)
+    {
+        var root = document.documentElement;
+        root.setAttribute("embedded", "true");
+        root.setAttribute("buttons", "");
+        for (var b of ["accept", "cancel", "extra1", "extra2", "help", "disclosure"])
+        {
+            var button = root.getButton(b);
+            if (button)
+                button.hidden = true;
+        }
+        var link = document.getElementById("pref-homepage-link");
+        if (link)
+            link.style.display = "none";
+        return;
+    }
+
     // Hacky-hacky-hack. Looks like the new toolkit does provide a solution,
     // but we need to support SeaMonkey too. :)
     

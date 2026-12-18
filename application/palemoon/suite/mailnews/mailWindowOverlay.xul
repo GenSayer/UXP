@@ -1889,7 +1889,7 @@
            toolbarname="&showMessengerToolbarCmd.label;"
            accesskey="&showMessengerToolbarCmd.accesskey;"
            customizable="true"
-           defaultset="button-getmsg,button-newmsg,separator,button-reply,button-replyall,button-forward,separator,button-goback,button-goforward,button-next,button-junk,button-delete,button-mark,spring,throbber-box"
+           defaultset="button-getmsg,button-newmsg,separator,button-reply,button-replyall,button-forward,separator,button-next,button-junk,button-delete,button-mark,spring,throbber-box"
            context="toolbar-context-menu">
   </toolbar>
   <toolbarset id="customToolbars" context="toolbar-context-menu"/>

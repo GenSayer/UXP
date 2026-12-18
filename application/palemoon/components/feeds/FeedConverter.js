@@ -220,6 +220,7 @@ FeedConverter.prototype = {
               // fall through -- let feed service handle error
             case "bookmarks":
             case "client":
+            case "messenger":
               try {
                 var title = feed.title ? feed.title.plainText() : "";
                 var desc = feed.subtitle ? feed.subtitle.plainText() : "";
@@ -415,9 +416,21 @@ FeedResultService.prototype = {
       }
       break;
 
+    case "messenger":
+      // Darkside: subscribe in Mail & Newsgroups' Feeds account (made if
+      // there isn't one), as SeaMonkey does
+      try {
+        this._subscribeInMessenger(spec);
+        break;
+      } catch (e) {
+        Cu.reportError(e);
+        // fall back to a live bookmark
+      }
+
     default:
       // "web" should have been handled elsewhere
-      LOG("unexpected handler: " + handler);
+      if (handler != "messenger")
+        LOG("unexpected handler: " + handler);
       // fall through
     case "bookmarks":
       var wm = 
@@ -429,6 +442,31 @@ FeedResultService.prototype = {
     }
   },
   
+  _subscribeInMessenger: function(spec) {
+    var wm = Cc["@mozilla.org/appshell/window-mediator;1"].
+             getService(Ci.nsIWindowMediator);
+    var feedURL = spec.replace(/^feed:(\/\/)?/i, function(m, slashes) {
+      return slashes ? "http://" : "";
+    });
+    var mail = wm.getMostRecentWindow("mail:3pane");
+    if (mail) {
+      mail.focus();
+      Cc["@mozilla.org/newsblog-feed-downloader;1"].
+        getService(Ci.nsINewsBlogFeedDownloader).
+        subscribeToFeed(feedURL, null, mail.msgWindow);
+      return;
+    }
+    // Opening Mail with a feed: address subscribes to it once the window is
+    // up (see msgMail3PaneWindow.js)
+    var args = Cc["@mozilla.org/supports-string;1"].
+               createInstance(Ci.nsISupportsString);
+    args.data = "feed:" + feedURL;
+    Cc["@mozilla.org/embedcomp/window-watcher;1"].
+      getService(Ci.nsIWindowWatcher).
+      openWindow(null, "chrome://messenger/content/messenger.xul", "_blank",
+                 "chrome,all,dialog=no", args);
+  },
+
   /**
    * See nsIFeedResultService.idl
    */

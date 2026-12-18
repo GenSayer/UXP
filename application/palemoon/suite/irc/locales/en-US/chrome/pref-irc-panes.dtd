@@ -137,8 +137,6 @@
 <!ENTITY irc.munger.quote.help "Makes ChatZilla replace `` with \u201C and '' with \u201D.">
 <!ENTITY irc.munger.rheet.label "Rheet">
 <!ENTITY irc.munger.rheet.help "Makes ChatZilla hyperlink &quot;rheet&quot;: a very Mozilla.org-centric feature.">
-<!ENTITY irc.munger.talkback_link.label "Talkback links">
-<!ENTITY irc.munger.talkback_link.help "Makes ChatZilla hyperlink &quot;TB&lt;numbers&gt;&lt;character&gt;&quot; to the specified talkback stack trace.">
 <!ENTITY irc.munger.teletype.label "Teletype">
 <!ENTITY irc.munger.teletype.help "Makes ChatZilla display |teletype| actually in teletype (a fixed-width font).">
 <!ENTITY irc.munger.underline.label "Underline">

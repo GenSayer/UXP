@@ -125,7 +125,9 @@
                   label="&showTrayIcon.label;"
                   accesskey="&showTrayIcon.accesskey;"
                   preference="mail.biff.show_tray_icon"/>
+        <!-- Darkside: no balloon tips -->
         <checkbox id="newMailNotificationBalloon"
+                  hidden="true"
                   class="indent"
                   label="&showBalloon.label;"
                   accesskey="&showBalloon.accesskey;"

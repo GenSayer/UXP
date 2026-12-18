@@ -55,6 +55,10 @@
                   label="&irc.pane.ircStartup_pane;"
                   prefpane="ircStartup_pane"
                   url="chrome://ambassador/content/pref-irc-startup.xul"/>
+        <treeitem id="ircObjectsItem"
+                  label="&pref-irc.objects.label;"
+                  prefpane="ircObjects_pane"
+                  url="chrome://ambassador/content/pref-irc-objects.xul"/>
       </treechildren>
     </treeitem>
   </treechildren>
