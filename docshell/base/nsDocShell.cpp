@@ -5191,7 +5191,24 @@ nsDocShell::DisplayLoadError(nsresult aError, nsIURI* aURI,
     }
   }
 
-  if (UseErrorPages()) {
+  // Darkside: as in Netscape 7 and Mozilla 1.4, a page that can't be
+  // loaded in a tab is reported in an alert box and the tab keeps the page
+  // it had (browser.xul.error_dialogs). Frames inside pages, certificate
+  // problems (whose page offers "Add Exception"), blocked sites and other
+  // special pages still get an error page.
+  bool useDialog = false;
+  if (UseErrorPages() &&
+      Preferences::GetBool("browser.xul.error_dialogs", false) &&
+      mItemType == typeContent &&
+      errorPage.EqualsLiteral("neterror") &&
+      cssClass.IsEmpty() &&
+      !error.EqualsLiteral("nssBadCert")) {
+    nsCOMPtr<nsIDocShellTreeItem> parent;
+    GetSameTypeParent(getter_AddRefs(parent));
+    useDialog = !parent;
+  }
+
+  if (UseErrorPages() && !useDialog) {
     // Display an error page
     nsresult loadedPage = LoadErrorPage(aURI, aURL, errorPage.get(),
                                         error.get(), messageStr.get(),

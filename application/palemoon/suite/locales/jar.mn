@@ -11,6 +11,9 @@
 % locale communicator @AB_CD@ %locale/@AB_CD@/communicator/
 % locale communicator-platform @AB_CD@ %locale/@AB_CD@/communicator-platform/
 % locale communicator-region @AB_CD@ %locale/@AB_CD@/communicator-region/
+% locale help @AB_CD@ %locale/@AB_CD@/help/
+  locale/@AB_CD@/help/help.dtd (en-US/chrome/common/helpviewer/help.dtd)
+  locale/@AB_CD@/help/help.properties (en-US/chrome/common/helpviewer/help.properties)
 % locale messenger @AB_CD@ %locale/@AB_CD@/messenger/
 % locale messenger-region @AB_CD@ %locale/@AB_CD@/messenger-region/
 % locale messenger-smime @AB_CD@ %locale/@AB_CD@/messenger-smime/

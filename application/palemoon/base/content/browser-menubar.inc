@@ -179,7 +179,6 @@
                           key="key_find"
                           command="cmd_find"/>
                 <menuitem id="menu_findAgain"
-                          class="show-only-for-keyboard"
                           label="&findAgainCmd.label;"
                           accesskey="&findAgainCmd.accesskey;"
                           key="key_findAgain"
@@ -256,26 +255,39 @@
                           command="Browser:ReloadOrDuplicate"
                           onclick="checkForMiddleClick(this, event);"/>
                 <menuseparator class="show-only-for-keyboard"/>
-                <menu id="viewFullZoomMenu" label="&fullZoom.label;"
-                      accesskey="&fullZoom.accesskey;"
-                      onpopupshowing="FullZoom.updateMenu();">
-                  <menupopup>
+                <!-- Darkside: Mozilla 1.4's Text Zoom menu: Larger, Smaller,
+                     the sizes from 50% to 300%, and Other... -->
+                <menu id="viewFullZoomMenu" label="&textZoom.label;"
+                      accesskey="&textZoom.accesskey;"
+                      fulllabel="&fullZoomMenu.label;" textlabel="&textZoom.label;"
+                      onpopupshowing="FullZoom.updateMenu(); DarksideZoom.updateMenu(this);">
+                  <menupopup id="viewZoomPopup"
+                             oncommand="DarksideZoom.onCommand(event);">
                     <menuitem id="menu_zoomEnlarge"
                               key="key_fullZoomEnlarge"
-                              label="&fullZoomEnlargeCmd.label;"
-                              accesskey="&fullZoomEnlargeCmd.accesskey;"
+                              label="&zoomLarger.label;"
+                              accesskey="&zoomLarger.accesskey;"
                               command="cmd_fullZoomEnlarge"/>
                     <menuitem id="menu_zoomReduce"
                               key="key_fullZoomReduce"
-                              label="&fullZoomReduceCmd.label;"
-                              accesskey="&fullZoomReduceCmd.accesskey;"
+                              label="&zoomSmaller.label;"
+                              accesskey="&zoomSmaller.accesskey;"
                               command="cmd_fullZoomReduce"/>
                     <menuseparator/>
-                    <menuitem id="menu_zoomReset"
+                    <menuitem type="radio" name="textZoom" zoom="50" label="50%" accesskey="5"/>
+                    <menuitem type="radio" name="textZoom" zoom="75" label="75%" accesskey="7"/>
+                    <menuitem type="radio" name="textZoom" zoom="90" label="90%" accesskey="9"/>
+                    <menuitem id="menu_zoomReset" type="radio" name="textZoom" zoom="100"
                               key="key_fullZoomReset"
-                              label="&fullZoomResetCmd.label;"
-                              accesskey="&fullZoomResetCmd.accesskey;"
-                              command="cmd_fullZoomReset"/>
+                              label="&zoomOriginal.label;"
+                              accesskey="&zoomOriginal.accesskey;"/>
+                    <menuitem type="radio" name="textZoom" zoom="120" label="120%" accesskey="1"/>
+                    <menuitem type="radio" name="textZoom" zoom="150" label="150%" accesskey="0"/>
+                    <menuitem type="radio" name="textZoom" zoom="200" label="200%" accesskey="2"/>
+                    <menuitem type="radio" name="textZoom" zoom="300" label="300%" accesskey="3"/>
+                    <menuitem id="menu_zoomOther" type="radio" name="textZoom"
+                              zoom="other" otherlabel="&zoomOther.label;"
+                              accesskey="&zoomOther.accesskey;"/>
                     <menuseparator/>
                     <menuitem id="toggle_zoom"
                               label="&fullZoomToggleCmd.label;"
@@ -517,6 +529,66 @@
                         accesskey="&addons.accesskey;"
                         key="key_openAddons"
                         command="Tools:Addons"/>
+              <!-- Darkside: Mozilla 1.4's Cookie, Image, Popup and Password
+                   Managers: what this site may do, and the managers'
+                   windows -->
+              <menuseparator id="managersSeparator"/>
+              <menu id="menu_cookieManager" label="&cookieManager.label;"
+                    accesskey="&cookieManager.accesskey;">
+                <menupopup onpopupshowing="DarksideManagers.updateMenu(this, 'cookie');"
+                           oncommand="DarksideManagers.onMenuCommand(event, 'cookie');">
+                  <menuitem type="radio" name="cookiePerm" action="block"
+                            label="&cookieBlock.label;" accesskey="&cookieBlock.accesskey;"/>
+                  <menuitem type="radio" name="cookiePerm" action="session"
+                            label="&cookieSession.label;" accesskey="&cookieSession.accesskey;"/>
+                  <menuitem type="radio" name="cookiePerm" action="allow"
+                            label="&cookieAllow.label;" accesskey="&cookieAllow.accesskey;"/>
+                  <menuitem type="radio" name="cookiePerm" action="default"
+                            label="&permDefault.label;" accesskey="&permDefault.accesskey;"/>
+                  <menuseparator/>
+                  <menuitem action="manage" label="&cookieManage.label;"
+                            accesskey="&cookieManage.accesskey;"/>
+                </menupopup>
+              </menu>
+              <menu id="menu_imageManager" label="&imageManager.label;"
+                    accesskey="&imageManager.accesskey;">
+                <menupopup onpopupshowing="DarksideManagers.updateMenu(this, 'image');"
+                           oncommand="DarksideManagers.onMenuCommand(event, 'image');">
+                  <menuitem type="radio" name="imagePerm" action="block"
+                            label="&imageBlock.label;" accesskey="&imageBlock.accesskey;"/>
+                  <menuitem type="radio" name="imagePerm" action="allow"
+                            label="&imageAllow.label;" accesskey="&imageAllow.accesskey;"/>
+                  <menuitem type="radio" name="imagePerm" action="default"
+                            label="&permDefault.label;" accesskey="&permDefault.accesskey;"/>
+                  <menuseparator/>
+                  <menuitem action="manage" label="&imageManage.label;"
+                            accesskey="&imageManage.accesskey;"/>
+                </menupopup>
+              </menu>
+              <menu id="menu_popupManager" label="&popupManager.label;"
+                    accesskey="&popupManager.accesskey;">
+                <menupopup onpopupshowing="DarksideManagers.updateMenu(this, 'popup');"
+                           oncommand="DarksideManagers.onMenuCommand(event, 'popup');">
+                  <menuitem type="checkbox" action="toggleBlocking"
+                            label="&popupBlockAll.label;" accesskey="&popupBlockAll.accesskey;"/>
+                  <menuseparator/>
+                  <menuitem type="radio" name="popupPerm" action="allow"
+                            label="&popupAllow.label;" accesskey="&popupAllow.accesskey;"/>
+                  <menuitem type="radio" name="popupPerm" action="default"
+                            label="&permDefault.label;" accesskey="&permDefault.accesskey;"/>
+                  <menuseparator/>
+                  <menuitem action="manage" label="&popupManage.label;"
+                            accesskey="&popupManage.accesskey;"/>
+                </menupopup>
+              </menu>
+              <menu id="menu_passwordManager" label="&passwordManager.label;"
+                    accesskey="&passwordManager.accesskey;">
+                <menupopup oncommand="DarksideManagers.onMenuCommand(event, 'password');">
+                  <menuitem action="manage" label="&passwordManage.label;"
+                            accesskey="&passwordManage.accesskey;"/>
+                </menupopup>
+              </menu>
+              <menuseparator id="managersEndSeparator"/>
               <menuitem id="menu_openPermissions"
                         label="&permissions.label;"
                         command="Tools:Permissions"

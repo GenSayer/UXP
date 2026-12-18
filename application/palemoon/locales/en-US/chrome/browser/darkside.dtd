@@ -79,3 +79,51 @@
 <!ENTITY manageBookmarks.label      "Manage Bookmarks…">
 <!ENTITY pageStatusIcons.label      "Page Status Icons">
 <!ENTITY throbber.tooltip           "Go to the Darkside home page">
+<!-- View > Text Zoom, as in Mozilla 1.4 (View > Zoom when whole pages zoom) -->
+<!ENTITY textZoom.label             "Text Zoom">
+<!ENTITY textZoom.accesskey         "Z">
+<!ENTITY fullZoomMenu.label         "Zoom">
+<!ENTITY zoomLarger.label           "Larger">
+<!ENTITY zoomLarger.accesskey       "L">
+<!ENTITY zoomSmaller.label          "Smaller">
+<!ENTITY zoomSmaller.accesskey      "S">
+<!ENTITY zoomOriginal.label         "Original Size (100&#37;)">
+<!ENTITY zoomOriginal.accesskey     "O">
+<!-- %S is the current zoom when it isn't one of the listed sizes -->
+<!ENTITY zoomOther.label            "Other (&#37;S&#37;)…">
+<!ENTITY zoomOther.accesskey        "t">
+<!-- Tools: the Cookie, Image, Popup and Password Managers of Mozilla 1.4 -->
+<!ENTITY cookieManager.label        "Cookie Manager">
+<!ENTITY cookieManager.accesskey    "C">
+<!ENTITY cookieBlock.label          "Block Cookies from This Site">
+<!ENTITY cookieBlock.accesskey      "B">
+<!ENTITY cookieSession.label        "Allow Session Cookies from This Site">
+<!ENTITY cookieSession.accesskey    "S">
+<!ENTITY cookieAllow.label          "Allow Cookies from This Site">
+<!ENTITY cookieAllow.accesskey      "A">
+<!ENTITY cookieManage.label         "Manage Stored Cookies">
+<!ENTITY cookieManage.accesskey     "M">
+<!ENTITY imageManager.label         "Image Manager">
+<!ENTITY imageManager.accesskey     "g">
+<!ENTITY imageBlock.label           "Block Images from This Site">
+<!ENTITY imageBlock.accesskey       "B">
+<!ENTITY imageAllow.label           "Allow Images from This Site">
+<!ENTITY imageAllow.accesskey       "A">
+<!ENTITY imageManage.label          "Manage Image Permissions">
+<!ENTITY imageManage.accesskey      "M">
+<!ENTITY popupManager.label         "Popup Manager">
+<!ENTITY popupManager.accesskey     "u">
+<!ENTITY popupBlockAll.label        "Block Unrequested Popups">
+<!ENTITY popupBlockAll.accesskey    "B">
+<!ENTITY popupAllow.label           "Allow Popups from This Site">
+<!ENTITY popupAllow.accesskey       "A">
+<!ENTITY popupManage.label          "Manage Popups">
+<!ENTITY popupManage.accesskey      "M">
+<!ENTITY passwordManager.label      "Password Manager">
+<!ENTITY passwordManager.accesskey  "P">
+<!ENTITY passwordManage.label       "Manage Stored Passwords">
+<!ENTITY passwordManage.accesskey   "M">
+<!ENTITY permDefault.label          "Use Default Permissions">
+<!ENTITY permDefault.accesskey      "D">
+<!ENTITY managerOK.label            "OK">
+<!ENTITY managerCancel.label        "Cancel">

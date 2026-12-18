@@ -448,6 +448,15 @@ BrowserGlue.prototype = {
   // (i.e. before the first window is opened)
   _finalUIStartup: function() {
     this._sanitizer.onStartup();
+#ifdef XP_WIN
+    // Darkside: Quick Launch (Preferences > Advanced > System)
+    try {
+      Cu.import("resource:///modules/DarksideQuickLaunch.jsm", {})
+        .DarksideQuickLaunch.init();
+    } catch (ex) {
+      Cu.reportError(ex);
+    }
+#endif
     // check if we're in safe mode
     if (Services.appinfo.inSafeMode) {
       Services.ww.openWindow(null, "chrome://browser/content/safeMode.xul", 

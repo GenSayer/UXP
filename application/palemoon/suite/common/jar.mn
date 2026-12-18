@@ -49,7 +49,7 @@ browser.jar:
    content/communicator/tasksOverlay.xul
    content/communicator/throbber.css
    content/communicator/utilityOverlay.js
-   content/communicator/contextHelp.js
+*  content/communicator/contextHelp.js         (helpviewer/contextHelp.js)
    content/communicator/sidebar/sidebarOverlay.xul                  (sidebarOverlayStub.xul)
    content/communicator/utilityOverlay.xul
    content/communicator/viewApplyThemeOverlay.xul
@@ -157,3 +157,12 @@ browser.jar:
    content/communicator/aboutSyncTabs-bindings.xml                  (sync/aboutSyncTabs-bindings.xml)
 
 # Iceape-UXP specific branding override
+
+# Darkside: the Help window of Netscape 7 and Mozilla 1.4 (SeaMonkey's help
+# viewer and its Help content)
+% content help %content/help/
+*  content/help/help.xul                     (helpviewer/help.xul)
+*  content/help/help.js                      (helpviewer/help.js)
+*  content/help/helpContextOverlay.xul       (helpviewer/helpContextOverlay.xul)
+*  content/help/contextHelp.js               (helpviewer/contextHelp.js)
+   content/help/platformClasses.css          (helpviewer/platformClasses.css)

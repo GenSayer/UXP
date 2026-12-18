@@ -18,3 +18,6 @@ browser.jar:
   content/browser/downloads/contentAreaDownloadsView.css      (content/contentAreaDownloadsView.css)
   content/browser/downloads/downloadManager.xul               (content/downloadManager.xul)
   content/browser/downloads/downloadManager.css               (content/downloadManager.css)
+  content/browser/downloads/downloadManager.js                (content/downloadManager.js)
+  content/browser/downloads/progressDialog.xul                (content/progressDialog.xul)
+  content/browser/downloads/progressDialog.js                 (content/progressDialog.js)

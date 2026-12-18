@@ -24,6 +24,9 @@
       <preference id="pref.general.disable_button.default_browser"
                   name="pref.general.disable_button.default_browser"
                   type="bool"/>
+      <preference id="browser.turbo.enabled"
+                  name="browser.turbo.enabled"
+                  type="bool"/>
     </preferences>
 
     <groupbox>
@@ -42,6 +45,16 @@
                 label="&checkDefaultBrowser.label;"
                 accesskey="&checkDefaultBrowser.accesskey;"
                 preference="browser.shell.checkDefaultBrowser"/>
+    </groupbox>
+
+    <!-- Darkside: Quick Launch, as in Mozilla 1.4 -->
+    <groupbox>
+      <caption label="&quickLaunch.caption;"/>
+      <description>&quickLaunch.desc;</description>
+      <checkbox id="quickLaunch"
+                label="&quickLaunch.label;"
+                accesskey="&quickLaunch.accesskey;"
+                preference="browser.turbo.enabled"/>
     </groupbox>
   </prefpane>
 </overlay>

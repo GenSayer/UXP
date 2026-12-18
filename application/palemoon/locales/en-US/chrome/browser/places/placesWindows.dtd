@@ -1,0 +1,71 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: the Manage Bookmarks and History windows, as in Netscape 7
+     and Mozilla 1.4 -->
+
+<!ENTITY bm.title                   "Manage Bookmarks">
+<!ENTITY hm.title                   "History">
+
+<!ENTITY pw.file.label              "File">
+<!ENTITY pw.file.accesskey          "F">
+<!ENTITY pw.edit.label              "Edit">
+<!ENTITY pw.edit.accesskey          "E">
+<!ENTITY pw.view.label              "View">
+<!ENTITY pw.view.accesskey          "V">
+
+<!ENTITY pw.new.label               "New">
+<!ENTITY pw.new.accesskey           "N">
+<!ENTITY pw.newBookmark.label       "Bookmark…">
+<!ENTITY pw.newBookmark.accesskey   "B">
+<!ENTITY pw.newFolder.label         "Folder…">
+<!ENTITY pw.newFolder.accesskey     "F">
+<!ENTITY pw.newSeparator.label      "Separator">
+<!ENTITY pw.newSeparator.accesskey  "S">
+<!ENTITY pw.open.label              "Open">
+<!ENTITY pw.open.accesskey          "O">
+<!ENTITY pw.openInWindow.label      "Open in New Window">
+<!ENTITY pw.openInWindow.accesskey  "W">
+<!ENTITY pw.openInTab.label         "Open in New Tab">
+<!ENTITY pw.openInTab.accesskey     "T">
+<!ENTITY pw.import.label            "Import…">
+<!ENTITY pw.import.accesskey        "I">
+<!ENTITY pw.export.label            "Export…">
+<!ENTITY pw.export.accesskey        "E">
+<!ENTITY pw.close.label             "Close">
+<!ENTITY pw.close.accesskey         "C">
+<!ENTITY pw.close.commandkey        "w">
+<!ENTITY pw.find.commandkey         "f">
+<!ENTITY pw.bookmarkPage.label      "Bookmark This Page…">
+<!ENTITY pw.bookmarkPage.accesskey  "B">
+
+<!ENTITY pw.moveTo.label            "Move To…">
+<!ENTITY pw.moveTo.accesskey        "M">
+<!ENTITY pw.properties.label        "Properties…">
+<!ENTITY pw.properties.accesskey    "r">
+<!ENTITY pw.forgetSite.label        "Delete All Pages from This Site">
+<!ENTITY pw.forgetSite.accesskey    "S">
+<!ENTITY pw.sortByName.label        "Sort Folder by Name">
+<!ENTITY pw.sortByName.accesskey    "N">
+
+<!ENTITY pw.groupDay.label          "Group by Day">
+<!ENTITY pw.groupDay.accesskey      "D">
+<!ENTITY pw.groupSite.label         "Group by Site">
+<!ENTITY pw.groupSite.accesskey     "S">
+<!ENTITY pw.groupNone.label         "Ungrouped">
+<!ENTITY pw.groupNone.accesskey     "U">
+
+<!-- toolbar buttons -->
+<!ENTITY pw.newFolder.button        "New Folder…">
+<!ENTITY pw.newBookmark.button      "New Bookmark…">
+<!ENTITY pw.newSeparator.button     "New Separator">
+<!ENTITY pw.moveTo.button           "Move…">
+<!ENTITY pw.properties.button       "Properties…">
+<!ENTITY pw.delete.button           "Delete">
+
+<!ENTITY pw.search.label            "Search:">
+<!ENTITY pw.search.accesskey        "a">
+
+<!ENTITY pw.title.label             "Title">
+<!ENTITY pw.lastVisited.label       "Last Visited">

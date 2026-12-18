@@ -10,3 +10,9 @@
 <!ENTITY setDefaultBrowser.accesskey   "D">
 <!ENTITY checkDefaultBrowser.label     "Check whether &brandShortName; is the default browser when it starts">
 <!ENTITY checkDefaultBrowser.accesskey "C">
+
+<!-- Darkside: Quick Launch, as in Mozilla 1.4 -->
+<!ENTITY quickLaunch.caption        "Quick Launch">
+<!ENTITY quickLaunch.desc           "&brandShortName; keeps running after its last window closes and starts with Windows, with an icon in the notification area. Its windows then open much faster. Right-click the icon to open a window or to exit.">
+<!ENTITY quickLaunch.label          "Keep &brandShortName; in memory to improve startup performance">
+<!ENTITY quickLaunch.accesskey      "K">

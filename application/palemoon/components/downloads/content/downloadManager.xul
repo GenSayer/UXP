@@ -4,61 +4,142 @@
      License, v. 2.0. If a copy of the MPL was not distributed with this
      file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 
-<!-- Darkside: Netscape 7's Download Manager, a window of its own with the
-     download list (the same list as about:downloads) and a Clean Up button
-     that clears finished downloads from it. -->
+<!-- Darkside: the Download Manager of Netscape 7 and Mozilla 1.4. A toolbar
+     of commands over a table of downloads, one row a file, with its
+     progress, time remaining, amount transferred and speed. Columns can be
+     shown, hidden, sized and moved. -->
 
 <?xml-stylesheet href="chrome://global/skin/"?>
-<?xml-stylesheet href="chrome://browser/content/downloads/contentAreaDownloadsView.css"?>
 <?xml-stylesheet href="chrome://browser/content/downloads/downloadManager.css"?>
-
-<?xul-overlay href="chrome://browser/content/downloads/allDownloadsViewOverlay.xul"?>
 
 <?xul-overlay href="chrome://global/content/editMenuOverlay.xul"?>
 
 <!DOCTYPE window [
-<!ENTITY % downloadsDTD SYSTEM "chrome://browser/locale/downloads/downloads.dtd">
-%downloadsDTD;
-<!ENTITY % darksideDTD SYSTEM "chrome://browser/locale/darkside.dtd">
-%darksideDTD;
+<!ENTITY % dmDTD SYSTEM "chrome://browser/locale/downloads/downloadManager.dtd">
+%dmDTD;
 ]>
 
 <window id="downloadManager"
         xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
         windowtype="Download:Manager"
         title="&downloadManager.title;"
-        width="480" height="320"
+        statictitle="&downloadManager.title;"
+        width="640" height="320"
         persist="width height screenX screenY sizemode"
-        onload="ContentAreaDownloadsView.init();">
+        onload="DownloadManager.init();"
+        onunload="DownloadManager.uninit();">
 
   <script type="application/javascript"
           src="chrome://global/content/globalOverlay.js"/>
   <script type="application/javascript"
-          src="chrome://browser/content/downloads/contentAreaDownloadsView.js"/>
+          src="chrome://browser/content/downloads/downloadManager.js"/>
 
+  <stringbundle id="dmBundle"
+                src="chrome://browser/locale/downloads/downloadManager.properties"/>
+
+  <commandset id="dmCommands"
+              commandupdater="true"
+              events="focus,select"
+              oncommandupdate="DownloadManager.updateCommands();">
+    <command id="cmd_dm_pause"    oncommand="DownloadManager.doCommand(this.id);"/>
+    <command id="cmd_dm_resume"   oncommand="DownloadManager.doCommand(this.id);"/>
+    <command id="cmd_dm_cancel"   oncommand="DownloadManager.doCommand(this.id);"/>
+    <command id="cmd_dm_retry"    oncommand="DownloadManager.doCommand(this.id);"/>
+    <command id="cmd_dm_remove"   oncommand="DownloadManager.doCommand(this.id);"/>
+    <command id="cmd_dm_open"     oncommand="DownloadManager.doCommand(this.id);"/>
+    <command id="cmd_dm_show"     oncommand="DownloadManager.doCommand(this.id);"/>
+    <command id="cmd_dm_copyLocation" oncommand="DownloadManager.doCommand(this.id);"/>
+    <command id="cmd_dm_goToPage" oncommand="DownloadManager.doCommand(this.id);"/>
+    <command id="cmd_dm_properties" oncommand="DownloadManager.doCommand(this.id);"/>
+    <command id="cmd_dm_cleanUp"  oncommand="DownloadManager.doCommand(this.id);"/>
+  </commandset>
   <commandset id="editMenuCommands"/>
 
-  <keyset id="editMenuKeys">
-    <key id="key_closeDownloadManager" keycode="VK_ESCAPE" oncommand="window.close();"/>
-    <key id="key_closeDownloadManager2" key="&downloadManagerClose.commandkey;"
-         modifiers="accel" oncommand="window.close();"/>
+  <keyset id="dmKeys">
+    <key keycode="VK_ESCAPE" oncommand="window.close();"/>
+    <key key="&cmd.close.commandkey;" modifiers="accel" oncommand="window.close();"/>
+    <key keycode="VK_DELETE" command="cmd_dm_remove"/>
+    <key keycode="VK_RETURN" command="cmd_dm_open"/>
   </keyset>
 
-  <stack flex="1">
-    <richlistbox id="downloadsRichListBox"/>
-    <description id="downloadsListEmptyDescription"
-                 value="&downloadsListEmpty.label;"/>
-  </stack>
-  <hbox id="downloadManagerButtons" align="center" style="padding: 4px 4px 4px 2px;">
-    <button id="downloadManagerCleanUp"
-            label="&downloadManagerCleanUp.label;"
-            accesskey="&downloadManagerCleanUp.accesskey;"
-            command="downloadsCmd_clearDownloads"/>
-    <spacer flex="1"/>
-    <button id="downloadManagerClose"
-            label="&downloadManagerCloseButton.label;"
-            oncommand="window.close();"/>
-  </hbox>
-  <commandset id="downloadCommands"/>
-  <menupopup id="downloadsContextMenu"/>
+  <menupopup id="dmContext" onpopupshowing="DownloadManager.updateCommands();">
+    <menuitem label="&cmd.open.label;" accesskey="&cmd.open.accesskey;"
+              command="cmd_dm_open" default="true"/>
+    <menuitem label="&cmd.show.label;" accesskey="&cmd.show.accesskey;"
+              command="cmd_dm_show"/>
+    <menuseparator/>
+    <menuitem id="dmContextPause" label="&cmd.pause.label;"
+              accesskey="&cmd.pause.accesskey;" command="cmd_dm_pause"/>
+    <menuitem id="dmContextResume" label="&cmd.resume.label;"
+              accesskey="&cmd.resume.accesskey;" command="cmd_dm_resume"/>
+    <menuitem id="dmContextRetry" label="&cmd.retry.label;"
+              accesskey="&cmd.retry.accesskey;" command="cmd_dm_retry"/>
+    <menuitem label="&cmd.cancel.label;" accesskey="&cmd.cancel.accesskey;"
+              command="cmd_dm_cancel"/>
+    <menuitem label="&cmd.remove.label;" accesskey="&cmd.remove.accesskey;"
+              command="cmd_dm_remove"/>
+    <menuseparator/>
+    <menuitem label="&cmd.goToPage.label;" accesskey="&cmd.goToPage.accesskey;"
+              command="cmd_dm_goToPage"/>
+    <menuitem label="&cmd.copyLocation.label;" accesskey="&cmd.copyLocation.accesskey;"
+              command="cmd_dm_copyLocation"/>
+    <menuseparator/>
+    <menuitem label="&cmd.properties.label;" accesskey="&cmd.properties.accesskey;"
+              command="cmd_dm_properties"/>
+  </menupopup>
+
+  <toolbox id="dmToolbox">
+    <toolbar id="dmToolbar" align="center">
+      <toolbarbutton id="dmButtonProperties" label="&cmd.properties.label;"
+                     accesskey="&cmd.properties.accesskey;" command="cmd_dm_properties"/>
+      <toolbarbutton id="dmButtonShow" label="&cmd.show.label;"
+                     accesskey="&cmd.show.accesskey;" command="cmd_dm_show"/>
+      <toolbarbutton id="dmButtonOpen" label="&cmd.open.label;"
+                     accesskey="&cmd.open.accesskey;" command="cmd_dm_open"/>
+      <toolbarseparator/>
+      <toolbarbutton id="dmButtonPause" label="&cmd.pause.label;"
+                     accesskey="&cmd.pause.accesskey;" command="cmd_dm_pause"/>
+      <toolbarbutton id="dmButtonResume" label="&cmd.resume.label;"
+                     accesskey="&cmd.resume.accesskey;" command="cmd_dm_resume"/>
+      <toolbarbutton id="dmButtonCancel" label="&cmd.cancel.label;"
+                     accesskey="&cmd.cancel.accesskey;" command="cmd_dm_cancel"/>
+      <toolbarseparator/>
+      <toolbarbutton id="dmButtonRemove" label="&cmd.remove.label;"
+                     accesskey="&cmd.remove.accesskey;" command="cmd_dm_remove"/>
+      <toolbarbutton id="dmButtonCleanUp" label="&cmd.cleanUp.label;"
+                     accesskey="&cmd.cleanUp.accesskey;" command="cmd_dm_cleanUp"/>
+    </toolbar>
+  </toolbox>
+
+  <tree id="dmTree" flex="1" seltype="multiple" enableColumnDrag="true"
+        context="dmContext"
+        onselect="DownloadManager.updateCommands();"
+        ondblclick="DownloadManager.onDoubleClick(event);">
+    <treecols>
+      <treecol id="dmName" label="&col.name.label;" primary="true"
+               flex="5" crop="center" persist="width hidden ordinal"/>
+      <splitter class="tree-splitter"/>
+      <treecol id="dmProgress" label="&col.progress.label;" type="progressmeter"
+               flex="2" persist="width hidden ordinal"/>
+      <splitter class="tree-splitter"/>
+      <treecol id="dmStatus" label="&col.status.label;"
+               flex="1" persist="width hidden ordinal"/>
+      <splitter class="tree-splitter"/>
+      <treecol id="dmTimeRemaining" label="&col.timeRemaining.label;"
+               flex="1" persist="width hidden ordinal"/>
+      <splitter class="tree-splitter"/>
+      <treecol id="dmTransferred" label="&col.transferred.label;"
+               flex="2" persist="width hidden ordinal"/>
+      <splitter class="tree-splitter"/>
+      <treecol id="dmSpeed" label="&col.speed.label;"
+               flex="1" persist="width hidden ordinal"/>
+      <splitter class="tree-splitter"/>
+      <treecol id="dmTimeElapsed" label="&col.timeElapsed.label;" hidden="true"
+               flex="1" persist="width hidden ordinal"/>
+      <splitter class="tree-splitter"/>
+      <treecol id="dmSource" label="&col.source.label;" hidden="true"
+               flex="3" crop="center" persist="width hidden ordinal"/>
+    </treecols>
+    <treechildren id="dmTreeChildren"/>
+  </tree>
 </window>

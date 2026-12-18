@@ -4,7 +4,8 @@
 
 # Set the default content pack to the Mozilla content pack. Use the
 # setHelpFileURI function to set this value.
-var helpFileURI;
+# Darkside: the suite's Help, unless a window asks for another
+var helpFileURI = "chrome://communicator/locale/help/suitehelp.rdf";
 
 # openHelp - Opens up the Mozilla Help Viewer with the specified
 #    topic and content pack.

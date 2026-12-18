@@ -16,9 +16,9 @@
             script="chrome://communicator/content/pref/pref-download.js">
 
     <preferences>
-      <preference id="browser.download.manager.showWhenStarting"
-                  name="browser.download.manager.showWhenStarting"
-                  type="bool"
+      <preference id="browser.download.manager.behavior"
+                  name="browser.download.manager.behavior"
+                  type="int"
                   onchange="UpdateManagerItems();"/>
       <preference id="browser.download.manager.focusWhenStarting"
                   name="browser.download.manager.focusWhenStarting"
@@ -46,20 +46,29 @@
 
     <groupbox>
       <caption label="&downloadBehavior.label;"/>
-      <checkbox id="showWhenStarting"
-                preference="browser.download.manager.showWhenStarting"
-                label="&openDM.label;"
-                accesskey="&openDM.accesskey;"/>
-      <checkbox id="focusWhenStarting"
-                class="indent"
-                preference="browser.download.manager.focusWhenStarting"
-                label="&flashWhenOpen.label;"
-                accesskey="&flashWhenOpen.accesskey;"/>
-      <checkbox id="closeWhenDone"
-                class="indent"
-                preference="browser.download.manager.closeWhenDone"
-                label="&closeWhenDone.label;"
-                accesskey="&closeWhenDone.accesskey;"/>
+      <!-- Darkside: Mozilla 1.4's three choices -->
+      <radiogroup id="downloadBehavior"
+                  preference="browser.download.manager.behavior">
+        <radio value="0"
+               label="&openDM.label;"
+               accesskey="&openDM.accesskey;"/>
+        <checkbox id="focusWhenStarting"
+                  class="indent"
+                  preference="browser.download.manager.focusWhenStarting"
+                  label="&flashWhenOpen.label;"
+                  accesskey="&flashWhenOpen.accesskey;"/>
+        <checkbox id="closeWhenDone"
+                  class="indent"
+                  preference="browser.download.manager.closeWhenDone"
+                  label="&closeWhenDone.label;"
+                  accesskey="&closeWhenDone.accesskey;"/>
+        <radio value="1"
+               label="&openProgressDialog.label;"
+               accesskey="&openProgressDialog.accesskey;"/>
+        <radio value="2"
+               label="&doNothing.label;"
+               accesskey="&doNothing.accesskey;"/>
+      </radiogroup>
       <checkbox id="finishedNotificationAlert"
                 label="&showAlert.label;"
                 preference="browser.download.manager.showAlertOnComplete"

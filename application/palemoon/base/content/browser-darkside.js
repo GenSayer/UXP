@@ -365,6 +365,240 @@ var DarksideSidebar = {
  * Component bar (left end of the status bar) and Window menu: the parts of
  * the suite. Navigator only, for now.
  */
+// Edit > Find in This Page..., as in Netscape 7 and Mozilla 1.4: the Find
+// dialog, and Find Again (Ctrl+G, F3) with what it last looked for. With
+// browser.findbar.enabled true, the find bar does both instead.
+var DarksideFind = {
+  get useDialog() {
+    return !Services.prefs.getBoolPref("browser.findbar.enabled", false);
+  },
+
+  // what the Find dialog searches: the page in the current tab, starting in
+  // the frame that has the focus
+  _findData: function() {
+    let browser = gBrowser.selectedBrowser;
+    return {
+      browser: browser,
+      window: window,
+      get webBrowserFind() {
+        return this.browser.webBrowserFind;
+      },
+      init: function() {
+        let root = this.browser.contentWindow;
+        let current = document.commandDispatcher.focusedWindow;
+        if (!current || current == window || current.top != root) {
+          current = root;
+        }
+        let find = this.webBrowserFind;
+        let frames = find.QueryInterface(Ci.nsIWebBrowserFindInFrames);
+        frames.rootSearchFrame = root;
+        frames.currentSearchFrame = current;
+        find.searchFrames = true;
+      }
+    };
+  },
+
+  find: function() {
+    if (!this.useDialog) {
+      gFindBar.onFindCommand();
+      return;
+    }
+    if (window.findDialog && !window.findDialog.closed) {
+      window.findDialog.focus();
+      return;
+    }
+    let data = this._findData();
+    data.init();
+    window.findDialog = window.openDialog("chrome://global/content/finddialog.xul",
+                                          "_blank", "chrome,resizable=no,dependent=yes",
+                                          data);
+  },
+
+  findAgain: function(aReverse) {
+    if (!this.useDialog) {
+      gFindBar.onFindAgainCommand(aReverse);
+      return;
+    }
+    let findService = Cc["@mozilla.org/find/find_service;1"]
+                        .getService(Ci.nsIFindService);
+    if (!findService.searchString) {
+      this.find();
+      return;
+    }
+    let data = this._findData();
+    data.init();
+    let find = data.webBrowserFind;
+    find.searchString = findService.searchString;
+    find.matchCase = findService.matchCase;
+    find.wrapFind = findService.wrapFind;
+    find.entireWord = findService.entireWord;
+    find.findBackwards = findService.findBackwards ^ aReverse;
+    let found = find.findNext();
+    find.findBackwards = findService.findBackwards;
+    if (!found) {
+      let bundle = Services.strings.createBundle(
+        "chrome://global/locale/finddialog.properties");
+      Services.prompt.alert(window, bundle.GetStringFromName("notFoundTitle"),
+                            bundle.GetStringFromName("notFoundWarning"));
+    }
+  }
+};
+
+// Tools > Cookie, Image, Popup and Password Manager, as in Mozilla 1.4:
+// what the site in the current tab may do, and the managers' windows
+var DarksideManagers = {
+  _currentURI: function() {
+    let uri = gBrowser.currentURI;
+    if (!uri || !/^(https?|ftp)$/.test(uri.scheme)) {
+      return null;
+    }
+    return uri;
+  },
+
+  updateMenu: function(aPopup, aType) {
+    let uri = this._currentURI();
+    let perm = uri ? Services.perms.testExactPermission(uri, aType)
+                   : Ci.nsIPermissionManager.UNKNOWN_ACTION;
+    let current = "default";
+    if (perm == Ci.nsIPermissionManager.DENY_ACTION) {
+      current = "block";
+    } else if (perm == Ci.nsIPermissionManager.ALLOW_ACTION) {
+      current = "allow";
+    } else if (aType == "cookie" && perm == Ci.nsICookiePermission.ACCESS_SESSION) {
+      current = "session";
+    }
+    for (let item of aPopup.querySelectorAll("menuitem[action]")) {
+      let action = item.getAttribute("action");
+      if (action == "manage") {
+        continue;
+      }
+      if (action == "toggleBlocking") {
+        item.setAttribute("checked",
+          Services.prefs.getBoolPref("dom.disable_open_during_load", true));
+        continue;
+      }
+      item.setAttribute("disabled", !uri);
+      item.setAttribute("checked", action == current);
+    }
+  },
+
+  onMenuCommand: function(aEvent, aType) {
+    let action = aEvent.target.getAttribute("action");
+    if (action == "manage") {
+      this.openManager(aType);
+      return;
+    }
+    if (action == "toggleBlocking") {
+      Services.prefs.setBoolPref("dom.disable_open_during_load",
+        !Services.prefs.getBoolPref("dom.disable_open_during_load", true));
+      return;
+    }
+    let uri = this._currentURI();
+    if (!uri) {
+      return;
+    }
+    switch (action) {
+      case "block":
+        Services.perms.add(uri, aType, Ci.nsIPermissionManager.DENY_ACTION);
+        break;
+      case "allow":
+        Services.perms.add(uri, aType, Ci.nsIPermissionManager.ALLOW_ACTION);
+        break;
+      case "session":
+        Services.perms.add(uri, aType, Ci.nsICookiePermission.ACCESS_SESSION);
+        break;
+      case "default":
+        Services.perms.remove(uri, aType);
+        break;
+    }
+  },
+
+  openManager: function(aType) {
+    let windows = Services.wm.getEnumerator("Darkside:Manager");
+    while (windows.hasMoreElements()) {
+      let win = windows.getNext();
+      if (win.ManagerWindow && win.ManagerWindow.kind == aType) {
+        win.focus();
+        return;
+      }
+    }
+    let arg = Cc["@mozilla.org/supports-string;1"]
+                .createInstance(Ci.nsISupportsString);
+    arg.data = aType;
+    Services.ww.openWindow(window, "chrome://browser/content/darksideManagers.xul",
+                           "_blank", "chrome,resizable,centerscreen,dialog=no", arg);
+  }
+};
+
+// View > Text Zoom, as in Mozilla 1.4: Larger, Smaller, fixed sizes and
+// Other... (the suite's zoom dialog). The menu is called Zoom instead when
+// "Zoom Text Only" is unchecked and whole pages zoom.
+var DarksideZoom = {
+  updateMenu: function(aMenu) {
+    let current = Math.round(ZoomManager.zoom * 100);
+    let popup = aMenu.firstChild;
+    let standard = false;
+    for (let item of popup.querySelectorAll("menuitem[zoom]")) {
+      let value = item.getAttribute("zoom");
+      if (value == "other") {
+        continue;
+      }
+      if (parseInt(value) == current) {
+        item.setAttribute("checked", "true");
+        standard = true;
+      } else {
+        item.removeAttribute("checked");
+      }
+    }
+    let other = document.getElementById("menu_zoomOther");
+    let template = other.getAttribute("otherlabel");
+    other.setAttribute("label", standard ? template.replace(" (%S%)", "")
+                                         : template.replace("%S", current));
+    if (standard) {
+      other.removeAttribute("checked");
+    } else {
+      other.setAttribute("checked", "true");
+    }
+  },
+
+  onCommand: function(aEvent) {
+    let value = aEvent.target.getAttribute("zoom");
+    if (!value) {
+      return; // Larger, Smaller and Zoom Text Only have commands of their own
+    }
+    if (value == "other") {
+      let o = { value: Math.round(ZoomManager.zoom * 100),
+                zoomMin: Math.round(ZoomManager.MIN * 100),
+                zoomMax: Math.round(ZoomManager.MAX * 100) };
+      window.openDialog("chrome://communicator/content/askViewZoom.xul",
+                        "", "chrome,modal,centerscreen", o);
+      if (!o.zoomOK) {
+        return;
+      }
+      value = o.value;
+    }
+    if (value == 100) {
+      FullZoom.reset();
+    } else {
+      FullZoom.setZoom(value / 100);
+    }
+  },
+
+  // the menu's name follows "Zoom Text Only"
+  updateLabel: function() {
+    let menu = document.getElementById("viewFullZoomMenu");
+    if (menu) {
+      menu.setAttribute("label", menu.getAttribute(
+        ZoomManager.useFullZoom ? "fulllabel" : "textlabel"));
+    }
+  },
+
+  toggle: function() {
+    ZoomManager.toggleZoom();
+    this.updateLabel();
+  }
+};
+
 // View > Apply Theme, as in Netscape 7: the installed themes as radio
 // items; picking one applies it at the next restart.
 var DarksideThemes = {

@@ -215,7 +215,13 @@ var gPermissionManager = {
   onLoad: function ()
   {
     this._bundle = document.getElementById("bundlePreferences");
-    var params = window.arguments[0];
+    // Darkside: inside the Cookie, Image, Popup and Password Manager
+    // windows this page is a tab, and its frame carries the parameters
+    var params = (window.arguments && window.arguments[0]) ||
+                 (window.frameElement && window.frameElement.permissionParams);
+    if (!params) {
+      return;
+    }
     this.init(params);
   },
 

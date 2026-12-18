@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+     License, v. 2.0. If a copy of the MPL was not distributed with this
+     file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: the download progress window of Netscape 7 and Mozilla 1.4,
+     one for each download. It shows where the file is saved from and to,
+     how far along it is, and closes itself when the download is done
+     unless "Keep this window open" is checked. -->
+
+<?xml-stylesheet href="chrome://global/skin/"?>
+<?xml-stylesheet href="chrome://browser/content/downloads/downloadManager.css"?>
+
+<!DOCTYPE window [
+<!ENTITY % dmDTD SYSTEM "chrome://browser/locale/downloads/downloadManager.dtd">
+%dmDTD;
+]>
+
+<window id="dlProgressWindow"
+        xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+        windowtype="Download:Progress"
+        title=""
+        onload="ProgressWindow.init();"
+        onunload="ProgressWindow.uninit();"
+        style="padding: 8px;">
+
+  <script type="application/javascript"
+          src="chrome://browser/content/downloads/downloadManager.js"/>
+  <script type="application/javascript"
+          src="chrome://browser/content/downloads/progressDialog.js"/>
+
+  <keyset>
+    <key keycode="VK_ESCAPE" oncommand="window.close();"/>
+  </keyset>
+
+  <grid>
+    <columns>
+      <column/>
+      <column flex="1"/>
+    </columns>
+    <rows>
+      <row align="center">
+        <label class="dlp-label" value="&progress.saving.label;"/>
+        <label id="dlpSaving" class="dlp-value" crop="center"/>
+      </row>
+      <row align="center">
+        <label class="dlp-label" value="&progress.from.label;"/>
+        <label id="dlpFrom" class="dlp-value" crop="center"/>
+      </row>
+      <separator class="thin"/>
+      <row align="center">
+        <label class="dlp-label" value="&progress.status.label;"/>
+        <label id="dlpStatus" class="dlp-value" crop="end"/>
+      </row>
+      <row align="center">
+        <label class="dlp-label" value="&progress.timeLeft.label;"/>
+        <label id="dlpTimeLeft" class="dlp-value"/>
+      </row>
+      <row align="center">
+        <label class="dlp-label" value="&progress.elapsed.label;"/>
+        <label id="dlpElapsed" class="dlp-value"/>
+      </row>
+      <separator class="thin"/>
+      <row align="center">
+        <label class="dlp-label" value="&progress.progress.label;"/>
+        <hbox align="center">
+          <progressmeter id="dlpProgressMeter" mode="normal" value="0" flex="1"/>
+          <label id="dlpPercent" value="0%" style="min-width: 3.5em;"/>
+        </hbox>
+      </row>
+    </rows>
+  </grid>
+
+  <separator class="thin"/>
+  <checkbox id="dlpKeepOpen" label="&progress.keepOpen.label;"
+            accesskey="&progress.keepOpen.accesskey;"
+            oncommand="ProgressWindow.keepOpenChanged(this.checked);"/>
+  <separator class="thin"/>
+
+  <hbox align="center">
+    <button id="dlpShowManager" label="&progress.showManager.label;"
+            accesskey="&progress.showManager.accesskey;"
+            oncommand="ProgressWindow.showManager();"/>
+    <spacer flex="1"/>
+    <button id="dlpOpen" label="&cmd.open.label;" accesskey="&cmd.open.accesskey;"
+            hidden="true" oncommand="ProgressWindow.openFile();"/>
+    <button id="dlpShow" label="&cmd.show.label;" accesskey="&cmd.show.accesskey;"
+            hidden="true" oncommand="ProgressWindow.showFile();"/>
+    <button id="dlpPauseResume" label="&cmd.pause.label;"
+            accesskey="&cmd.pause.accesskey;"
+            pauselabel="&cmd.pause.label;" pauseaccesskey="&cmd.pause.accesskey;"
+            resumelabel="&cmd.resume.label;" resumeaccesskey="&cmd.resume.accesskey;"
+            oncommand="ProgressWindow.pauseResume();"/>
+    <button id="dlpCancel" label="&cmd.cancel.label;" accesskey="&cmd.cancel.accesskey;"
+            oncommand="ProgressWindow.cancel();"/>
+    <button id="dlpClose" label="&cmd.close.label;" hidden="true"
+            oncommand="window.close();"/>
+  </hbox>
+</window>

@@ -376,6 +376,12 @@ pref("browser.download.manager.showAlertOnComplete", true);
 pref("browser.download.manager.showAlertInterval", 2000);
 pref("browser.download.manager.retention", 2);
 pref("browser.download.manager.showWhenStarting", true);
+// Darkside: when a download starts, open the Download Manager (0), the
+// download's own progress window (1) or nothing (2), as in Mozilla 1.4
+pref("browser.download.manager.behavior", 0);
+pref("browser.download.progressDnldDialog.keepAlive", false);
+// Darkside: Quick Launch (Preferences > Advanced > System), as in Mozilla 1.4
+pref("browser.turbo.enabled", false);
 pref("browser.download.manager.closeWhenDone", false);
 pref("browser.download.manager.focusWhenStarting", false);
 pref("browser.download.manager.flashCount", 10);
@@ -454,7 +460,8 @@ pref("browser.link.open_newwindow.restriction", 2);
 pref("browser.link.open_newwindow.disabled_in_fullscreen", false);
 
 // Tabbed browser
-pref("browser.tabs.autoHide", false);
+// Darkside: as in Netscape 7, no tab bar until a second tab opens
+pref("browser.tabs.autoHide", true);
 pref("browser.tabs.closeWindowWithLastTab", true);
 pref("browser.tabs.insertAllAfterCurrent", false);
 pref("browser.tabs.insertRelatedAfterCurrent", true);
@@ -647,6 +654,10 @@ pref("mousewheel.with_control.action",3);
 pref("mousewheel.with_win.action", 1);
 
 pref("browser.xul.error_pages.enabled", true);
+// Darkside: report pages that can't be loaded in an alert box, as Netscape 7
+// did, and keep the page that was there (certificate errors and blocked
+// sites keep their error pages)
+pref("browser.xul.error_dialogs", true);
 pref("browser.xul.error_pages.expert_bad_cert", false);
 
 // Work Offline is best manually managed by the user.
@@ -945,7 +956,8 @@ pref("offline-apps.allow_by_default", true);
 pref("browser.offline-apps.notify", true);
 
 // if true, use full page zoom instead of text zoom
-pref("browser.zoom.full", true);
+// Darkside: text zoom, as in Mozilla 1.4 (View > Text Zoom)
+pref("browser.zoom.full", false);
 
 // Whether or not to save and restore zoom levels on a per-site basis.
 pref("browser.zoom.siteSpecific", true);

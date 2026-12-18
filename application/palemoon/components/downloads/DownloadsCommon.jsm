@@ -237,11 +237,15 @@ this.DownloadsCommon = {
    * @param aParent
    *        The window to open it from.
    */
-  openDownloadManager: function DC_openDownloadManager(aParent)
+  openDownloadManager: function DC_openDownloadManager(aParent, aForNewDownload)
   {
     let manager = Services.wm.getMostRecentWindow("Download:Manager");
     if (manager) {
-      manager.focus();
+      // Darkside: "Leave it in the background if it is already open"
+      if (!aForNewDownload ||
+          Services.prefs.getBoolPref("browser.download.manager.focusWhenStarting", false)) {
+        manager.focus();
+      }
       return;
     }
     aParent.openDialog("chrome://browser/content/downloads/downloadManager.xul",
@@ -791,13 +795,13 @@ DownloadsDataCtor.prototype = {
 
       if (download.succeeded ||
           (download.error && download.error.becauseBlocked)) {
-        this._notifyDownloadEvent("finish");
+        this._notifyDownloadEvent("finish", download);
       }
     }
 
     if (!download.newDownloadNotified) {
       download.newDownloadNotified = true;
-      this._notifyDownloadEvent("start");
+      this._notifyDownloadEvent("start", download);
     }
 
     for (let view of this._views) {
@@ -1279,7 +1283,39 @@ DownloadsDataCtor.prototype = {
    * @param aType
    *        Set to "start" for new downloads, "finish" for completed downloads.
    */
-  _notifyDownloadEvent: function(aType)
+  /**
+   * Darkside: "Show an alert when downloads finish" (Preferences >
+   * Navigator > Downloads). Clicking the alert opens the Download Manager.
+   */
+  _showFinishedAlert: function(aDownload, aBrowserWin)
+  {
+    try {
+      let bundle = Services.strings.createBundle(
+        "chrome://browser/locale/downloads/downloadManager.properties");
+      let name = OS.Path.basename(aDownload.target.path);
+      let alerts = Cc["@mozilla.org/alerts-service;1"]
+                     .getService(Ci.nsIAlertsService);
+      let listener = {
+        observe: function(aSubject, aTopic) {
+          if (aTopic == "alertclickcallback") {
+            let win = RecentWindow.getMostRecentBrowserWindow({ private: false });
+            if (win) {
+              DownloadsCommon.openDownloadManager(win);
+            }
+          }
+        }
+      };
+      alerts.showAlertNotification(
+        "chrome://mozapps/skin/downloads/downloadIcon.png",
+        bundle.GetStringFromName("alertTitle"),
+        bundle.formatStringFromName("alertText", [name], 1),
+        true, "", listener, "downloads");
+    } catch (ex) {
+      Cu.reportError(ex);
+    }
+  },
+
+  _notifyDownloadEvent: function(aType, aDownload)
   {
     DownloadsCommon.log("Attempting to notify that a new download has started or finished.");
     if (DownloadsCommon.useToolkitUI) {
@@ -1293,12 +1329,29 @@ DownloadsDataCtor.prototype = {
       return;
     }
 
-    // Darkside: as Netscape 7, open the Download Manager when a download
-    // starts (unless browser.download.manager.showWhenStarting is false).
+    // Darkside: as in Netscape 7 and Mozilla 1.4, a new download opens the
+    // Download Manager (browser.download.manager.behavior 0), its own
+    // progress window (1) or nothing (2).
     if (!this._isPrivate) {
-      if (aType == "start" &&
-          Services.prefs.getBoolPref("browser.download.manager.showWhenStarting", true)) {
-        DownloadsCommon.openDownloadManager(browserWin);
+      if (aType == "finish" && aDownload && aDownload.succeeded &&
+          Services.prefs.getBoolPref("browser.download.manager.showAlertOnComplete", true)) {
+        this._showFinishedAlert(aDownload, browserWin);
+      }
+      if (aType == "start") {
+        let behavior = Services.prefs.getIntPref("browser.download.manager.behavior", 0);
+        // earlier test builds had only "Open the Download Manager" on or off
+        if (!Services.prefs.prefHasUserValue("browser.download.manager.behavior") &&
+            !Services.prefs.getBoolPref("browser.download.manager.showWhenStarting", true)) {
+          behavior = 2;
+        }
+        if (behavior == 1 && aDownload) {
+          let args = { wrappedJSObject: { download: aDownload } };
+          Services.ww.openWindow(browserWin,
+            "chrome://browser/content/downloads/progressDialog.xul", "_blank",
+            "chrome,titlebar,centerscreen,minimizable,dialog=no", args);
+        } else if (behavior == 0) {
+          DownloadsCommon.openDownloadManager(browserWin, true);
+        }
       }
       return;
     }

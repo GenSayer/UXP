@@ -47,6 +47,8 @@ browser.jar:
   content/browser/palemoon.xhtml                (content/palemoon.xhtml)
   content/browser/openLocation.js               (content/openLocation.js)
   content/browser/openLocation.xul              (content/openLocation.xul)
+  content/browser/darksideManagers.xul          (content/darksideManagers.xul)
+  content/browser/darksideManagers.js           (content/darksideManagers.js)
   content/browser/safeMode.css                  (content/safeMode.css)
   content/browser/safeMode.js                   (content/safeMode.js)
 * content/browser/safeMode.xul                  (content/safeMode.xul)

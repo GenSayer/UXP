@@ -211,7 +211,9 @@ ArgPresent(int argc, char** argv, const char* aName)
 void
 DarksideShowSplash(int argc, char** argv, const char* aRemoteWindowClass)
 {
+  // -turbo: Windows starting Darkside for Quick Launch, with no window
   if (ArgPresent(argc, argv, "nosplash") || ArgPresent(argc, argv, "silent") ||
+      ArgPresent(argc, argv, "turbo") ||
       ArgPresent(argc, argv, "headless") || ArgPresent(argc, argv, "h") ||
       ArgPresent(argc, argv, "help") || ArgPresent(argc, argv, "v") ||
       ArgPresent(argc, argv, "version") || ArgPresent(argc, argv, "?")) {

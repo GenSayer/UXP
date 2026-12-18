@@ -1,0 +1,20 @@
+/* Darkside: Manage Bookmarks and History windows */
+
+#pwToolbar > toolbarbutton {
+  -moz-box-orient: horizontal;
+  min-width: 0;
+  padding: 2px 6px;
+  margin: 1px;
+}
+
+#pwToolbar > toolbarbutton > .toolbarbutton-icon {
+  display: none;
+}
+
+#pwToolbar > label {
+  margin-inline-start: 6px;
+}
+
+#placesTree {
+  margin: 0;
+}

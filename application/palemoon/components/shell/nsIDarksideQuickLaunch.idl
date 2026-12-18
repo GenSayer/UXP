@@ -1,0 +1,31 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+#include "nsISupports.idl"
+
+/**
+ * Darkside: the Quick Launch icon in the Windows notification area (the
+ * "system tray"), as in Netscape 7 and Mozilla 1.4. Choosing an item of its
+ * menu, or double-clicking the icon, notifies observers of
+ * "darkside-quicklaunch" with the item's id as the data ("default" for a
+ * double click).
+ */
+[scriptable, uuid(b8ec3070-6e5a-4eb5-96f9-38291f1fdeb3)]
+interface nsIDarksideQuickLaunch : nsISupports
+{
+  /**
+   * Shows the icon, or updates it if it is showing.
+   *
+   * @param aTooltip  the icon's tooltip
+   * @param aMenu     the menu, one item a line as "id=label"; a line "-" is
+   *                  a separator. A label may mark its access key with "&".
+   *                  The first item is the default (bold) item.
+   */
+  void showIcon(in AString aTooltip, in AString aMenu);
+
+  /** Removes the icon. */
+  void hideIcon();
+
+  readonly attribute boolean iconShown;
+};

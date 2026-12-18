@@ -512,6 +512,24 @@ var PlacesCommandHook = {
    *          UnfiledBookmarks, Tags and Downloads.
    */
   showPlacesOrganizer: function(aLeftPaneRoot) {
+    // Darkside: Manage Bookmarks and History are windows of their own, as
+    // in Netscape 7 and Mozilla 1.4; the Library is kept for the rest
+    // (Tags, Downloads)
+    let own = { AllBookmarks: "bookmarks", BookmarksMenu: "bookmarks",
+                BookmarksToolbar: "bookmarks", UnfiledBookmarks: "bookmarks",
+                History: "history" }[aLeftPaneRoot];
+    if (own) {
+      let type = own + ":manager";
+      let win = Services.wm.getMostRecentWindow(type);
+      if (win && !win.closed) {
+        win.focus();
+      } else {
+        openDialog("chrome://browser/content/places/" + own + "Manager.xul",
+                   "", "chrome,toolbar=yes,dialog=no,resizable");
+      }
+      return;
+    }
+
     var organizer = Services.wm.getMostRecentWindow("Places:Organizer");
     // Due to bug 528706, getMostRecentWindow can return closed windows.
     if (!organizer || organizer.closed) {

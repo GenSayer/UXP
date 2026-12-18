@@ -317,6 +317,17 @@ nsBrowserContentHandler.prototype = {
 
   /* nsICommandLineHandler */
   handle: function(cmdLine) {
+#ifdef XP_WIN
+    // Darkside: started by Windows for Quick Launch: no window
+    if (cmdLine.handleFlag("turbo", false) &&
+        cmdLine.state == nsICommandLine.STATE_INITIAL_LAUNCH) {
+      cmdLine.preventDefault = true;
+      var ql = {};
+      Components.utils.import("resource:///modules/DarksideQuickLaunch.jsm", ql);
+      ql.DarksideQuickLaunch.startTurbo();
+      return;
+    }
+#endif
     if (cmdLine.handleFlag("browser", false)) {
       // Passing defaultArgs, so use NO_EXTERNAL_URIS
       openWindow(null, this.chromeURL, "_blank",

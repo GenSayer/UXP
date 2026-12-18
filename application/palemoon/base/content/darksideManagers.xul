@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+     License, v. 2.0. If a copy of the MPL was not distributed with this
+     file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: the Cookie, Image, Popup and Password Manager windows of
+     Netscape 7 and Mozilla 1.4. Each tab is one of Darkside's own pages
+     (stored cookies, site permissions, saved passwords). -->
+
+<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+
+<!DOCTYPE window [
+<!ENTITY % darksideDTD SYSTEM "chrome://browser/locale/darkside.dtd">
+%darksideDTD;
+]>
+
+<window id="darksideManager"
+        xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+        windowtype="Darkside:Manager"
+        width="560" height="480"
+        persist="width height screenX screenY"
+        onload="ManagerWindow.init();"
+        style="padding: 6px;">
+
+  <script type="application/javascript"
+          src="chrome://browser/content/darksideManagers.js"/>
+
+  <keyset>
+    <key keycode="VK_ESCAPE" oncommand="window.close();"/>
+    <key key="w" modifiers="accel" oncommand="window.close();"/>
+  </keyset>
+
+  <tabbox id="managerTabbox" flex="1">
+    <tabs id="managerTabs"/>
+    <tabpanels id="managerPanels" flex="1"/>
+  </tabbox>
+
+  <!-- OK keeps the changes made on the site pages, Cancel drops them -->
+  <hbox pack="end" style="margin-top: 6px;">
+    <button label="&managerOK.label;" default="true"
+            oncommand="ManagerWindow.accept();"/>
+    <button label="&managerCancel.label;"
+            oncommand="window.close();"/>
+  </hbox>
+</window>

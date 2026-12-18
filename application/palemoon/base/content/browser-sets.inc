@@ -43,13 +43,13 @@
     <command id="View:PageInfo" oncommand="BrowserPageInfo();"/>
     <command id="View:FullScreen" oncommand="BrowserFullScreen();"/>
     <command id="cmd_find"
-             oncommand="gFindBar.onFindCommand();"
+             oncommand="DarksideFind.find();"
              observes="isImage"/>
     <command id="cmd_findAgain"
-             oncommand="gFindBar.onFindAgainCommand(false);"
+             oncommand="DarksideFind.findAgain(false);"
              observes="isImage"/>
     <command id="cmd_findPrevious"
-             oncommand="gFindBar.onFindAgainCommand(true);"
+             oncommand="DarksideFind.findAgain(true);"
              observes="isImage"/>
     <!-- work-around bug 392512 -->
     <!-- Darkside: as in Netscape 7, Bookmark This Page files the page without
@@ -85,7 +85,7 @@
     <command id="cmd_fullZoomReduce"  oncommand="FullZoom.reduce()"/>
     <command id="cmd_fullZoomEnlarge" oncommand="FullZoom.enlarge()"/>
     <command id="cmd_fullZoomReset"   oncommand="FullZoom.reset()"/>
-    <command id="cmd_fullZoomToggle"  oncommand="ZoomManager.toggleZoom();"/>
+    <command id="cmd_fullZoomToggle"  oncommand="DarksideZoom.toggle();"/>
     <command id="cmd_gestureRotateLeft" oncommand="gGestureSupport.rotate(event.sourceEvent)"/>
     <command id="cmd_gestureRotateRight" oncommand="gGestureSupport.rotate(event.sourceEvent)"/>
     <command id="cmd_gestureRotateEnd" oncommand="gGestureSupport.rotateEnd()"/>
@@ -266,7 +266,9 @@
 #endif
     <key id="goHome" keycode="VK_HOME" command="Browser:Home" modifiers="alt"/>
     <key keycode="VK_F5" command="Browser:Reload"/>
-    <key id="showAllHistoryKb" key="&showAllHistoryCmd.commandkey;" command="Browser:ShowAllHistory" modifiers="accel,shift"/>
+    <!-- Darkside: Ctrl+H opens the History window, as in Netscape 7 and
+         Mozilla 1.4; Ctrl+Shift+H the History sidebar -->
+    <key id="showAllHistoryKb" key="&historySidebarCmd.commandKey;" command="Browser:ShowAllHistory" modifiers="accel"/>
     <key keycode="VK_F5" command="Browser:ReloadSkipCache" modifiers="accel"/>
     <key id="key_fullScreen" keycode="VK_F11" command="View:FullScreen"/>
     <key id="key_mySidebar" keycode="VK_F9" command="viewMySidebar"/>
@@ -296,11 +298,13 @@
 # Shift-Esc (and similar Shift-modified stop on Mac) performs a "superstop": this halts all
 # networking requests, XHR, animated gifs, etc.
     <key id="key_stop" keycode="VK_ESCAPE" command="Browser:Stop"/>
+    <!-- Darkside: F1 opens the Help window, as in Netscape 7 -->
+    <key id="key_openHelp" keycode="VK_F1" oncommand="openHelp('welcome');"/>
     <key id="key_stop_all" keycode="VK_ESCAPE" modifiers="shift" oncommand="BrowserStop();"/>
 
     <key id="key_gotoHistory"
          key="&historySidebarCmd.commandKey;"
-         modifiers="accel"
+         modifiers="accel,shift"
          command="viewHistorySidebar"/>
 
     <key id="key_fullZoomReduce"  key="&fullZoomReduceCmd.commandkey;"   command="cmd_fullZoomReduce"  modifiers="accel"/>

@@ -20,9 +20,13 @@ pref("offline.download.download_messages", 0);
 pref("mail.biff.show_new_alert", true);
 pref("mailnews.ui.deleteMarksRead", true);
 
+// Darkside: Edit > Find opens the Find in This Page dialog, as in Netscape 7
+// and Mozilla 1.4, in Navigator, Mail & Newsgroups and Composer alike. Find
+// As You Type still uses the find bar.
+pref("browser.findbar.enabled", false);
+
 // SeaMonkey browser prefs that the suite's shared code (tabmail, toolbars,
 // tasks overlay) reads; Darkside's own browser does not use them.
-pref("browser.findbar.enabled", true);
 pref("browser.tabs.opentabfor.doubleclick", false);
 pref("browser.tabs.opentabfor.urlbar", true);
 pref("browser.tabs.tooltippreview.enable", true);

@@ -1,14 +1,39 @@
-/* Darkside Download Manager window.  The list rows come from the theme's
- * allDownloadsViewOverlay.css (as in the Library); the window itself keeps
- * the theme's ordinary window background instead of the in-content page
- * texture that about:downloads uses. */
+/* Darkside Download Manager and download progress windows */
 
-#downloadsRichListBox {
-  margin: 6px 6px 0 6px;
+#dmToolbar > toolbarbutton {
+  -moz-box-orient: horizontal;
+  min-width: 0;
+  padding: 2px 6px;
+  margin: 1px;
 }
 
-#downloadsListEmptyDescription {
-  margin: 1em;
-  text-align: center;
-  color: GrayText;
+#dmToolbar > toolbarbutton > .toolbarbutton-icon {
+  display: none;
+}
+
+#dmTree {
+  margin: 0;
+}
+
+/* the bar stays readable on a selected row in every theme */
+#dmTree > treechildren::-moz-tree-progressmeter {
+  background-color: -moz-Field;
+  color: Highlight;
+}
+
+/* the progress window */
+#dlProgressWindow .dlp-label {
+  font-weight: bold;
+  min-width: 7em;
+  text-align: right;
+}
+
+/* long addresses are cropped, not allowed to widen the window */
+#dlProgressWindow .dlp-value {
+  width: 26em;
+  max-width: 26em;
+}
+
+#dlpProgressMeter {
+  width: 20em;
 }

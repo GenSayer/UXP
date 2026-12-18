@@ -17,7 +17,7 @@ function Startup()
 
 function UpdateManagerItems()
 {
-  var show = document.getElementById("browser.download.manager.showWhenStarting").value;
+  var show = document.getElementById("browser.download.manager.behavior").value == 0;
   EnableElementById("focusWhenStarting", show, false);
   EnableElementById("closeWhenDone", show, false);
 }

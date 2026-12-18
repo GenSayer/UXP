@@ -1,0 +1,54 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: the Download Manager window and the download progress window,
+     as in Netscape 7 and Mozilla 1.4 -->
+
+<!ENTITY downloadManager.title          "Download Manager">
+
+<!ENTITY cmd.pause.label                "Pause">
+<!ENTITY cmd.pause.accesskey            "P">
+<!ENTITY cmd.resume.label               "Resume">
+<!ENTITY cmd.resume.accesskey           "R">
+<!ENTITY cmd.cancel.label               "Cancel">
+<!ENTITY cmd.cancel.accesskey           "C">
+<!ENTITY cmd.retry.label                "Retry">
+<!ENTITY cmd.retry.accesskey            "y">
+<!ENTITY cmd.remove.label               "Remove from List">
+<!ENTITY cmd.remove.accesskey           "e">
+<!ENTITY cmd.open.label                 "Open">
+<!ENTITY cmd.open.accesskey             "O">
+<!ENTITY cmd.show.label                 "Show File">
+<!ENTITY cmd.show.accesskey             "S">
+<!ENTITY cmd.cleanUp.label              "Clean Up">
+<!ENTITY cmd.cleanUp.accesskey          "l">
+<!ENTITY cmd.properties.label           "Properties">
+<!ENTITY cmd.properties.accesskey       "i">
+<!ENTITY cmd.copyLocation.label         "Copy Download Link">
+<!ENTITY cmd.copyLocation.accesskey     "L">
+<!ENTITY cmd.goToPage.label             "Go to Download Page">
+<!ENTITY cmd.goToPage.accesskey         "G">
+<!ENTITY cmd.close.label                "Close">
+<!ENTITY cmd.close.commandkey           "w">
+
+<!ENTITY col.name.label                 "Name">
+<!ENTITY col.progress.label             "Progress">
+<!ENTITY col.status.label               "Status">
+<!ENTITY col.timeRemaining.label        "Time Remaining">
+<!ENTITY col.transferred.label          "Transferred">
+<!ENTITY col.speed.label                "Speed">
+<!ENTITY col.timeElapsed.label          "Time Elapsed">
+<!ENTITY col.source.label               "Source">
+
+<!-- the progress window -->
+<!ENTITY progress.saving.label          "Saving:">
+<!ENTITY progress.from.label            "From:">
+<!ENTITY progress.status.label          "Status:">
+<!ENTITY progress.timeLeft.label        "Time left:">
+<!ENTITY progress.elapsed.label         "Elapsed time:">
+<!ENTITY progress.progress.label        "Progress:">
+<!ENTITY progress.keepOpen.label        "Keep this window open after the download is complete">
+<!ENTITY progress.keepOpen.accesskey    "K">
+<!ENTITY progress.showManager.label     "Download Manager">
+<!ENTITY progress.showManager.accesskey "D">
