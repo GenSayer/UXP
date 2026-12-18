@@ -3165,8 +3165,21 @@ GetWindowsStackSize()
 
     const uint8_t* stackBottom = reinterpret_cast<const uint8_t*>(mbi.AllocationBase);
 
-    // Do some sanity checks.
     size_t stackSize = size_t(stackTop - stackBottom);
+
+    // Darkside: Windows 9x reserves 64 KB more below a thread's stack than
+    // the program asked for (2112 KB for darkside.exe's 2 MB), which it never
+    // lets the thread use, and keeps a guard page or two above that. Counting
+    // those 64 KB put the stack check for browser code within 2 KB of the real
+    // end of the stack, so deep recursion there (unmarking gray objects for
+    // the cycle collector, on a large page) ran off the stack and crashed
+    // instead of stopping in time. Leave them out, plus 64 KB to spare.
+    static const bool sIsWin9x = (::GetVersion() & 0x80000000) != 0;
+    if (sIsWin9x) {
+        stackSize -= 128 * 1024;
+    }
+
+    // Do some sanity checks.
     MOZ_RELEASE_ASSERT(stackSize >= 1 * 1024 * 1024);
     MOZ_RELEASE_ASSERT(stackSize <= 32 * 1024 * 1024);
 
