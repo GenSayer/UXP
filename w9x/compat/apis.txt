@@ -306,3 +306,20 @@ msvcrt     _msize                      F
 shell32    SHEnumerateUnreadMailAccountsW s:0x80004001
 shell32    SHSetUnreadMailCountW       s:0x80004001
 shell32    Shell_NotifyIconW           u
+# dbghelp.dll is not part of Windows 98 (Me has it); MinGW ignores
+# DELAYLOAD_DLLS, so mozglue's stack walker would make it a hard dependency
+dbghelp    EnumerateLoadedModules64    s
+dbghelp    StackWalk64                 s
+dbghelp    SymFunctionTableAccess64    s
+dbghelp    SymGetLineFromAddr64        s
+dbghelp    SymGetModuleBase64          s
+dbghelp    SymGetModuleInfo64          s
+dbghelp    SymInitialize               s
+dbghelp    SymLoadModule64             s
+dbghelp    SymSetOptions               s
+# Windows 98 SE lacks these (Me has them)
+kernel32   OpenThread                  f
+kernel32   GetUserGeoID                s:-1
+msvcrt     _fstat64                    f
+shell32    SHOpenFolderAndSelectItems  s:0x80004001
+shlwapi    PathUnExpandEnvStringsW     s

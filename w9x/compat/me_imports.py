@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """List imports in PE files that Windows Me can't satisfy.
 
-  me_imports.py [--summary] file_or_dir ...
+  me_imports.py [--summary] [--98se] file_or_dir ...
+
+--98se checks against Windows 98 Second Edition's DLLs (98se-exports.json)
+instead of Windows Me's.
 
 For every DLL/EXE, reports:
   MISSING  dll!func   export doesn't exist in the Me system DLL
@@ -14,7 +17,8 @@ import json, os, sys, collections
 import pefile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXPORTS = json.load(open(os.path.join(HERE, 'me-exports.json')))
+EXPORTS = json.load(open(os.path.join(
+    HERE, '98se-exports.json' if '--98se' in sys.argv else 'me-exports.json')))
 EXPORTS = {k: set(v) for k, v in EXPORTS.items()}
 
 # Unicode APIs that really work on Win9x (implemented, not stubs).
@@ -64,7 +68,7 @@ def scan(path, local):
 def main():
     args = sys.argv[1:]
     summary = '--summary' in args
-    args = [a for a in args if a != '--summary']
+    args = [a for a in args if a not in ('--summary', '--98se')]
     files = []
     for a in args:
         if os.path.isdir(a):

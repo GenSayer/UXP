@@ -3,7 +3,7 @@
 Experimental MinGW-w64 build of New Moon (roytam1's UXP `custom` branch) that
 runs natively on Windows 98/Me without KernelEx.
 
-## Status (tested on Windows Me in QEMU)
+## Status (tested on Windows Me and Windows 98 SE in QEMU)
 
 Working:
 
@@ -18,7 +18,10 @@ Working:
 
 Known limits:
 
-- Only tested on Windows Me. Windows 98 SE should behave the same but is untested.
+- Tested on Windows Me and Windows 98 Second Edition. The first edition of
+  Windows 98 is untested.
+- On Windows 98, Darkside can't open threads other than its own (no
+  `OpenThread`), so the hang profiler doesn't sample other threads there.
 - The code is compiled for Pentium III (SSE). A Pentium II, K6 or older CPU
   needs a rebuild with `-march=pentium2` in `mozconfig` (untested).
 - No CJK glyphs unless a CJK TrueType font is installed (Me ships none).
@@ -35,7 +38,8 @@ Known limits:
   call: the real function on NT, unicows.dll or our own fallback on 9x.
   `apis.txt` lists them; fallbacks live in `src/fb/<dll>/`. Build with
   `compat/build.sh` (output in `compat/out/lib`). `me_imports.py` checks
-  built binaries against Windows Me's exports (`me-exports.json`).
+  built binaries against Windows Me's exports (`me-exports.json`), or with
+  `--98se` against Windows 98 SE's (`98se-exports.json`).
   Set `W9XCOMPAT_LOG=1` to log every resolved fallback to `w9xcompat.log`;
   crashes on 9x are written to `C:\w9xcrash.txt` (`tools/symcrash.py`
   symbolizes them).
