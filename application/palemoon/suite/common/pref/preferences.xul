@@ -22,7 +22,7 @@
             overflow="auto"
             onload="OnLoad();"
             windowtype="mozilla:preferences"
-            buttons="accept,cancel"
+            buttons="accept,cancel,help"
             autopanes="true">
 
   <script type="application/javascript" src="chrome://communicator/content/pref/preferences.js"/>
@@ -62,28 +62,28 @@
 
       <!-- Appearance items -->
       <treeitem container="true"
-                id="appearanceItem"
+                id="appearanceItem" helpTopic="appearance_pref"
                 label="&appear.label;"
                 prefpane="appearance_pane"
                 url="chrome://communicator/content/pref/pref-appearance.xul">
         <treechildren id="appearanceChildren">
-          <treeitem id="fontsItem"
+          <treeitem id="fontsItem" helpTopic="appearance_pref_fonts"
                     label="&fonts.label;"
                     prefpane="fonts_pane"
                     url="chrome://communicator/content/pref/pref-fonts.xul"/>
-          <treeitem id="colorsItem"
+          <treeitem id="colorsItem" helpTopic="appearance_pref_colors"
                     label="&colors.label;"
                     prefpane="colors_pane"
                     url="chrome://communicator/content/pref/pref-colors.xul"/>
-          <treeitem id="themesItem"
+          <treeitem id="themesItem" helpTopic="appearance_pref_themes"
                     label="&themes.label;"
                     prefpane="themes_pane"
                     url="chrome://communicator/content/pref/pref-themes.xul"/>
-          <treeitem id="contentItem"
+          <treeitem id="contentItem" helpTopic="appearance_pref_content"
                     label="&content.label;"
                     prefpane="content_pane"
                     url="chrome://communicator/content/pref/pref-content.xul"/>
-          <treeitem id="spellingItem"
+          <treeitem id="spellingItem" helpTopic="appearance_pref_spelling"
                     label="&spellingPane.label;"
                     prefpane="spelling_pane"
                     url="chrome://communicator/content/pref/pref-spelling.xul"/>
@@ -92,63 +92,63 @@
 
       <!-- Navigator items -->
       <treeitem container="true"
-                id="navigatorItem"
+                id="navigatorItem" helpTopic="navigator_pref_navigator"
                 label="&navigator.label;"
                 prefpane="navigator_pane"
                 url="chrome://communicator/content/pref/pref-navigator.xul">
         <treechildren id="navigatorChildren">
-          <treeitem id="historyItem"
+          <treeitem id="historyItem" helpTopic="navigator_pref_history"
                     label="&history.label;"
                     prefpane="history_pane"
                     url="chrome://communicator/content/pref/pref-history.xul"/>
-          <treeitem id="languagesItem"
+          <treeitem id="languagesItem" helpTopic="navigator_pref_languages"
                     label="&languages.label;"
                     prefpane="languages_pane"
                     url="chrome://communicator/content/pref/pref-languages.xul"/>
-          <treeitem id="applicationsItem"
+          <treeitem id="applicationsItem" helpTopic="navigator_pref_helper_applications"
                     label="&applications.label;"
                     prefpane="applications_pane"
                     url="chrome://communicator/content/pref/pref-applications.xul"/>
-          <treeitem id="locationBarItem"
+          <treeitem id="locationBarItem" helpTopic="navigator_pref_location_bar"
                     label="&locationBar.label;"
                     prefpane="locationBar_pane"
                     url="chrome://communicator/content/pref/pref-locationbar.xul"/>
-          <treeitem id="searchItem"
+          <treeitem id="searchItem" helpTopic="navigator_pref_internet_searching"
                     label="&search.label;"
                     prefpane="search_pane"
                     url="chrome://communicator/content/pref/pref-search.xul"/>
-          <treeitem id="tabsItem"
+          <treeitem id="tabsItem" helpTopic="navigator_pref_tabbed_browsing"
                     label="&tabWindows.label;"
                     prefpane="tabs_pane"
                     url="chrome://communicator/content/pref/pref-tabs.xul"/>
-          <treeitem id="linksItem"
+          <treeitem id="linksItem" helpTopic="navigator_pref_link_behavior"
                     label="&links.label;"
                     prefpane="links_pane"
                     url="chrome://communicator/content/pref/pref-links.xul"/>
-          <treeitem id="downloadItem"
+          <treeitem id="downloadItem" helpTopic="navigator_pref_downloads"
                     label="&download.label;"
                     prefpane="download_pane"
                     url="chrome://communicator/content/pref/pref-download.xul"/>
           <!-- Darkside: was the separate Status Bar Preferences window -->
           <treeitem container="true"
-                    id="statusbarItem"
+                    id="statusbarItem" helpTopic="navigator_pref_status_bar"
                     label="&statusbar.label;"
                     prefpane="status4evar-pane-addonbar"
                     url="chrome://browser/content/statusbar/pref-statusbar.xul">
             <treechildren id="statusbarChildren">
-              <treeitem id="statusTextItem"
+              <treeitem id="statusTextItem" helpTopic="navigator_pref_status_bar"
                         label="&statusText.label;"
                         prefpane="status4evar-pane-status"
                         url="chrome://browser/content/statusbar/pref-statusbar-text.xul"/>
-              <treeitem id="statusProgressItem"
+              <treeitem id="statusProgressItem" helpTopic="navigator_pref_status_bar"
                         label="&statusProgress.label;"
                         prefpane="status4evar-pane-progress"
                         url="chrome://browser/content/statusbar/pref-statusbar-progress.xul"/>
-              <treeitem id="statusDownloadItem"
+              <treeitem id="statusDownloadItem" helpTopic="navigator_pref_status_bar"
                         label="&statusDownload.label;"
                         prefpane="status4evar-pane-download"
                         url="chrome://browser/content/statusbar/pref-statusbar-download.xul"/>
-              <treeitem id="statusAdvancedItem"
+              <treeitem id="statusAdvancedItem" helpTopic="navigator_pref_status_bar"
                         label="&statusAdvanced.label;"
                         prefpane="status4evar-pane-advanced"
                         url="chrome://browser/content/statusbar/pref-statusbar-advanced.xul"/>
@@ -158,58 +158,58 @@
       </treeitem>
 
       <!-- Composer (editorPrefsOverlay.xul) -->
-      <treeitem container="true" id="composerItem"/>
+      <treeitem container="true" id="composerItem" helpTopic="composer_prefs_general"/>
 
       <!-- Mail & Newsgroups (mailPrefsOverlay.xul) -->
-      <treeitem container="true" id="mailnewsItem"/>
+      <treeitem container="true" id="mailnewsItem" helpTopic="mail_prefs_general"/>
 
       <!-- ChatZilla (prefsOverlay.xul) -->
-      <treeitem id="ambassadorItem"/>
+      <treeitem id="ambassadorItem" helpTopic="irc_prefs"/>
 
       <!-- Privacy & Security items -->
       <treeitem container="true"
-                id="securityItem"
+                id="securityItem" helpTopic="sec_gen"
                 prefpane="security_pane"
                 label="&security.label;"
                 url="chrome://communicator/content/pref/pref-security.xul">
         <treechildren id="securityChildren">
-          <treeitem id="privatedataItem"
+          <treeitem id="privatedataItem" helpTopic="privatedata_prefs"
                     label="&privatedata.label;"
                     prefpane="privatedata_pane"
                     url="chrome://communicator/content/pref/pref-privatedata.xul"/>
-          <treeitem id="cookiesItem"
+          <treeitem id="cookiesItem" helpTopic="cookies_prefs"
                     label="&cookies.label;"
                     prefpane="cookies_pane"
                     url="chrome://communicator/content/pref/pref-cookies.xul"/>
-          <treeitem id="imagesItem"
+          <treeitem id="imagesItem" helpTopic="images_prefs"
                     label="&images.label;"
                     prefpane="images_pane"
                     url="chrome://communicator/content/pref/pref-images.xul"/>
-          <treeitem id="popupsItem"
+          <treeitem id="popupsItem" helpTopic="pop_up_blocking_prefs"
                     label="&popups.label;"
                     prefpane="popups_pane"
                     url="chrome://communicator/content/pref/pref-popups.xul"/>
-          <treeitem id="formsItem"
+          <treeitem id="formsItem" helpTopic="sec_gen_forms"
                     label="&forms.label;"
                     prefpane="forms_pane"
                     url="chrome://communicator/content/pref/pref-forms.xul"/>
-          <treeitem id="passwordsItem"
+          <treeitem id="passwordsItem" helpTopic="passwords_prefs"
                     label="&passwords.label;"
                     prefpane="passwords_pane"
                     url="chrome://communicator/content/pref/pref-passwords.xul"/>
-          <treeitem id="masterpassItem"
+          <treeitem id="masterpassItem" helpTopic="passwords_master"
                     label="&masterpass.label;"
                     prefpane="masterpass_pane"
                     url="chrome://communicator/content/pref/pref-masterpass.xul"/>
-          <treeitem id="sslItem"
+          <treeitem id="sslItem" helpTopic="ssl_prefs"
                     label="&ssltls.label;"
                     prefpane="ssl_pane"
                     url="chrome://communicator/content/pref/pref-ssl.xul"/>
-          <treeitem id="certItem"
+          <treeitem id="certItem" helpTopic="certs_prefs"
                     label="&certs.label;"
                     prefpane="certs_pane"
                     url="chrome://communicator/content/pref/pref-certs.xul"/>
-          <treeitem id="validationItem"
+          <treeitem id="validationItem" helpTopic="sec_gen_validation"
                     label="&validation.label;"
                     prefpane="validation_pane"
                     url="chrome://communicator/content/pref/pref-validation.xul"/>
@@ -218,45 +218,45 @@
 
       <!-- Advanced items -->
       <treeitem container="true"
-                id="advancedItem"
+                id="advancedItem" helpTopic="advanced_pref_advanced"
                 label="&advance.label;"
                 prefpane="advanced_pane"
                 url="chrome://communicator/content/pref/pref-advanced.xul">
         <treechildren id="advancedChildren">
-          <treeitem id="scriptsItem"
+          <treeitem id="scriptsItem" helpTopic="advanced_pref_scripts"
                     label="&scriptsAndWindows.label;"
                     prefpane="scripts_pane"
                     url="chrome://communicator/content/pref/pref-scripts.xul"/>
-          <treeitem id="keynavItem"
+          <treeitem id="keynavItem" helpTopic="advanced_pref_keyboard_nav"
                     label="&keynav.label;"
                     prefpane="keynav_pane"
                     url="chrome://communicator/content/pref/pref-keynav.xul"/>
-          <treeitem id="findasyoutypeItem"
+          <treeitem id="findasyoutypeItem" helpTopic="advanced_pref_find_as_you_type"
                     label="&findAsYouType.label;"
                     prefpane="findasyoutype_pane"
                     url="chrome://communicator/content/pref/pref-findasyoutype.xul"/>
-          <treeitem id="cacheItem"
+          <treeitem id="cacheItem" helpTopic="advanced_pref_cache"
                     label="&cache.label;"
                     prefpane="cache_pane"
                     url="chrome://communicator/content/pref/pref-cache.xul"/>
-          <treeitem id="proxiesItem"
+          <treeitem id="proxiesItem" helpTopic="advanced_pref_proxies"
                     label="&proxies.label;"
                     prefpane="proxies_pane"
                     url="chrome://communicator/content/pref/pref-proxies.xul"/>
-          <treeitem id="httpItem"
+          <treeitem id="httpItem" helpTopic="advanced_http_networking"
                     label="&httpnetworking.label;"
                     prefpane="http_pane"
                     url="chrome://communicator/content/pref/pref-http.xul"/>
-          <treeitem id="smartupdateItem"
+          <treeitem id="smartupdateItem" helpTopic="advanced_pref_installation"
                     label="&smart.label;"
                     prefpane="smartupdate_pane"
                     url="chrome://communicator/content/pref/pref-smartupdate.xul"/>
-          <treeitem id="mousewheelItem"
+          <treeitem id="mousewheelItem" helpTopic="advanced_pref_mouse_wheel"
                     label="&mousewheel.label;"
                     prefpane="mousewheel_pane"
                     url="chrome://communicator/content/pref/pref-mousewheel.xul"/>
 #ifdef XP_WIN
-          <treeitem id="systemItem"
+          <treeitem id="systemItem" helpTopic="advanced_pref_system"
                     label="&system.label;"
                     prefpane="system_pane"
                     url="chrome://communicator/content/pref/pref-system.xul"/>
@@ -265,9 +265,9 @@
       </treeitem>
 
       <!-- Offline & Disk Space (the pane comes from mailPrefsOverlay.xul) -->
-      <treeitem container="true" id="offlineItem">
+      <treeitem container="true" id="offlineItem" helpTopic="mail_prefs_offline">
         <treechildren id="offlineChildren">
-          <treeitem id="offlineAppsItem"
+          <treeitem id="offlineAppsItem" helpTopic="advanced_pref_offlineapps"
                     label="&offlineApps.label;"
                     prefpane="offlineapps_pane"
                     url="chrome://communicator/content/pref/pref-offlineapps.xul"/>

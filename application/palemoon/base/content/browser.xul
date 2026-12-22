@@ -80,6 +80,17 @@
 #undef FULL_BROWSER_WINDOW
 
   <popupset id="mainPopupSet">
+    <!-- Darkside: right-click on the title of a My Sidebar tab -->
+    <menupopup id="sidebar-tab-context"
+               onpopupshowing="return DarksideSidebar.fillTabContext(this);">
+      <menuitem label="&sidebarHideTab.label;" accesskey="&sidebarHideTab.accesskey;"
+                oncommand="DarksideSidebar.hideTab(this.parentNode);"/>
+      <menuitem label="&sidebarReloadTab.label;" accesskey="&sidebarReloadTab.accesskey;"
+                oncommand="DarksideSidebar.reloadTab(this.parentNode);"/>
+      <menuseparator/>
+      <menuitem label="&customizeSidebar.label;" accesskey="&customizeSidebar.accesskey;"
+                oncommand="DarksideSidebar.customize();"/>
+    </menupopup>
     <menupopup id="tabContextMenu"
                onpopupshowing="if (event.target == this) TabContextMenu.updateContextMenu(this);"
                onpopuphidden="if (event.target == this) TabContextMenu.contextTab = null;">
@@ -863,7 +874,9 @@
         <image id="sidebar-throbber"/>
         <toolbarbutton id="sidebar-tabs-button" type="menu"
                        label="&mySidebarTabs.label;">
-          <menupopup onpopupshowing="DarksideSidebar.fillTabsMenu(this);"/>
+          <menupopup onpopupshowing="DarksideSidebar.fillTabsMenu(this);"
+                     customizelabel="&customizeSidebar.label;"
+                     customizeaccesskey="&customizeSidebar.accesskey;"/>
         </toolbarbutton>
         <toolbarbutton class="tabs-closebutton close-icon" tooltiptext="&sidebarCloseButton.tooltip;" oncommand="toggleSidebar();"/>
       </sidebarheader>

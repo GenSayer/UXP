@@ -31,17 +31,17 @@
   <!-- category tree entries for editor -->
   <treechildren id="prefsPanelChildren">
     <treeitem container="true"
-              id="composerItem"
+              id="composerItem" helpTopic="composer_prefs_general"
               insertbefore="securityItem"
               label="&compose.label;"
               prefpane="composer_pane"
               url="chrome://editor/content/pref-composer.xul">
       <treechildren id="composerChildren">
-        <treeitem id="editingItem"
+        <treeitem id="editingItem" helpTopic="composer_prefs_newpage"
                   label="&editing.label;"
                   prefpane="editing_pane"
                   url="chrome://editor/content/pref-editing.xul"/>
-        <treeitem id="toolbarsItem"
+        <treeitem id="toolbarsItem" helpTopic="composer_prefs_toolbars"
                   label="&toolbars.label;"
                   prefpane="toolbars_pane"
                   url="chrome://editor/content/pref-toolbars.xul"/>

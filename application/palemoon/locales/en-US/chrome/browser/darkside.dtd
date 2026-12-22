@@ -9,6 +9,27 @@
 <!ENTITY mySidebarButton.tooltip      "Show or hide My Sidebar">
 <!ENTITY mySidebarCmd.label           "My Sidebar">
 <!ENTITY mySidebarCmd.accesskey       "S">
+<!ENTITY addressBookPanel.label       "Address Book">
+<!ENTITY customizeSidebar.label       "Customize My Sidebar…">
+<!ENTITY customizeSidebar.accesskey   "C">
+<!ENTITY sidebarHideTab.label         "Hide Tab">
+<!ENTITY sidebarHideTab.accesskey     "H">
+<!ENTITY sidebarReloadTab.label       "Reload">
+<!ENTITY sidebarReloadTab.accesskey   "R">
+<!-- Customize My Sidebar dialog -->
+<!ENTITY customizeSidebarWindow.title "Customize My Sidebar">
+<!ENTITY availableTabs.label          "Available tabs:">
+<!ENTITY availableTabs.accesskey      "v">
+<!ENTITY currentTabs.label            "Tabs in My Sidebar:">
+<!ENTITY currentTabs.accesskey        "T">
+<!ENTITY addTab.label                 "Add &gt;&gt;">
+<!ENTITY addTab.accesskey             "A">
+<!ENTITY removeTab.label              "Remove">
+<!ENTITY removeTab.accesskey          "R">
+<!ENTITY moveTabUp.label              "Move Up">
+<!ENTITY moveTabUp.accesskey          "U">
+<!ENTITY moveTabDown.label            "Move Down">
+<!ENTITY moveTabDown.accesskey        "D">
 <!ENTITY searchPanel.label            "Search">
 <!ENTITY searchPanel.button           "Search">
 <!ENTITY searchPanel.using            "using">
@@ -123,6 +144,8 @@
 <!ENTITY passwordManager.accesskey  "P">
 <!ENTITY passwordManage.label       "Manage Stored Passwords">
 <!ENTITY passwordManage.accesskey   "M">
+<!ENTITY passwordLogout.label       "Log Out">
+<!ENTITY passwordLogout.accesskey   "L">
 <!ENTITY permDefault.label          "Use Default Permissions">
 <!ENTITY permDefault.accesskey      "D">
 <!ENTITY managerOK.label            "OK">

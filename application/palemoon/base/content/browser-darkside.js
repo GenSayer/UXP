@@ -226,15 +226,99 @@ var DarksideSidebar = {
     }
   },
 
-  PANELS: ["viewSearchSidebar", "viewBookmarksSidebar", "viewHistorySidebar"],
+  // Every tab My Sidebar can hold, in the order the Customize dialog lists
+  // them. darkside.sidebar.panels is the tabs in My Sidebar, in order;
+  // darkside.sidebar.hidden is those the Tabs menu has turned off.
+  AVAILABLE: ["viewSearchSidebar", "viewBookmarksSidebar", "viewHistorySidebar",
+              "viewAddressBookSidebar"],
+  PANELS_PREF: "darkside.sidebar.panels",
+  HIDDEN_PREF: "darkside.sidebar.hidden",
+
+  _list: function(aPref) {
+    let value = Services.prefs.getCharPref(aPref, "");
+    return value.split(",").filter(id => this.AVAILABLE.indexOf(id) >= 0);
+  },
+
+  // the tabs in My Sidebar, turned off or not
+  get panels() {
+    return this._list(this.PANELS_PREF);
+  },
+
+  get hiddenPanels() {
+    return this._list(this.HIDDEN_PREF);
+  },
+
+  // the tabs that show
+  get PANELS() {
+    let hidden = this.hiddenPanels;
+    return this.panels.filter(id => hidden.indexOf(id) < 0);
+  },
+
+  setPanels: function(aPanels, aHidden) {
+    Services.prefs.setCharPref(this.PANELS_PREF, aPanels.join(","));
+    Services.prefs.setCharPref(this.HIDDEN_PREF,
+                               aHidden.filter(id => aPanels.indexOf(id) >= 0).join(","));
+  },
+
+  title: function(aId) {
+    let broadcaster = document.getElementById(aId);
+    return broadcaster ? (broadcaster.getAttribute("sidebartitle") ||
+                          broadcaster.getAttribute("label")) : aId;
+  },
 
   init: function() {
     let box = document.getElementById("sidebar-box");
+    this._buildHeaders();
+    // a tab taken out of My Sidebar in another session doesn't come back
+    let current = box.getAttribute("sidebarcommand");
+    if (!box.hidden && current && this.PANELS.indexOf(current) < 0) {
+      this._showOther();
+    }
+    let observer = new MutationObserver(() => this.update());
+    observer.observe(box, { attributes: true, attributeFilter: ["sidebarcommand", "hidden"] });
+    Services.prefs.addObserver(this.PANELS_PREF, this, false);
+    Services.prefs.addObserver(this.HIDDEN_PREF, this, false);
+    window.addEventListener("unload", () => {
+      Services.prefs.removeObserver(this.PANELS_PREF, this);
+      Services.prefs.removeObserver(this.HIDDEN_PREF, this);
+    }, false);
+    this.update();
+  },
+
+  observe: function(aSubject, aTopic, aData) {
+    if (aTopic != "nsPref:changed") {
+      return;
+    }
+    this._buildHeaders();
+    let box = document.getElementById("sidebar-box");
+    let current = box.getAttribute("sidebarcommand");
+    if (!box.hidden && current && this.PANELS.indexOf(current) < 0) {
+      this._showOther();
+    }
+    this.update();
+  },
+
+  // the selected tab was turned off or taken out: show the first one left,
+  // or close My Sidebar if none is
+  _showOther: function() {
+    let panels = this.PANELS;
+    if (panels.length) {
+      toggleSidebar(panels[0], true);
+    } else {
+      toggleSidebar();
+    }
+  },
+
+  _buildHeaders: function() {
     let top = document.getElementById("sidebar-panels-top");
     let bottom = document.getElementById("sidebar-panels-bottom");
+    for (let parent of [top, bottom]) {
+      while (parent.hasChildNodes()) {
+        parent.removeChild(parent.lastChild);
+      }
+    }
     for (let id of this.PANELS) {
-      let broadcaster = document.getElementById(id);
-      if (!broadcaster) {
+      if (!document.getElementById(id)) {
         continue;
       }
       // Laid out like the Mozilla Suite sidebar tab: left cap, text, and
@@ -244,6 +328,7 @@ var DarksideSidebar = {
       let header = document.createElement("hbox");
       header.className = "sidebar-panel-header";
       header.setAttribute("panel", id);
+      header.setAttribute("context", "sidebar-tab-context");
       let twisty = document.createElement("image");
       twisty.className = "sidebar-tab-twisty";
       header.appendChild(twisty);
@@ -254,8 +339,7 @@ var DarksideSidebar = {
       leftBox.appendChild(left);
       let label = document.createElement("label");
       label.className = "sidebar-tab-text";
-      label.setAttribute("value", broadcaster.getAttribute("sidebartitle") ||
-                                  broadcaster.getAttribute("label"));
+      label.setAttribute("value", this.title(id));
       label.setAttribute("crop", "end");
       leftBox.appendChild(label);
       header.appendChild(leftBox);
@@ -280,14 +364,13 @@ var DarksideSidebar = {
       let texture = document.createElement("box");
       texture.className = "sidebar-tab-texture";
       header.appendChild(texture);
-      header.addEventListener("click", function() {
-        toggleSidebar(id, true);
+      header.addEventListener("click", function(aEvent) {
+        if (aEvent.button == 0) {
+          toggleSidebar(id, true);
+        }
       }, false);
       bottom.appendChild(header);
     }
-    let observer = new MutationObserver(() => this.update());
-    observer.observe(box, { attributes: true, attributeFilter: ["sidebarcommand", "hidden"] });
-    this.update();
   },
 
   update: function() {
@@ -304,20 +387,21 @@ var DarksideSidebar = {
     } else {
       mySidebar.removeAttribute("checked");
     }
+    let panels = this.PANELS;
     let top = document.getElementById("sidebar-panels-top");
     let bottom = document.getElementById("sidebar-panels-bottom");
     let headers = Array.slice(top.childNodes).concat(Array.slice(bottom.childNodes));
-    let index = this.PANELS.indexOf(current);
+    let index = panels.indexOf(current);
     for (let header of headers) {
-      let i = this.PANELS.indexOf(header.getAttribute("panel"));
+      let i = panels.indexOf(header.getAttribute("panel"));
       header.setAttribute("selected", i == index);
       (index >= 0 && i <= index ? top : bottom).appendChild(header);
     }
     // keep the stacking order of the panels
     for (let parent of [top, bottom]) {
       let sorted = Array.slice(parent.childNodes).sort((a, b) =>
-        this.PANELS.indexOf(a.getAttribute("panel")) -
-        this.PANELS.indexOf(b.getAttribute("panel")));
+        panels.indexOf(a.getAttribute("panel")) -
+        panels.indexOf(b.getAttribute("panel")));
       for (let header of sorted) {
         parent.appendChild(header);
       }
@@ -331,33 +415,98 @@ var DarksideSidebar = {
       toggleSidebar();
       return;
     }
+    let panels = this.PANELS;
     let panel = box.getAttribute("darkside-lastpanel");
-    if (this.PANELS.indexOf(panel) < 0) {
-      panel = "viewSearchSidebar";
+    if (panels.indexOf(panel) < 0) {
+      panel = panels.length ? panels[0] : "viewSearchSidebar";
     }
     toggleSidebar(panel, true);
   },
 
+  // The Tabs menu, as in Mozilla 1.4: the tabs in My Sidebar, each with a
+  // check mark while it shows, then Customize My Sidebar.
   fillTabsMenu: function(aPopup) {
     while (aPopup.hasChildNodes()) {
       aPopup.removeChild(aPopup.lastChild);
     }
-    let current = document.getElementById("sidebar-box").getAttribute("sidebarcommand");
-    for (let id of this.PANELS) {
-      let broadcaster = document.getElementById(id);
-      if (!broadcaster) {
+    let hidden = this.hiddenPanels;
+    for (let id of this.panels) {
+      if (!document.getElementById(id)) {
         continue;
       }
       let item = document.createElement("menuitem");
-      item.setAttribute("type", "radio");
-      item.setAttribute("label", broadcaster.getAttribute("sidebartitle") ||
-                                 broadcaster.getAttribute("label"));
-      if (id == current) {
+      item.setAttribute("type", "checkbox");
+      item.setAttribute("label", this.title(id));
+      if (hidden.indexOf(id) < 0) {
         item.setAttribute("checked", "true");
       }
-      item.setAttribute("oncommand", "toggleSidebar('" + id + "', true);");
+      item.addEventListener("command", () => this.setHidden(id, hidden.indexOf(id) < 0), false);
       aPopup.appendChild(item);
     }
+    if (aPopup.hasChildNodes()) {
+      aPopup.appendChild(document.createElement("menuseparator"));
+    }
+    let customize = document.createElement("menuitem");
+    customize.setAttribute("label", aPopup.getAttribute("customizelabel"));
+    customize.setAttribute("accesskey", aPopup.getAttribute("customizeaccesskey"));
+    customize.addEventListener("command", () => this.customize(), false);
+    aPopup.appendChild(customize);
+  },
+
+  setHidden: function(aId, aHide) {
+    let hidden = this.hiddenPanels.filter(id => id != aId);
+    if (aHide) {
+      hidden.push(aId);
+    }
+    this.setPanels(this.panels, hidden);
+    // a tab turned back on comes to the front
+    if (!aHide) {
+      toggleSidebar(aId, true);
+    }
+  },
+
+  // right-click on a tab's title
+  fillTabContext: function(aPopup) {
+    let header = document.popupNode;
+    while (header && !header.hasAttribute("panel")) {
+      header = header.parentNode;
+    }
+    if (!header) {
+      return false;
+    }
+    aPopup.setAttribute("panel", header.getAttribute("panel"));
+    return true;
+  },
+
+  hideTab: function(aPopup) {
+    this.setHidden(aPopup.getAttribute("panel"), true);
+  },
+
+  reloadTab: function(aPopup) {
+    let id = aPopup.getAttribute("panel");
+    let box = document.getElementById("sidebar-box");
+    if (box.getAttribute("sidebarcommand") == id) {
+      let sidebar = document.getElementById("sidebar");
+      if (sidebar.webNavigation) {
+        sidebar.webNavigation.reload(Ci.nsIWebNavigation.LOAD_FLAGS_NONE);
+      }
+    } else {
+      toggleSidebar(id, true);
+    }
+  },
+
+  customize: function() {
+    let win = Services.wm.getMostRecentWindow("darkside:customizesidebar");
+    if (win) {
+      win.focus();
+      return;
+    }
+    let available = this.AVAILABLE.filter(id => document.getElementById(id))
+                                  .map(id => ({ id: id, title: this.title(id) }));
+    window.openDialog("chrome://browser/content/darkside-customize-sidebar.xul",
+                      "_blank", "chrome,titlebar,dialog,centerscreen,resizable",
+                      { available: available, panels: this.panels,
+                        hidden: this.hiddenPanels });
   }
 };
 
@@ -486,6 +635,11 @@ var DarksideManagers = {
     let action = aEvent.target.getAttribute("action");
     if (action == "manage") {
       this.openManager(aType);
+      return;
+    }
+    if (action == "logout") {
+      Cc["@mozilla.org/security/sdr;1"]
+        .getService(Ci.nsISecretDecoderRing).logoutAndTeardown();
       return;
     }
     if (action == "toggleBlocking") {

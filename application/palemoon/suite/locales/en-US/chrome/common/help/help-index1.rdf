@@ -284,7 +284,7 @@
      </rdf:li>
      <rdf:li>
        <rdf:Description ID="browser:preferences"
-         nc:name="Browser Preferences"
+         nc:name="Navigator Preferences"
          nc:link="cs_nav_prefs_navigator.xhtml#navigator_preferences"/>
      </rdf:li>
      <rdf:li>
@@ -616,11 +616,6 @@
        <rdf:Description ID="device_manager"
          nc:name="Device Manager"
          nc:link="using_certs_help.xhtml#about_security_devices_and_modules"/>
-     </rdf:li>
-     <rdf:li>
-       <rdf:Description ID="DOM_Inspector"
-         nc:name="DOM Inspector"
-         nc:link="developer_tools.xhtml#inspector"/>
      </rdf:li>
      <rdf:li>
        <rdf:Description ID="Download_Manager"
@@ -1324,7 +1319,7 @@
      </rdf:li>
      <rdf:li>
        <rdf:Description ID="master_password:timeout"
-         nc:name="Master Password Timeout"
+         nc:name="master password, when asked for"
          nc:link="passwords_help.xhtml#master_password_timeout"/>
      </rdf:li></rdf:Seq>
    </nc:subheadings>
@@ -1796,11 +1791,6 @@
 <rdf:Description about="help-indexAZ.rdf#s">
    <nc:subheadings>
      <rdf:Seq><rdf:li>
-       <rdf:Description ID="safe_browsing"
-         nc:name="safe browsing preferences"
-         nc:link="privsec_help.xhtml#safe_browsing"/>
-     </rdf:li>
-     <rdf:li>
        <rdf:Description ID="save"
          nc:name="save"/>
      </rdf:li>
@@ -1834,7 +1824,7 @@
      </rdf:li>
      <rdf:li>
        <rdf:Description ID="Sidebar"
-         nc:name="Sidebar"
+         nc:name="My Sidebar"
          nc:link="customize_help.xhtml#what_is_sidebar"/>
      </rdf:li>
      <rdf:li>
@@ -1964,47 +1954,42 @@
    <nc:subheadings>
      <rdf:Seq><rdf:li>
        <rdf:Description ID="Sidebar:adding_tabs"
-         nc:name="adding sidebar tabs"
+         nc:name="adding tabs"
          nc:link="customize_help.xhtml#adding_sidebar_tabs"/>
      </rdf:li>
      <rdf:li>
        <rdf:Description ID="Sidebar:customizing_tabs"
-         nc:name="customizing sidebar tabs"
+         nc:name="hiding and showing tabs"
          nc:link="customize_help.xhtml#customizing_individual_sidebar_tabs"/>
      </rdf:li>
      <rdf:li>
        <rdf:Description ID="Sidebar:description"
-         nc:name="what is Sidebar?"
+         nc:name="what is My Sidebar?"
          nc:link="customize_help.xhtml#what_is_sidebar"/>
      </rdf:li>
      <rdf:li>
        <rdf:Description ID="Sidebar:opening_closing_resizing"
-         nc:name="opening, closing, and resizing sidebar"
+         nc:name="opening, closing, and resizing"
          nc:link="customize_help.xhtml#opening_closing_and_resizing_sidebar"/>
      </rdf:li>
      <rdf:li>
        <rdf:Description ID="Sidebar:removing_tabs"
-         nc:name="removing sidebar tabs"
+         nc:name="removing tabs"
          nc:link="customize_help.xhtml#removing_sidebar_tabs"/>
      </rdf:li>
      <rdf:li>
        <rdf:Description ID="Sidebar:reorganizing_tabs"
-         nc:name="reorganizing sidebar tabs"
+         nc:name="rearranging tabs"
          nc:link="customize_help.xhtml#reorganizing_sidebar_tabs"/>
      </rdf:li>
      <rdf:li>
-       <rdf:Description ID="Sidebar:search_categories"
-         nc:name="search categories"
-         nc:link="nav_help.xhtml#customizing_search_categories"/>
-     </rdf:li>
-     <rdf:li>
        <rdf:Description ID="Sidebar:searching_from"
-         nc:name="searching from Sidebar"
+         nc:name="searching from My Sidebar"
          nc:link="nav_help.xhtml#searching_from_sidebar"/>
      </rdf:li>
      <rdf:li>
        <rdf:Description ID="Sidebar:viewing_tabs"
-         nc:name="viewing sidebar tabs"
+         nc:name="viewing tabs"
          nc:link="customize_help.xhtml#viewing_sidebar_tabs"/>
      </rdf:li></rdf:Seq>
    </nc:subheadings>

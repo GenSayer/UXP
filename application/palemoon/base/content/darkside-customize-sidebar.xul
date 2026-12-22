@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: Customize My Sidebar, as in Netscape 7 and Mozilla 1.4. The
+     tabs available on the left, those in My Sidebar on the right. OK saves
+     them to darkside.sidebar.panels, which every browser window watches. -->
+
+<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+
+<!DOCTYPE dialog SYSTEM "chrome://browser/locale/darkside.dtd">
+
+<dialog id="customizeSidebar"
+        xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+        title="&customizeSidebarWindow.title;"
+        windowtype="darkside:customizesidebar"
+        buttons="accept,cancel"
+        persist="screenX screenY"
+        onload="CustomizeSidebar.init();"
+        ondialogaccept="return CustomizeSidebar.save();">
+
+  <script type="application/javascript"><![CDATA[
+    Components.utils.import("resource://gre/modules/Services.jsm");
+    var CustomizeSidebar = {
+      init: function() {
+        let args = window.arguments[0];
+        this.available = args.available;
+        this.hidden = args.hidden;
+        this.availableList = document.getElementById("availableTabs");
+        this.currentList = document.getElementById("currentTabs");
+        for (let panel of this.available) {
+          this.availableList.appendItem(panel.title, panel.id);
+        }
+        for (let id of args.panels) {
+          let panel = this.available.find(p => p.id == id);
+          if (panel) {
+            this.currentList.appendItem(panel.title, panel.id);
+          }
+        }
+        if (this.availableList.itemCount) {
+          this.availableList.selectedIndex = 0;
+        }
+        if (this.currentList.itemCount) {
+          this.currentList.selectedIndex = 0;
+        }
+        this.update();
+      },
+
+      inSidebar: function(aId) {
+        for (let i = 0; i < this.currentList.itemCount; i++) {
+          if (this.currentList.getItemAtIndex(i).value == aId) {
+            return true;
+          }
+        }
+        return false;
+      },
+
+      update: function() {
+        let available = this.availableList.selectedItem;
+        document.getElementById("addTab").disabled =
+          !available || this.inSidebar(available.value);
+        let index = this.currentList.selectedIndex;
+        document.getElementById("removeTab").disabled = index < 0;
+        document.getElementById("moveTabUp").disabled = index <= 0;
+        document.getElementById("moveTabDown").disabled =
+          index < 0 || index >= this.currentList.itemCount - 1;
+      },
+
+      add: function() {
+        let available = this.availableList.selectedItem;
+        if (!available || this.inSidebar(available.value)) {
+          return;
+        }
+        let item = this.currentList.appendItem(available.label, available.value);
+        this.currentList.selectItem(item);
+        this.currentList.ensureElementIsVisible(item);
+        this.update();
+      },
+
+      remove: function() {
+        let index = this.currentList.selectedIndex;
+        if (index < 0) {
+          return;
+        }
+        this.currentList.removeItemAt(index);
+        if (this.currentList.itemCount) {
+          this.currentList.selectedIndex = Math.min(index, this.currentList.itemCount - 1);
+        }
+        this.update();
+      },
+
+      move: function(aDelta) {
+        let index = this.currentList.selectedIndex;
+        let target = index + aDelta;
+        if (index < 0 || target < 0 || target >= this.currentList.itemCount) {
+          return;
+        }
+        let item = this.currentList.getItemAtIndex(index);
+        let label = item.label, value = item.value;
+        this.currentList.removeItemAt(index);
+        let moved = this.currentList.insertItemAt(target, label, value);
+        this.currentList.selectItem(moved);
+        this.currentList.ensureElementIsVisible(moved);
+        this.update();
+      },
+
+      save: function() {
+        let panels = [];
+        for (let i = 0; i < this.currentList.itemCount; i++) {
+          panels.push(this.currentList.getItemAtIndex(i).value);
+        }
+        Services.prefs.setCharPref("darkside.sidebar.hidden",
+          this.hidden.filter(id => panels.indexOf(id) >= 0).join(","));
+        Services.prefs.setCharPref("darkside.sidebar.panels", panels.join(","));
+        return true;
+      }
+    };
+  ]]></script>
+
+  <hbox flex="1">
+    <vbox flex="1">
+      <label value="&availableTabs.label;" accesskey="&availableTabs.accesskey;"
+             control="availableTabs"/>
+      <listbox id="availableTabs" rows="8" flex="1" width="160"
+               onselect="CustomizeSidebar.update();"
+               ondblclick="CustomizeSidebar.add();"/>
+    </vbox>
+    <vbox pack="center">
+      <button id="addTab" label="&addTab.label;" accesskey="&addTab.accesskey;"
+              oncommand="CustomizeSidebar.add();"/>
+    </vbox>
+    <vbox flex="1">
+      <label value="&currentTabs.label;" accesskey="&currentTabs.accesskey;"
+             control="currentTabs"/>
+      <listbox id="currentTabs" rows="8" flex="1" width="160"
+               onselect="CustomizeSidebar.update();"/>
+    </vbox>
+    <vbox>
+      <spacer height="18"/>
+      <button id="moveTabUp" label="&moveTabUp.label;" accesskey="&moveTabUp.accesskey;"
+              oncommand="CustomizeSidebar.move(-1);"/>
+      <button id="moveTabDown" label="&moveTabDown.label;" accesskey="&moveTabDown.accesskey;"
+              oncommand="CustomizeSidebar.move(1);"/>
+      <spacer height="12"/>
+      <button id="removeTab" label="&removeTab.label;" accesskey="&removeTab.accesskey;"
+              oncommand="CustomizeSidebar.remove();"/>
+    </vbox>
+  </hbox>
+</dialog>

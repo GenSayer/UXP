@@ -36,12 +36,13 @@
     <li><a href="#keyboard_navigation">Keyboard Navigation</a></li>
     <li><a href="#fayt">Find As You Type</a></li>
     <li><a href="#cache">Cache</a></li>
-    <li><a href="#offline_apps">Offline Apps</a></li>
     <li><a href="#proxies">Proxies</a></li>
     <li><a href="#http_networking">HTTP Networking</a></li>
     <li><a href="#software_installation">Software Installation</a></li>
     <li><a href="#mouse_wheel">Mouse Wheel</a></li>
-    <li><a href="#dom_inspector">DOM Inspector</a></li>
+    <li><a href="#system">System</a></li>
+    <li><a href="#offline_apps">Offline Web Content</a> (under Offline &amp;
+      Disk Space)</li>
   </ul>
 </div>
 
@@ -51,25 +52,24 @@
   you&apos;re not already viewing it, follow these steps:</p>
 
 <ol>
-  <li>Open the <span class="mac">&brandShortName;</span>
-    <span class="noMac">Edit</span> menu and choose Preferences.</li>
+  <li>Open the Edit menu and choose Preferences.</li>
   <li>Click the Advanced category.</li>
 </ol>
 
-<p>The main Advanced preferences panel allows you to:</p>
+<p>The main Advanced preferences panel holds the <strong>Developer
+  Tools</strong> settings, which let a debugger on this or another computer
+  connect to &brandShortName;. Leave them off unless you are developing for
+  &brandShortName;:</p>
 
 <ul>
-  <li class="unix"><strong>Use Preferences from System</strong>: Select this to
-    use the already set system preferences, overriding &brandShortName;&apos;.</li>
-  <li class="win"><strong>Check default application settings on startup</strong>:
-    Select this to have &brandShortName; check whether it is the default
-    application for tasks like browsing and mail. If &brandShortName; detects
-    on startup that it is not the default application for any of these tasks,
-    a dialog will appear that allows you to choose which tasks &brandShortName;
-    should handle by default.</li>
-  <li><strong>Submit crash reports</strong>: Select this to enable the Mozilla
-    Crash Reporter. If &brandShortName; crashes, you will be asked in each case
-    whether to report the issue.</li>
+  <li><strong>Allow a debugger to connect to &brandShortName;</strong>: Turns on
+    the remote debugging server.</li>
+  <li><strong>Allow connections from other computers</strong>: Lets a
+    debugger on another computer connect, not just one on this computer.</li>
+  <li><strong>Prompt for incoming connections</strong>: Asks you before a
+    debugger connects.</li>
+  <li><strong>Port number for connection</strong>: The network port the
+    debugging server listens on.</li>
 </ul>
 
 <p>[<a href="#advanced_preferences">Return to beginning of section</a>]</p>
@@ -77,81 +77,63 @@
 <h2 id="scripts_and_plugins">Advanced Preferences - Scripts &amp;
   Plugins</h2>
 
-<p>This section describes how to use the Scripts &amp; Plugins preferences
-  panel. If you&apos;re not already viewing it, follow these steps:</p>
+<p>This section describes how to use the Scripts &amp; Plugins preferences panel. If
+  you&apos;re not already viewing it, follow these steps:</p>
 
 <ol>
-  <li>Open the <span class="mac">&brandShortName;</span>
-    <span class="noMac">Edit</span> menu and choose Preferences.</li>
-  <li>Under the Advanced category, click Scripts &amp; Plugins. (If no
-    subcategories are visible, double-click Advanced to expand the list.)</li>
+  <li>Open the Edit menu and choose Preferences.</li>
+  <li>Under the Advanced category, click Scripts &amp; Plugins. (If no subcategories are
+    visible, double-click Advanced to expand the list.)</li>
 </ol>
 
-<p>The Scripts &amp; Plugins preferences panel allows you to control how
-  JavaScript and plugins are used:</p>
+<p>The Scripts &amp; Plugins preferences panel controls how JavaScript and
+  plugins are used:</p>
 
 <ul>
   <li><strong>Enable JavaScript for</strong>:
     <ul>
-      <li><strong>Browser</strong>: Select this to turn on JavaScript for web
-        pages opened in the browser.</li>
+      <li><strong>Navigator</strong>: Select this to turn on JavaScript for
+        web pages.</li>
     </ul>
   </li>
-  <li><strong>Allow scripts to</strong>: Select these checkboxes to control
-    how JavaScript can be used:
+  <li><strong>Allow scripts to</strong>: Select what scripts on web pages
+    may do:
     <ul>
-      <li><strong>Move or resize existing windows</strong>: Allows open windows
-        to be resized or moved.</li>
-      <li><strong>Raise or lower windows</strong>: Allows windows to be placed
-        under or on top of other windows.</li>
-      <li><strong>Hide the status bar</strong>: Allows the status bar to be
-        hidden.</li>
-      <li><strong>Change status bar text</strong>: Allows status bar text to be
-        changed, such as in scrolling text in the status bar.</li>
-      <li><strong>Change images</strong>: Allows images to be changed or
-        animated, such as in image rollovers (images that change when the mouse
-        cursor is placed over them).</li>
-      <li><strong>Disable or replace context menus</strong>: Allows right-click
-        menus<span class="mac"> or, if you&apos;re using a one-button mouse,
-        <kbd>Ctrl</kbd>-click menus</span> to be replaced or disabled by
-        webpages.</li>
+      <li><strong>Move or resize existing windows</strong></li>
+      <li><strong>Raise or lower windows</strong></li>
+      <li><strong>Hide the status bar</strong></li>
+      <li><strong>Change status bar text</strong></li>
+      <li><strong>Disable or replace context menus</strong>: Lets web pages
+        replace or turn off the menu you get when you right-click.</li>
     </ul>
   </li>
-  <li><strong>Enable Plugins for</strong>: Use these checkboxes to control how
-    plugins are used:
+  <li><strong>Enable Digital Rights Management for</strong>:
     <ul>
-      <li><strong>Suite</strong>: Globally enables or disables plugins.</li>
-      <li><strong>Mail &amp; Newsgroups</strong>: Allows plugins to be used in
-        Mail &amp; Newsgroups.</li>
+      <li><strong>Third-party Content Decryption Modules</strong>: Lets
+        &brandShortName; use a content decryption module, if one is installed,
+        to play protected video and audio.</li>
     </ul>
   </li>
-  <li><strong>When a page requires plugins</strong>: Select these
-    checkboxes to control what &brandShortName; should do if a web page requires
-    plugins:
+  <li><strong>Enable Plugins for</strong>:
     <ul>
-      <li><strong>Activate all plugins by default</strong>: If you select this,
-        &brandShortName; will load and run all plugins found on the web page.
-        Otherwise, if the page requires plugins, &brandShortName; will show a
-        notification (plugin icon in the location bar or notification bar), plus
-        a placeholder for every plugin instance found on the page (unless the
-        website is whitelisted, see below).
-        You can activate individual visible plugin instances with a left mouse
-        click or use the notification to activate all the plugins on the page.
-        From the notification you have the option to either temporarily activate
-        the plugins or remember the choice for the current website. Remembered
-        choices can be edited using the Data Manager (Permissions tab).</li>
-      <li><strong>Warn me if additional plugins need to be installed</strong>:
-        When a website requires a plugin which is not installed,
-        a notification bar will be displayed above the website content area.
-        From the bar you will be able to download and install the missing
-        plugin.</li>
+      <li><strong>Navigator</strong>: Select this to allow plugins in web
+        pages.</li>
+    </ul>
+  </li>
+  <li><strong>When a page requires plugins</strong>:
+    <ul>
+      <li><strong>Activate all plugins by default</strong>: If you select
+        this, &brandShortName; runs every plugin a page uses. Otherwise
+        &brandShortName; shows a placeholder for each plugin; click a
+        placeholder to run that plugin, or use the notification to run all
+        of the page&apos;s plugins, once or always for that site. To change a
+        site you allowed, open the Tools menu and choose Permissions.</li>
     </ul>
   </li>
 </ul>
 
 <p>For more information about plugins, see
-  <a href="nav_help.xhtml#plugins_and_downloads">Plugins and Downloads</a>.
-</p>
+  <a href="nav_help.xhtml#plugins_and_downloads">Plugins and Downloads</a>.</p>
 
 <p>[<a href="#advanced_preferences">Return to beginning of section</a>]</p>
 
@@ -203,38 +185,28 @@
 
 <h2 id="fayt">Advanced Preferences - Find As You Type</h2>
 
-<p>This section describes how to use the Find As You Type references
-  panel. If you&apos;re not already viewing it, follow these steps:</p>
+<p>This section describes how to use the Find As You Type preferences panel. If
+  you&apos;re not already viewing it, follow these steps:</p>
 
 <ol>
-  <li>Open the <span class="mac">&brandShortName;</span>
-    <span class="noMac">Edit</span> menu and choose Preferences.</li>
-  <li>Under the Advanced category, click Find As You Type. (If no
-    subcategories are visible, double-click Advanced to expand the list.)</li>
+  <li>Open the Edit menu and choose Preferences.</li>
+  <li>Under the Advanced category, click Find As You Type. (If no subcategories are
+    visible, double-click Advanced to expand the list.)</li>
 </ol>
 
-<p>The Find As You Type preferences panel allows you to control how you use
-  the keyboard to search for text in web pages:</p>
+<p>The Find As You Type preferences panel controls searching a page by
+  typing:</p>
 
 <ul>
   <li><strong>Find automatically when typing within a web page</strong>: If
-    checked, typing text in a web page automatically activates Find As You Type
-    and locates the text you typed (if it exists in the page). Choose whether
-    you want typing to find any text in the page or links only. If unchecked,
-    you must choose Find Links As You Type or Find Text As You Type from the
-    Edit menu before typing the text you want to find.</li>
+    checked, typing while a web page has the focus starts Find As You Type and
+    moves to the text you typed. Choose whether typing finds <strong>Any text
+    in the page</strong> or <strong>Links only</strong>. If unchecked, type
+    <kbd>/</kbd> first to find text, or <kbd>&apos;</kbd> (an apostrophe) to
+    find links.</li>
   <li><strong>Play a sound when typed text isn&apos;t found</strong>: If
-    checked, Find As You Type plays a sound when the typed text isn&apos;t
-    found in the web page.</li>
-  <li><strong>Clear the current search after a few seconds of
-    inactivity</strong>: If checked, the search will be cancelled after a few
-    seconds of keyboard inactivity.</li>
-  <li><strong>Show the find toolbar during find as you type</strong>: If
-    checked, the find toolbar will open when Find As You Type is activated and
-    what you type will be entered into the toolbar search field. If unchecked,
-    the find toolbar will not be opened and the search string will be displayed
-    in the status bar. Note that international text entry will not work in this
-    mode.</li>
+    checked, &brandShortName; beeps when what you typed isn&apos;t on the
+    page.</li>
 </ul>
 
 <p>[<a href="#advanced_preferences">Return to beginning of section</a>]</p>
@@ -262,8 +234,8 @@
   <li><strong>Use up to [__] MB of disk space for the cache</strong>: Type in
     the amount of disk cache you want to allocate for &brandShortName;. The disk
     cache is saved to your hard disk (drive) and can be used again, even if you
-    have restarted your computer. (The default is 1024 MB. This preference is
-    ignored if the above checkbox is selected.)</li>
+    have restarted your computer. (This is ignored if the box above is
+    selected.)</li>
   <li><strong>Clear Cache</strong>: Click this to clear the disk cache.</li>
   <li><strong>Cache Folder Location</strong>: Shows the current location of the
     disk cache folder 
@@ -299,86 +271,47 @@
 
 <p>[<a href="#advanced_preferences">Return to beginning of section</a>]</p>
 
-<h2 id="offline_apps">Advanced Preferences - Offline Apps</h2>
+<h2 id="offline_apps">Offline &amp; Disk Space Preferences - Offline Web Content</h2>
 
-<p>This section describes how to use the Offline Web Applications preferences
-  panel. If you&apos;re not already viewing it, follow these steps:</p>
+<p>This section describes how to use the Offline Web Content preferences panel. If
+  you&apos;re not already viewing it, follow these steps:</p>
 
 <ol>
-  <li>Open the <span class="mac">&brandShortName;</span>
-    <span class="noMac">Edit</span> menu and choose Preferences.</li>
-  <li>Under the Advanced category, click Offline Apps. (If no subcategories are
-    visible, double-click Advanced to expand the list.)</li>
+  <li>Open the Edit menu and choose Preferences.</li>
+  <li>Under the Offline &amp; Disk Space category, click Offline Web Content. (If no subcategories are
+    visible, double-click Offline &amp; Disk Space to expand the list.)</li>
 </ol>
 
-<p>The Offline Web Applications panel allows you to control and monitor how
-  websites use &brandShortName;&apos;s offline storage. Websites can provide
-  complex functionality beyond just the presentation of content, implementing
-  <a href="glossary.xhtml#web_application">web applications</a>. In general,
-  such web applications require you to stay online in order to use them, thus
-  won&apos;t function when you are disconnected from the network (offline).
-  If permitted, websites can store their content and any data you entered
-  locally in &brandShortName;. In this way, web applications can be used even
-  without a network connection.</p>
-
-<p>The <strong>Offline Web Content and User Data</strong> section provides the
-  following functions:</p>
+<p>Some websites can store their pages and your data on your computer, so
+  you can keep using them while you are offline. The Offline Web Content
+  panel controls this:</p>
 
 <ul>
-  <li><strong>Your offline storage currently uses [__] of disk space</strong>:
-    This entry is informational and provides you with an estimate of the
-    offline data currently used by all web applications combined.</li>
-  <li><strong>Clear</strong>: Immediately clears data that has been saved
-    by all websites for use when you are offline.</li>
-  <li><strong>Allow all websites to store data for offline use</strong>: Select
-    this option if you want to permit websites by default to store web content
-    and user data locally on the disk of your computer.</li>
-  <li><strong>Only allow websites with explicit permissions</strong>: Select
-    this option if you want to control whether or not a website can store web
-    content for offline use locally. Unless explicit permission has been
-    granted, the website&apos;s request to access the offline storage is
-    blocked or a notification shown to give you the option to allow it.</li>
-  <li><strong>Notify me when websites want to store data for offline
-    use</strong>: Check this box if you want to be notified when a website
-    requests to store content or data in the offline storage but does not
-    currently have any permissions set whether or not it is allowed to do so.
-    An information bar will appear for this site offering the following options:
+  <li><strong>Clear</strong>: Deletes the data that all websites have stored
+    for offline use. The panel shows how much disk space that data
+    uses.</li>
+  <li><strong>Allow all websites to store data for offline use</strong>:
+    Websites may store data without asking.</li>
+  <li><strong>Only allow websites with explicit permissions</strong>: Only
+    the websites you have allowed may store data.
     <ul>
-      <li><strong>Always Allow</strong>: Permanently allow this site the use
-        of the offline storage for this and future accesses.</li>
-      <li><strong>Never for This Site</strong>: Permanently deny this site
-        the use of the offline storage for this and future accesses.</li>
-      <li><strong>Not Now</strong>: Deny this site the use of the offline
-        storage for this request but ask again for future accesses.</li>
-    </ul>
-    <p><strong>Note</strong>: The offline storage is <em>not</em> available in
-      a <a href="using_priv_help.xhtml#browsing_in_a_private_window">private
-      window</a>. You will receive a notification if this option is checked,
-      but all requests will be blocked.</p>
-  </li>
-  <!-- NOTE: link "Data Manager" below once bug 599097 has been fixed -->
-  <li><strong>Manage Permissions</strong>: Opens the Data Manager in a new
-    tab or window where you can modify the Offline Web Applications permissions
-    for each domain:
-    <ul>
-      <li><strong>Use Default</strong>: Check this box to return to the default
-        behavior, thus presenting the information bar with the next request
-        from a site within each domain if the notification option is chosen
-        (effectively removes the entry from this listing).</li>
-      <li><strong>Allow</strong>: Select this option to allow this site
-        the use of the offline storage for all accesses.</li>
-      <li><strong>Block</strong>: Select this option to deny this site
-        the use of the offline storage for all accesses.</li>
+      <li><strong>Exceptions</strong>: Click this to see the websites you
+        have allowed or blocked, and to add or remove sites.</li>
+      <li><strong>Notify me when websites want to store data for offline
+        use</strong>: When a website without permission asks, show a bar at
+        the top of the page where you can allow it, block it, or decide
+        later.</li>
     </ul>
   </li>
   <li><strong>The following websites are using offline storage</strong>:
-    Lists the domains of all websites which have stored offline data, along
-    with the amount of data currently used by this domain.</li>
-  <li><strong>Clear Data</strong>: Select a website domain and click this
-    button to delete all offline data for the specified domain. Click <q>Remove
-    offline data</q> after being prompted for confirmation to do so.</li>
+    Lists the websites that have stored data and how much each uses. Select
+    one and click <strong>Clear Data</strong> to delete its data.</li>
 </ul>
-       
+
+<p><strong>Note</strong>: Websites can&apos;t store offline data in a
+  <a href="using_priv_help.xhtml#browsing_in_a_private_window">Private
+  Navigator Window</a>.</p>
+
 <p>[<a href="#advanced_preferences">Return to beginning of section</a>]</p>
 
 <h2 id="proxies">Advanced Preferences - Proxies</h2>
@@ -403,6 +336,8 @@
 <ul>
   <li><strong>Direct connection to the Internet</strong>: Choose this if you
     don&apos;t want to use a proxy.</li>
+  <li><strong>Use system proxy settings</strong>: Choose this to use the
+    proxy settings in the Internet Options control panel of Windows.</li>
   <li><strong>Automatically discover the proxy configuration</strong>: Choose
     this if you want &brandShortName; to automatically detect and configure the
     proxy settings, using the <a href="glossary.xhtml#wpad">WPAD protocol</a>.</li>
@@ -472,50 +407,36 @@
   you&apos;re not already viewing it, follow these steps:</p>
 
 <ol>
-  <li>Open the <span class="mac">&brandShortName;</span>
-    <span class="noMac">Edit</span> menu and choose Preferences.</li>
-  <li>Under the Advanced category, click HTTP Networking. (If no subcategories
-    are visible, double-click Advanced to expand the list.)</li>
+  <li>Open the Edit menu and choose Preferences.</li>
+  <li>Under the Advanced category, click HTTP Networking. (If no subcategories are
+    visible, double-click Advanced to expand the list.)</li>
 </ol>
 
-<p>The HTTP Networking preferences panel is used to configure HTTP-based
-  networking:</p>
+<p>The HTTP Networking preferences panel configures how &brandShortName;
+  talks to web servers:</p>
 
 <ul>
-  <li><strong>Direct Connection Options, Proxy Connection Options</strong>:
-    Choose the HTTP version and options for direct and proxy connections.
+  <li><strong>Direct Connection Options</strong>, <strong>Proxy Connection
+    Options</strong>: Choose the HTTP version for direct and proxy
+    connections.
     <ul>
-      <li><strong>Use HTTP 1.0</strong>: Choose this to use the original
-        version of HTTP, standardized in 1996.</li>
-      <li><strong>Use HTTP 1.1</strong>: Choose this to use the new version of
-        HTTP, which offers performance enhancements, including more efficient
-        use of HTTP connections, better support for client-side caching,
-        multiple HTTP requests (pipelining), and more refined control over
-        cache expiration and replacement policies.</li>
-      <li><strong>Enable Pipelining</strong>: Select this to
-        enable pipelining, which allows for more than one HTTP request to be
-        sent to the server at once, reducing delays loading web pages.
-
-        <p><strong>Note</strong>: Pipelining is only available with 
-          HTTP 1.1.</p></li>
+      <li><strong>Use HTTP 1.0</strong>: The original version of HTTP.</li>
+      <li><strong>Use HTTP 1.1</strong>: The newer version, which reuses
+        connections and caches better. Use this unless a server has
+        trouble with it.</li>
+      <li><strong>Enable Pipelining</strong>: Send several requests to the
+        server at once, which can make pages load faster. Some servers and
+        proxies don&apos;t handle it well. Pipelining needs HTTP 1.1.</li>
     </ul>
   </li>
-  <li><strong>User Agent String</strong>:
-    The identifier sent by &brandShortName; to all websites is used for
-    statistics about website usage but also sometimes to expose certain features
-    only to known browsers (a practice known as "sniffing"). Consequently,
-    unchecking any of these boxes may result in websites or remote calendar
-    services not working properly.
+  <li><strong>User Agent String</strong>: Choose how &brandShortName;
+    identifies itself to websites. Some websites check for particular
+    browsers rather than for features, and only work properly if they
+    recognize the browser:
     <ul>
-      <li><strong>Advertise Firefox compatibility</strong>: If this is enabled,
-        &brandShortName; will identify itself as both &brandShortName; and also
-        compatible with Firefox. This allows websites that check for certain
-        browsers rather than certain functionality to work with &brandShortName;.</li>
-      <li><strong>Advertise Lightning installation</strong>: This option is
-        only available when the Lightning calendar extension is installed and
-        activated. If this is enabled, &brandShortName; will add information on
-        Lightning being installed and which version, thus calendaring websites
-        and/or remote calendar services can customize their communication.</li>
+      <li><strong>&brandShortName; only</strong></li>
+      <li><strong>&brandShortName;, compatible with Gecko</strong></li>
+      <li><strong>&brandShortName;, compatible with Firefox</strong></li>
     </ul>
   </li>
 </ul>
@@ -525,88 +446,43 @@
 <h2 id="software_installation">Advanced Preferences - Software
   Installation</h2>
 
-<p>This section describes how to use the Software Installation preferences
-  panel. If you&apos;re not already viewing it, follow these steps:</p>
+<p>This section describes how to use the Software Installation preferences panel. If
+  you&apos;re not already viewing it, follow these steps:</p>
 
 <ol>
-  <li>Open the <span class="mac">&brandShortName;</span>
-    <span class="noMac">Edit</span> menu and choose Preferences.</li>
-  <li>Under the Advanced category, click Software Installation. (If no
-    subcategories are visible, double-click Advanced to expand the list.)</li>
+  <li>Open the Edit menu and choose Preferences.</li>
+  <li>Under the Advanced category, click Software Installation. (If no subcategories are
+    visible, double-click Advanced to expand the list.)</li>
 </ol>
 
-<p>The Software Installation preferences panel is used to enable add-on
-  installation and updates. The Add-ons Manager allows you to view and manage
-  all your installed extensions and themes.</p>
+<p>The Software Installation preferences panel controls installing and
+  updating add-ons (extensions and themes):</p>
 
 <ul>
-  <li><strong>Add-ons</strong>:
+  <li><strong>Allow websites to install add-ons and updates</strong>: Lets
+    websites offer add-ons to install. &brandShortName; asks you before each
+    one.
     <ul>
-      <li><strong>Allow websites to install add-ons and updates</strong>:
-        Select this if you want to allow websites to install add-ons and
-        updates to be used with &brandShortName;. You will be prompted before
-        each installation.
-        <ul>
-          <li><strong>Allowed Websites</strong>: Click this link to open the
-            Data Manager tab, where you can view and edit the list of websites
-            that you want to allow to install software</li>
-          <li><strong>Automatically check for updates</strong>:Select this to
-            be notified when a new version of one of your installed add-ons is
-            available. Choose whether you want &brandShortName; to do a
-            <strong>daily</strong> or a <strong>weekly</strong> check for new
-            versions.</li>
-          <li><strong>Automatically download and install the update</strong>:
-            Select this if you want &brandShortName; to automatically download
-            and install updates for you when they become available. The download
-            will happen in the background, with low priority. After the download
-            has finished the update to the add-on will be installed
-            automatically the next time you start &brandShortName;.</li>
-        </ul>
-      </li>
-      <li><strong>Personalize Add-on recommendations</strong>: Select this to
-        be offered suggestions for add-ons in the &quot;Get Add-ons&quot; tab
-        of the manager:
-        <ul>
-          <li>Note that this function involves sending a list of your
-            currently installed add-ons to the add-on website.</li>
-          <li>Disabling this option will also suppress contacting the add-on
-            site periodically for any new information about installed add-ons,
-            but won't affect automated updates.</li>
-        </ul>
-      </li>
-      <li><strong>Manage Add-ons</strong>: Click this link to open the Add-ons
-        Manager in a new browser tab.</li>
+      <li><strong>Allowed Websites</strong>: Click this link to see and
+        change the list of websites that may install add-ons.</li>
     </ul>
   </li>
-  <li><strong>&brandShortName;</strong>:
+  <li><strong>Automatically check for updates</strong>: Look for new
+    versions of your add-ons, <strong>daily</strong> or
+    <strong>weekly</strong>.
     <ul>
-      <li><strong>Automatically check for updates</strong>:Select this to be
-        notified when a new version of &brandShortName; is available. Choose
-        whether you want &brandShortName; to do a <strong>daily</strong> or
-        a <strong>weekly</strong> check for new versions.
-        <ul>
-          <li><strong>Automatically download and install the update</strong>:
-            Select this if you want &brandShortName; to automatically download
-            and install updates for you when they become available. The download
-            will happen in the background, with low priority. After the download
-            has finished the update to &brandShortName; will be installed
-            automatically the next time you start it.</li>
-        </ul>
-        <p><strong>Note</strong>: You can use Check for Updates from the
-          <span class="mac">&brandShortName;</span><span class="noMac">Help</span>
-          menu to manually initiate the search for a &brandShortName; update.
-          <span class="noMac">The label of the menu item will change when an
-          update is being downloaded or ready to be applied.</span></p>
-      </li>
-      <li><strong>Show Update History…</strong>: Click this to open the Update
-        History dialog box which shows a list of &brandShortName; updates that
-        have been installed, including the update type (e.g. Security Update),
-        time of installation and installation status. The Details link next to
-        each update takes you to a web page that contains further information
-        regarding the update.</li>
+      <li><strong>Automatically download and install the updates</strong>:
+        Install add-on updates without asking. They take effect the next time
+        you start &brandShortName;.</li>
     </ul>
   </li>
+  <li><strong>Manage Add-ons</strong>: Click this link to open the Add-ons
+    Manager.</li>
 </ul>
+
+<p><strong>Note</strong>: &brandShortName; itself doesn&apos;t update itself.
+  New versions are on the &brandShortName; home page; see the Help and
+  Support Center.</p>
 
 <p>[<a href="#advanced_preferences">Return to beginning of section</a>]</p>
 
@@ -667,41 +543,48 @@
 
 <p>[<a href="#advanced_preferences">Return to beginning of section</a>]</p>
 
-<h2 id="dom_inspector">Advanced Preferences - DOM Inspector</h2>
+<h2 id="system">Advanced Preferences - System</h2>
 
-<p>DOM Inspector is an optional <a href="developer_tools.xhtml">Web development
-  component</a>. This section describes how to use its preferences panel.
-  If you are not already viewing it, follow these steps:</p>
+<p>This section describes how to use the System preferences panel. If
+  you&apos;re not already viewing it, follow these steps:</p>
 
 <ol>
-  <li>Open the <span class="mac">&brandShortName;</span>
-    <span class="noMac">Edit</span> menu and choose Preferences.</li>
-  <li>Under the Advanced category, click DOM Inspector. (If no subcategories are
+  <li>Open the Edit menu and choose Preferences.</li>
+  <li>Under the Advanced category, click System. (If no subcategories are
     visible, double-click Advanced to expand the list.)</li>
 </ol>
 
-<p>When you select an element, DOM Inspector can automatically highlight it by
-  flashing it or its border:</p>
+<p>The System preferences panel sets how &brandShortName; works with
+  Windows:</p>
 
 <ul>
-  <li><strong>Blink Selected Element</strong>: Check this option to enable the
-    highlighting of an element that you select. By default, a flashing border
-    will appear around the element.
+  <li><strong>Default Browser</strong>:
     <ul>
-      <li><strong>Border Color</strong>: Select the color of the border around
-        the element.</li>
-      <li><strong>Border Width</strong>: Enter the width of the border around
-        the element.</li>
-      <li><strong>Blink Duration</strong>: Enter the length of time
-      (in milliseconds) for which you want the flashing to occur.</li>
-      <li><strong>Blink Speed</strong>: Enter the time interval
-        (in milliseconds) between the flashes.</li>
-      <li><strong>Invert Color</strong>: Check this option to paint the
-        selected element with the inverted border color. This will cause the
-        whole element&mdash;including its border&mdash;to flash.</li>
+      <li><strong>Make &brandShortName; the Default Browser</strong>: Click
+        this so that web pages, Internet shortcuts and HTML files you open
+        from other programs open in &brandShortName;.</li>
+      <li><strong>Check whether &brandShortName; is the default browser when
+        it starts</strong>: If &brandShortName; isn&apos;t the default
+        browser, ask whether to make it the default when it starts.</li>
+    </ul>
+  </li>
+  <li id="quick_launch"><strong>Quick Launch</strong>:
+    <ul>
+      <li><strong>Keep &brandShortName; in memory to improve startup
+        performance</strong>: &brandShortName; starts with Windows and keeps
+        running after you close its last window, with an icon in the
+        notification area by the clock. Its windows then open much faster.
+        Right-click the icon to open a Navigator, Mail &amp; Newsgroups,
+        Composer, Address Book or IRC Chat window, or to exit
+        &brandShortName;.</li>
     </ul>
   </li>
 </ul>
+
+<p><strong>Tip</strong>: You can also turn on Quick Launch when you install
+  &brandShortName;.</p>
+
+<p>[<a href="#advanced_preferences">Return to beginning of section</a>]</p>
 
 </body>
 </html>

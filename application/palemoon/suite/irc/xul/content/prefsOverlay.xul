@@ -18,44 +18,44 @@
          xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
   <treechildren id="prefsPanelChildren">
     <treeitem container="true"
-              id="ambassadorItem"
+              id="ambassadorItem" helpTopic="irc_prefs"
               label="&pref-irc.window.title;"
               prefpane="ambassador_pane"
               url="chrome://ambassador/content/pref-irc-toolkit.xul">
       <treechildren id="ambassadorChildren">
-        <treeitem id="ircAppearanceItem"
+        <treeitem id="ircAppearanceItem" helpTopic="irc_prefs"
                   label="&irc.pane.ircAppearance_pane;"
                   prefpane="ircAppearance_pane"
                   url="chrome://ambassador/content/pref-irc-appearance.xul"/>
-        <treeitem id="ircInterfaceItem"
+        <treeitem id="ircInterfaceItem" helpTopic="irc_prefs"
                   label="&irc.pane.ircInterface_pane;"
                   prefpane="ircInterface_pane"
                   url="chrome://ambassador/content/pref-irc-interface.xul"/>
-        <treeitem id="ircNotifyItem"
+        <treeitem id="ircNotifyItem" helpTopic="irc_prefs"
                   label="&irc.pane.ircNotify_pane;"
                   prefpane="ircNotify_pane"
                   url="chrome://ambassador/content/pref-irc-notify.xul"/>
-        <treeitem id="ircFormattingItem"
+        <treeitem id="ircFormattingItem" helpTopic="irc_prefs"
                   label="&irc.pane.ircFormatting_pane;"
                   prefpane="ircFormatting_pane"
                   url="chrome://ambassador/content/pref-irc-formatting.xul"/>
-        <treeitem id="ircListsItem"
+        <treeitem id="ircListsItem" helpTopic="irc_prefs"
                   label="&irc.pane.ircLists_pane;"
                   prefpane="ircLists_pane"
                   url="chrome://ambassador/content/pref-irc-lists.xul"/>
-        <treeitem id="ircLoggingItem"
+        <treeitem id="ircLoggingItem" helpTopic="irc_prefs"
                   label="&irc.pane.ircLogging_pane;"
                   prefpane="ircLogging_pane"
                   url="chrome://ambassador/content/pref-irc-logging.xul"/>
-        <treeitem id="ircDCCItem"
+        <treeitem id="ircDCCItem" helpTopic="irc_prefs"
                   label="&irc.pane.ircDCC_pane;"
                   prefpane="ircDCC_pane"
                   url="chrome://ambassador/content/pref-irc-dcc.xul"/>
-        <treeitem id="ircStartupItem"
+        <treeitem id="ircStartupItem" helpTopic="irc_prefs"
                   label="&irc.pane.ircStartup_pane;"
                   prefpane="ircStartup_pane"
                   url="chrome://ambassador/content/pref-irc-startup.xul"/>
-        <treeitem id="ircObjectsItem"
+        <treeitem id="ircObjectsItem" helpTopic="irc_prefs"
                   label="&pref-irc.objects.label;"
                   prefpane="ircObjects_pane"
                   url="chrome://ambassador/content/pref-irc-objects.xul"/>

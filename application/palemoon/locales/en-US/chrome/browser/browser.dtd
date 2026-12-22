@@ -74,8 +74,9 @@ can reach it easily. -->
 <!ENTITY menubarCmd.accesskey "M">
 <!ENTITY navbarCmd.label "Navigation Toolbar">
 <!ENTITY navbarCmd.accesskey "N">
-<!ENTITY personalbarCmd.label "Bookmarks Toolbar">
-<!ENTITY personalbarCmd.accesskey "B">
+<!-- Darkside: Netscape 7's name for it -->
+<!ENTITY personalbarCmd.label "Personal Toolbar">
+<!ENTITY personalbarCmd.accesskey "P">
 <!ENTITY bookmarksToolbarItem.label "Bookmarks Toolbar Items">
 <!ENTITY addonBarCmd.label "Add-on Bar">
 <!ENTITY addonBarCmd.accesskey "A">

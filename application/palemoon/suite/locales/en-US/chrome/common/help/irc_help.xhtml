@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd" [
+  <!ENTITY % brandDTD SYSTEM "chrome://branding/locale/brand.dtd" >
+  %brandDTD;
+]>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Using IRC Chat</title>
+<link rel="stylesheet" href="helpFileLayout.css"
+  type="text/css"/>
+</head>
+<body>
+
+<h1 id="using_irc_chat">Using IRC Chat</h1>
+
+<p>IRC (Internet Relay Chat) lets you talk with other people in real time.
+  People gather in <em>channels</em>, chat rooms whose names start with
+  <kbd>#</kbd>, on IRC <em>networks</em> such as Libera.Chat and OFTC. IRC
+  Chat is the part of &brandShortName; for this. It is based on
+  ChatZilla.</p>
+
+<div class="contentsBox">In this section:
+  <ul>
+    <li><a href="#starting_irc_chat">Starting IRC Chat</a></li>
+    <li><a href="#connecting_to_a_network">Connecting to a Network</a></li>
+    <li><a href="#joining_a_channel">Joining a Channel</a></li>
+    <li><a href="#chatting">Chatting</a></li>
+    <li><a href="#private_chats">Private Chats</a></li>
+    <li><a href="#leaving">Leaving a Channel or Network</a></li>
+    <li><a href="#irc_preferences">IRC Chat Preferences</a></li>
+  </ul>
+</div>
+
+<h2 id="starting_irc_chat">Starting IRC Chat</h2>
+
+<p>To start IRC Chat, do one of the following:</p>
+
+<ul>
+  <li>Open the Window menu in any &brandShortName; window and choose IRC
+    Chat, or press <kbd>Ctrl</kbd>+<kbd>3</kbd>.</li>
+  <li>Click the IRC Chat button on the Component Bar at the bottom left of the
+    window.</li>
+  <li>From the Windows Start menu, open the &brandShortName; folder and choose
+    &brandShortName; IRC Chat.</li>
+  <li>Click an <tt>irc://</tt> link on a web page.</li>
+</ul>
+
+<p>The IRC Chat window opens with a tab that lists the networks you can
+  connect to and some tips for getting started.</p>
+
+<p>[<a href="#using_irc_chat">Return to beginning of section</a>]</p>
+
+<h2 id="connecting_to_a_network">Connecting to a Network</h2>
+
+<ol>
+  <li>Click the name of a network in the first tab, or type
+    <kbd>/attach <var>network</var></kbd> in the box at the bottom of the
+    window and press <kbd>Enter</kbd>.</li>
+  <li>IRC Chat connects and opens a tab for the network, where the
+    network&apos;s messages appear.</li>
+</ol>
+
+<p>To change your nickname (the name other people see), type
+  <kbd>/nick <var>newname</var></kbd>, or click your nickname next to the
+  input box.</p>
+
+<p>To add a network or change its servers, open the IRC menu and choose
+  Networks.</p>
+
+<p>[<a href="#using_irc_chat">Return to beginning of section</a>]</p>
+
+<h2 id="joining_a_channel">Joining a Channel</h2>
+
+<ol>
+  <li>Open the IRC menu and choose Join Channel.</li>
+  <li>Type the channel&apos;s name, or search the list of channels on the
+    network, and click Join.</li>
+</ol>
+
+<p>You can also type <kbd>/join #<var>channel</var></kbd> in the input box.
+  Each channel you join gets its own tab, with the list of people in it at the
+  side.</p>
+
+<p>To have IRC Chat join a channel each time it starts, open the IRC menu and
+  choose Open at Startup while that channel&apos;s tab is showing.</p>
+
+<p>[<a href="#using_irc_chat">Return to beginning of section</a>]</p>
+
+<h2 id="chatting">Chatting</h2>
+
+<ul>
+  <li>Type your message in the box at the bottom of the window and press
+    <kbd>Enter</kbd>. It goes to everyone in the channel whose tab is
+    showing.</li>
+  <li>Words that start with <kbd>/</kbd> are commands. Type
+    <kbd>/help</kbd> to see them, or <kbd>/help <var>command</var></kbd> to
+    learn about one.</li>
+  <li>To switch between channels and networks, click their tabs.</li>
+  <li>To clear the messages in a tab, open the IRC menu and choose Clear
+    Tab.</li>
+</ul>
+
+<p>[<a href="#using_irc_chat">Return to beginning of section</a>]</p>
+
+<h2 id="private_chats">Private Chats</h2>
+
+<p>To talk privately with one person, double-click their name in the list of
+  people in a channel, or right-click it and choose Open Private Chat. You can
+  also type <kbd>/query <var>nickname</var></kbd>. The private chat opens in a
+  new tab.</p>
+
+<p>[<a href="#using_irc_chat">Return to beginning of section</a>]</p>
+
+<h2 id="leaving">Leaving a Channel or Network</h2>
+
+<ul>
+  <li>To leave a channel, show its tab, open the IRC menu, and choose Leave.
+    You can also type <kbd>/leave</kbd>.</li>
+  <li>To close a tab you have left, open the IRC menu and choose Close
+    Tab.</li>
+  <li>To disconnect from a network, show its tab, open the IRC menu, and
+    choose Disconnect. You can also type <kbd>/quit</kbd>.</li>
+</ul>
+
+<p>[<a href="#using_irc_chat">Return to beginning of section</a>]</p>
+
+<h2 id="irc_preferences">IRC Chat Preferences</h2>
+
+<p>To change how IRC Chat works:</p>
+
+<ol>
+  <li>Open the Edit menu and choose Preferences.</li>
+  <li>Double-click the ChatZilla category to expand the list, then click a
+    panel.</li>
+</ol>
+
+<ul>
+  <li><strong>ChatZilla</strong>: Your nickname, user name and description,
+    connection and away settings.</li>
+  <li><strong>Appearance</strong>: The motif (style) of the window, time
+    stamps, and the user list.</li>
+  <li><strong>Interface</strong>: Headers of the tabs, and how links in
+    messages open.</li>
+  <li><strong>Notifications</strong>: When IRC Chat should alert you, for
+    example when someone talks to you privately or says one of your stalk
+    words.</li>
+  <li><strong>Formatting</strong>: How text formatting, links and smileys in
+    messages are shown.</li>
+  <li><strong>Lists</strong>: Stalk words (words that alert you), command
+    aliases, the people to watch for (notify list), other nicknames to try,
+    and commands to run automatically.</li>
+  <li><strong>Logging</strong>: Whether to save conversations to files, and
+    where.</li>
+  <li><strong>DCC</strong>: Settings for sending files and chatting directly
+    with other people.</li>
+  <li><strong>Startup</strong>: The networks and channels to open when IRC
+    Chat starts.</li>
+  <li><strong>Networks</strong>: Settings for each network, channel and user
+    you have dealt with.</li>
+</ul>
+
+<p>[<a href="#using_irc_chat">Return to beginning of section</a>]</p>
+
+</body>
+</html>

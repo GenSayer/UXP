@@ -66,6 +66,7 @@ browser.jar:
   content/browser/grippy/tbgrip-arrow-clps.gif  (content/grippy/tbgrip-arrow-clps.gif)
   content/browser/grippy/tbgrip-texture.gif     (content/grippy/tbgrip-texture.gif)
   content/browser/darkside-search-panel.xul     (content/darkside-search-panel.xul)
+  content/browser/darkside-customize-sidebar.xul (content/darkside-customize-sidebar.xul)
 * content/browser/utilityOverlay.js             (content/utilityOverlay.js)
   content/browser/web-panels.js                 (content/web-panels.js)
 * content/browser/web-panels.xul                (content/web-panels.xul)

@@ -988,6 +988,9 @@ pref("signon.startup.prompt", false);
 // install software?") in dialogs, as Netscape 7 and Mozilla 1.4 did, instead
 // of in balloons hanging off the address bar.
 pref("darkside.notifications.dialogs", true);
+// My Sidebar: its tabs in order, and those the Tabs menu has turned off
+pref("darkside.sidebar.panels", "viewSearchSidebar,viewBookmarksSidebar,viewHistorySidebar");
+pref("darkside.sidebar.hidden", "");
 pref("signon.useDialogs", true);
 
 // Whether to use a panel that looks like an OS X sheet for customization

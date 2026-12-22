@@ -136,6 +136,13 @@
                  sidebarurl="chrome://browser/content/history/history-panel.xul"
                  oncommand="toggleSidebar('viewHistorySidebar');"/>
 
+    <!-- Darkside: the Address Book tab of My Sidebar (Mail & Newsgroups'
+         contacts panel); add it with Tabs > Customize My Sidebar -->
+    <broadcaster id="viewAddressBookSidebar" autoCheck="false" sidebartitle="&addressBookPanel.label;"
+                 type="checkbox" group="sidebar"
+                 sidebarurl="chrome://messenger/content/addressbook/addressbook-panel.xul"
+                 oncommand="toggleSidebar('viewAddressBookSidebar');"/>
+
     <broadcaster id="viewWebPanelsSidebar" autoCheck="false"
                  type="checkbox" group="sidebar" sidebarurl="chrome://browser/content/web-panels.xul"
                  oncommand="toggleSidebar('viewWebPanelsSidebar');"/>

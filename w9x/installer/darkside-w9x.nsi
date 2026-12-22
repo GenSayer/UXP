@@ -148,6 +148,8 @@ Section "Install"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME} Composer.lnk" "$INSTDIR\${EXE}" "-edit"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME} IRC Chat.lnk" "$INSTDIR\${EXE}" "-chat"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME} (Safe Mode).lnk" "$INSTDIR\${EXE}" "-safe-mode"
+  ; as Netscape 7 had under Utilities: the only way to the profiles on 9x
+  CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME} Profile Manager.lnk" "$INSTDIR\${EXE}" "-profilemanager"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\Uninstall ${APPNAME}.lnk" "$INSTDIR\uninstall.exe"
   CreateShortCut "$DESKTOP\${APPNAME}.lnk" "$INSTDIR\${EXE}"
 

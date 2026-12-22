@@ -77,16 +77,16 @@
   <li>Open the Tools menu and choose Cookie Manager.</li>
   <li>Choose one of the following items:
     <ul>
-      <li><strong>Block Cookies from this Website</strong>: Block the
+      <li><strong>Block Cookies from This Site</strong>: Block the
           current website from setting cookies.</li>
-      <li><strong>Use Default Cookie Permissions</strong>: Reset
-          cookie permission for the current website and use the
-          <a href="#cookie_manager_settings">default settings</a>.</li>
-      <li><strong>Allow Session Cookies from this Website</strong>: Allow
-          the current website to set session cookies. Persistent cookies from
-          this website will be downgraded to session cookies.</li>
-      <li><strong>Allow Cookies from this Website</strong>: Allow the
+      <li><strong>Allow Session Cookies from This Site</strong>: Allow
+          the current website to set session cookies. Its other cookies are
+          kept only until you exit &brandShortName;.</li>
+      <li><strong>Allow Cookies from This Site</strong>: Allow the
           current website to set cookies.</li>
+      <li><strong>Use Default Permissions</strong>: Forget what you chose for
+          the current website and use the
+          <a href="#cookie_manager_settings">default settings</a>.</li>
     </ul>
   </li>
 </ol>
@@ -94,32 +94,15 @@
 <p>To <a href="#add_cookie_sites">set cookie permission</a> for several websites
   or a website you are not viewing, use the Cookie Manager.</p>
 
-<p>Other dialog options:</p>
-
-<ul>
-  <li><strong>Use my choice for all cookies from this website</strong>:
-    If you check this option, you will not be warned the next time
-    that website tries to set or modify a cookie, and your <q>allow</q> or
-    <q>deny</q> response will still be in effect.</li>
-  <li><strong>Show Details</strong>/<strong>Hide Details</strong>:
-    Click the button to show or hide <a href="#viewing_cookies">detailed
-    information</a> of the cookie.</li>
-</ul>
-
-<p>If you want to change a remembered response later, use the Cookie Manager
-  to edit <a href="#stored_cookies">stored cookies</a> and
-  <a href="#cookie_sites">add or remove cookie websites</a>.</p>
-
 <p>To stop automatically accepting or rejecting cookies from a website:</p>
 
 <ol>
   <li>Open the Tools menu and choose Cookie Manager.</li>
   <li>Choose Manage Stored Cookies from the submenu. The Cookie Manager window
     opens with a list of all the cookies stored on your computer.</li>
-  <li>Click the Cookie Websites tab. The sites for which you have allowed or
-    denied cookies are listed.</li>
-  <li>Click to select the website from which you no longer want to automatically
-    accept cookies, and then click Remove Cookie.</li>
+  <li>Click the Cookie Sites tab. The sites for which you have allowed or
+    blocked cookies are listed.</li>
+  <li>Select the website and click Remove Site, then click OK.</li>
 </ol>
 
 <p>[<a href="#using_the_cookie_manager">Return to beginning of section</a>]</p>
@@ -155,15 +138,10 @@
     Cookies.</li>
 </ol>
 
-<p>Even though you&apos;ve removed the cookies now, you will reacquire those
-  same cookies the next time you return to the website.</p>
-
-<p>To prevent that from happening, select the checkbox labeled <q>Don&apos;t
-  allow websites that set removed cookies to set future cookies</q>. When this
-  checkbox is selected, websites for the cookies that you are removing are
-  added to the list of websites whose cookies will automatically be rejected.</p>
-
-<p>You must click OK for your changes to take effect.</p>
+<p>Even though you&apos;ve removed the cookies now, the website will set them
+  again the next time you visit it. To prevent that,
+  <a href="#managing_cookies_site-by-site">block cookies from the
+  website</a>.</p>
 
 <p>[<a href="#using_the_cookie_manager">Return to beginning of section</a>]</p>
 
@@ -180,7 +158,7 @@
     <li><a href="#cookies">Privacy &amp; Security Preferences -
       Cookies</a></li>
     <li><a href="#stored_cookies">Stored Cookies</a></li>
-    <li><a href="#cookie_sites">Cookie Websites</a></li>
+    <li><a href="#cookie_sites">Cookie Sites</a></li>
   </ul>
 </div>
 
@@ -248,12 +226,13 @@
     then type the number of days.</li>
 </ul>
 
-<p>You can also get more information about your stored cookies:</p>
+<p>Under <strong>Manage Cookies and Sites</strong>:</p>
 
 <ul>
-  <li><strong>Cookie Manager</strong>: Click this button to view
-    information about the cookies currently stored on your computer and which
-    websites are allowed to set them.</li>
+  <li><strong>Exceptions</strong>: Click this to see and change the websites
+    that are always or never allowed to set cookies.</li>
+  <li><strong>Manage Stored Cookies</strong>: Click this to open the Cookie
+    Manager, which lists the cookies stored on your computer.</li>
 </ul>
 
 <h2 id="stored_cookies">Stored Cookies</h2>
@@ -338,41 +317,28 @@
     list.</li>
 </ul>
 
-<p>Select this checkbox to prevent the cookies you remove from being added back
-  into the list later:</p>
+<p>To find particular cookies, type part of the website&apos;s name in the
+  search field at the top.</p>
 
-<ul>
-  <li><strong>Don&apos;t allow websites that set removed cookies to set future
-    cookies</strong></li>
-</ul>
+<h2 id="cookie_sites">Cookie Sites</h2>
 
-<p>Even if you remove cookies now, you will reacquire those same cookies the
-  next time you return to the website. To prevent that from happening, select
-  this checkbox. When this checkbox is selected, websites for the cookies that
-  you are removing are added to the list of websites whose cookies will
-  automatically be rejected.</p>
-
-<p>You must click Close for your changes to take effect.</p>
-
-<h2 id="cookie_sites">Cookie Websites</h2>
-
-<p>This section describes how to use the Cookie Websites tab of the Cookie
+<p>This section describes how to use the Cookie Sites tab of the Cookie
   Manager. If you&apos;re not already viewing it, follow these steps:</p>
 
 <ol>
   <li>Open the Tools menu and choose Cookie Manager.</li>
   <li>Choose Manage Stored Cookies from the submenu. The Cookie Manager window
     opens with a list of all the cookies stored on your computer.</li>
-  <li>Click the Cookie Websites tab.</li>
+  <li>Click the Cookie Sites tab.</li>
 </ol>
 
-<p>The Cookie Websites tab of the Cookie Manager lists the websites for which
+<p>The Cookie Sites tab of the Cookie Manager lists the websites for which
   your decisions have been remembered, and what your decisions were. It also
   allows you to add and remove websites from the list.</p>
 
-<h3 id="add_cookie_sites">Adding Cookie Websites</h3>
+<h3 id="add_cookie_sites">Adding Cookie Sites</h3>
 
-<p>To add cookies websites manually:</p>
+<p>To add a website to the list:</p>
 
 <ul>
   <li>Enter the website address, e.g. <tt>www.mozilla.org</tt></li>
@@ -380,25 +346,28 @@
     <ul>
       <li><strong>Block</strong>: Click this button to add the website as a
         website blocked from setting cookies.</li>
-      <li><strong>Session</strong>: Click this button to add the website as a
-        website that can set session cookies. Persistent cookies from this
-        website will be downgraded to session cookies.</li>
+      <li><strong>Allow for Session</strong>: Click this button to let the
+        website set cookies that are kept only until you exit
+        &brandShortName;.</li>
       <li><strong>Allow</strong>: Click this button to add the website as a
         website that can set cookies.</li>
     </ul>
   </li>
-  <li>Repeat the steps to add additional websites.</li>
+  <li>Repeat the steps to add more websites, then click OK.</li>
 </ul>
 
-<h3 id="remove_cookie_sites">Removing Cookie Websites</h3>
+<h3 id="remove_cookie_sites">Removing Cookie Sites</h3>
 
-<p>To remove a cookie website:</p>
+<p>To remove a website from the list:</p>
 
 <ul>
-  <li><strong>Remove Website</strong>: Removes the selected website or websites
+  <li><strong>Remove Site</strong>: Removes the selected website or websites
     from the list.</li>
-  <li><strong>Remove All Websites</strong>: Removes all websites from the list.</li>
+  <li><strong>Remove All Sites</strong>: Removes all websites from the
+    list.</li>
 </ul>
+
+<p>Then click OK.</p>
 
 <p>Once you&apos;ve removed a website from this list, Cookie Manager remembers
   nothing about it.</p>
@@ -442,20 +411,18 @@
   enter while using the Internet.</p>
 
 <p>For example, after you log onto a website from a page that requests a user
-  name and password, a dialog box appears asking, <q>Do you want Password
-  Manager to remember this logon?</q> When you see this dialog box, you can
-  click one of the following buttons:</p>
+  name and password, &brandShortName; asks whether you would like to remember
+  the password. You can choose one of the following:</p>
 
 <ul>
-  <li><strong>Yes</strong>: The next time you return to the website you&apos;ll
-    see that your user name and password are already filled in. All you have to
-    do is click the Login button (or equivalent) to send them to the
-    server.</li>
-  <li><strong>Never for this site</strong>: Password Manager will not ask in
-    the future if you want to save your user name and password for that
-    website.</li>
-  <li><strong>No</strong>: Password Manager won&apos;t remember the user name
-    and password, but will ask again the next time you visit the website.</li>
+  <li><strong>Remember Password</strong>: The next time you return to the
+    website you&apos;ll see that your user name and password are already filled
+    in. All you have to do is click the Login button (or equivalent) to send
+    them to the server.</li>
+  <li><strong>Never Remember Password for This Site</strong>: Password Manager
+    will not ask again for that website.</li>
+  <li><strong>Not Now</strong>: Password Manager won&apos;t remember the user
+    name and password, but will ask again the next time you log in.</li>
 </ul>
 
 <p>Similarly, when you log onto an email account or an FTP site, or perform any
@@ -497,7 +464,7 @@
 
 <ul>
   <li>You use Password Manager to remember your user name and password for a
-    website (using the three-button dialog box described in
+    website (as described in
     <a href=
     "#using_password_manager_to_remember_user_names_and_passwords">Using
     Password Manager to Remember User Names and Passwords</a>).
@@ -557,22 +524,21 @@
 <ul>
   <li>Open the Tools menu, choose Password Manager, and then choose Manage
     Stored Passwords from the submenu. You see the Password Manager window with
-    the Passwords Saved tab opened.
+    the Saved Passwords tab opened.
     <ul>
+      <li>To find a site, type part of its name in the Search field.</li>
       <li>To see your saved passwords, click Show Passwords and confirm your
-        choice.</li>
-      <li>To hide your passwords, click Hide Passwords.</li>
-      <li>To remove an entry from the list, click it and then click Remove. The
-        next time you visit the website, you will need to enter your user name
-        and password again, since Password Manager will no longer have the
-        information.</li>
+        choice. To hide them again, click Hide Passwords.</li>
+      <li>To copy or change a saved user name or password, right-click it.</li>
+      <li>To remove an entry from the list, click it and then click Remove, or
+        click Remove All. The next time you visit the website, you will need
+        to enter your user name and password again.</li>
     </ul>
     Click the Passwords Never Saved tab to see a list of the websites for which
-    you instructed Password Manager never to store user names and passwords. To
-    remove a website from this list, click it and then click Remove. The next
-    time you log into the website, you can use the stored user name and
-    password (if available) or indicate that you want Password Manager to save
-    the information for that website.</li>
+    you told Password Manager never to remember passwords. To remove a website
+    from this list, click it, click Remove Site, and then click OK. The next
+    time you log into the website, Password Manager offers to remember the
+    password again.</li>
 </ul>
 
 <p>[<a href="#using_the_password_manager">Return to beginning of
@@ -595,21 +561,14 @@
 
 <h2 id="types_of_private_data">Types of Private Data</h2>
 
-<p>Several types of information are gathered and kept by &brandShortName; while
-  you are browsing websites. Some of these data are necessary for those sites to
-  function properly or more efficiently, others are for your convenience.</p>
+<p>&brandShortName; keeps several kinds of information while you browse. Some
+  of it makes websites work, some of it is for your convenience. Browsing
+  history and the cache show what you have been doing on this computer;
+  cookies and offline website data can let a website recognize you from one
+  visit to the next.</p>
 
-<p>Privacy implications vary from type to type. For example, browsing history
-  and cache contents provide a snapshot of your recent browsing activity which
-  is local to your computer; cookies or offline web content may be used by a
-  website to track a user directly across visits (e.g., for statistical
-  purposes or for targeted advertisements).</p>
-
-<p>In <a href="#browsing_in_a_private_window">private browsing mode</a>, no
-  private data will be retained beyond the duration of the private session.</p>
-
-<p>The following private information may be stored locally by
-  &brandShortName;:</p>
+<p>In a <a href="#browsing_in_a_private_window">Private Navigator Window</a>,
+  none of this is kept after you close the window.</p>
 
 <table class="defaultTable">
   <thead>
@@ -620,75 +579,57 @@
   </thead>
   <tbody class="tbody-default">
     <tr>
-      <td>Browsing History</td>
-      <td>If enabled in the
-        <a href="cs_nav_prefs_navigator.xhtml#history">History preferences</a>,
-        a history of any website pages you have <em>visited</em> is kept and
-        may be suggested to complete website addresses in the location bar.</td>
+      <td>Browsing &amp; Download History</td>
+      <td>The pages you have visited, if
+        <a href="cs_nav_prefs_navigator.xhtml#history">History
+        preferences</a> are set to remember them, and the list of files in the
+        Download Manager.</td>
     </tr>
     <tr>
-      <td>Location Bar History</td>
-      <td>This is a history of web addresses which were <em>entered</em>
-        manually or copy-pasted into the location bar of the browser. This
-        list is available in the location bar menu.</td>
-    </tr>
-    <tr>
-      <td>Download History</td>
-      <td>Depending on the options selected in the
-        <a href="cs_nav_prefs_navigator.xhtml#downloads">Downloads
-        preferences</a>, a history of <em>files downloaded</em> from
-        websites is maintained in the Download Manager.</td>
-    </tr>
-    <tr>
-      <td>Saved Form and Search History</td>
-      <td>If enabled in the
-        <a href="cs_nav_prefs_navigator.xhtml#history">History preferences</a>,
-        text entered into <em>elements of forms</em> (e.g., user names, but not
-        passwords) will be stored for the specified number of days; matches are
-        suggested in a list when you revisit that page. If you put the search
-        box onto your toolbar, the history of <em>search terms</em> will be
-        stored as well.</td>
-    </tr>
-    <tr>
-      <td>Cache</td>
-      <td>The cache is a <em>short-term store</em> for web pages and other
-        data (like e-mail attachments for IMAP accounts or remote images in
-        messages) to avoid having these items being requested again from the
-        server if they were just recently accessed. The cache on your disk
-        may contain data up to the limit specified in the
-        <a href="cs_nav_prefs_advanced.xhtml#cache">Cache preferences</a>.</td>
+      <td>Form &amp; Search History</td>
+      <td>What you have typed into forms and search fields (but not
+        passwords), if the <a href="privsec_help.xhtml#forms">Forms
+        preferences</a> are set to save it.</td>
     </tr>
     <tr>
       <td>Cookies</td>
-      <td>Cookies are <em>small pieces of information</em> that websites use to
-        keep track of users and sessions, or to store website preferences. Use
-        the <a href="using_priv_help.xhtml#cookies">Cookies preferences</a> to
-        specify to what extent cookies are permitted and for how long they are
-        kept.</td>
+      <td>Small pieces of information that websites store to keep track of
+        you, your logins and your settings. See the
+        <a href="#cookies">Cookies preferences</a>.</td>
     </tr>
     <tr>
-      <td>Offline Website Data</td>
-      <td>Websites may be permitted to store their pages&apos; contents and
-        related data locally so that they are available for use <em>without
-        a network connection</em>. See the
-        <a href="cs_nav_prefs_advanced.xhtml#offline_apps">Offline Apps
-        preferences</a> for options to control this behavior and to inspect
-        the contents of stored offline website data.</td>
+      <td>Cache</td>
+      <td>Copies of recently viewed pages, images and other files, kept so
+        they don&apos;t have to be downloaded again. See the
+        <a href="cs_nav_prefs_advanced.xhtml#cache">Cache
+        preferences</a>.</td>
     </tr>
     <tr>
       <td>Saved Passwords</td>
-      <td>If enabled in the
-        <a href="passwords_help.xhtml#passwords">Passwords preferences</a>,
-        &brandShortName; keeps <em>entered passwords</em> for later use, thus
-        you don&apos;t have to retype them every time you visit a website.</td>
+      <td>User names and passwords you asked &brandShortName; to remember.
+        See the <a href="passwords_help.xhtml#passwords">Passwords
+        preferences</a>.</td>
     </tr>
     <tr>
-      <td>Authenticated Sessions</td>
-      <td>Websites may require <em>authentication</em> (username and password,
-        asked for with a pop-up dialog) and can keep track of such by
-        authenticated sessions. A site will ask you for your credentials
-        again when you proceed to the next page after this information is
-        cleared.</td>
+      <td>Active Logins</td>
+      <td>Logins to websites that asked for your user name and password in
+        a dialog box. After they are cleared, the site asks again.</td>
+    </tr>
+    <tr>
+      <td>Offline Website Data</td>
+      <td>Pages and data that websites stored for use while you are offline.
+        See the <a href="cs_nav_prefs_advanced.xhtml#offline_apps">Offline
+        Web Content preferences</a>.</td>
+    </tr>
+    <tr>
+      <td>Site Preferences</td>
+      <td>Settings you made for particular websites, such as the zoom level
+        and permissions for cookies, images and popups.</td>
+    </tr>
+    <tr>
+      <td>Site Connectivity Data</td>
+      <td>Information websites leave so that later connections are faster
+        or more secure.</td>
     </tr>
   </tbody>
 </table>
@@ -698,90 +639,46 @@
 <h2 id="private_data_prefs">Privacy &amp; Security Preferences
   - Private Data</h2>
 
-<p>This section describes how to use the Private Data preferences panel to
-  determine when and which type of private data should be deleted. If
+<p>This section describes how to use the Private Data preferences panel. If
   you&apos;re not already viewing it, follow these steps:</p>
 
 <ol>
-  <li>Open the <span class="mac">&brandShortName;</span>
-    <span class="noMac">Edit</span> menu and choose Preferences.</li>
+  <li>Open the Edit menu and choose Preferences.</li>
   <li>Under the Privacy &amp; Security category, click Private Data. (If no
     subcategories are visible, double-click Privacy &amp; Security to expand
     the list.)</li>
 </ol>
 
-<p>The <strong>Clear Private Data</strong> section provides the following
-  options:</p>
-
 <ul>
-  <li><strong>Always clear my private data when I close
-    &brandShortName;</strong>: Check this option to always initiate clearing
-    of the selected private data when the application is shut down.</li>
-  <li><strong>Ask me before clearing private data</strong>: Check this option
-    for &brandShortName; to prompt you with a dialog box before clearing the
-    selected private data. The dialog box also allows you to change the
-    selection, rather than clearing them without any interaction.</li>
-  <li><strong>When I ask &brandShortName; to clear my private data, it should
-    erase</strong>: For each <a href="#types_of_private_data">type of private
-    data</a>, a separate option is provided whether or not to clear any
-    stored items of this specific type. Check the respective box for each
-    item to be deleted by default when clearing is requested by you or
-    initiated on shutdown.</li>
-  <li><strong>Clear Now</strong>: Click this button to initiate clearing of
-    private data immediately, depending on the preferences selected in
-    this panel:
-    <ul>
-      <li>When the <q>Ask me before clearing private data</q> option is checked,
-        &brandShortName; opens a dialog box where you can confirm and change
-        any items to be cleared.</li>
-      <li>When <q>Ask me before clearing private data</q> is <em>not</em>
-        checked, all types selected to be cleared by default will be deleted
-        immediately without the dialog box being shown.</li>
-    </ul>
-  </li>
+  <li><strong>Clear Now</strong>: Opens the Clear Recent History dialog box,
+    where you choose what to clear. See
+    <a href="#clear_private_data_now">Clear Private Data Now</a>.</li>
+  <li><strong>Clear my private data when I close &brandShortName;</strong>:
+    Check this to clear private data every time you exit &brandShortName;.
+    Then check each type of private data to clear. See
+    <a href="#types_of_private_data">Types of Private Data</a>.</li>
 </ul>
 
-<!-- link up "Data Manager" below once bug 599097 has been taken care of -->
-
-<p><strong>Note</strong>: Also consider more selective alternatives to delete
-  private data. For example, the individual preference panels for each type may
-  provide additional options, and the Data Manager allows to clear private data
-  by type and the specific domain of a website. Rather than clearing all cookies
-  when shutting down &brandShortName;, you could specify to allow cookies for
-  sessions only, thus giving you the opportunity to establish exceptions for
-  selected websites for which you want to retain cookies.</p>
+<p><strong>Note</strong>: There are more selective ways to remove private data.
+  For example, rather than clearing all cookies when you exit, you can accept
+  cookies for the current session only and make exceptions for the websites
+  whose cookies you want to keep.</p>
 
 <p>[<a href="#clearing_private_data">Return to beginning of section</a>]</p>
 
 <h2 id="clear_private_data_now">Clear Private Data Now</h2>
 
-<p>Private data can be cleared at any time, either from the
-  <a href="#private_data_prefs">Private Data preferences</a> by clicking
-  the Clear Now button, or by selecting Clear Private Data from the Tools
-  menu of a browser window. This initiates one of the following actions:</p>
+<p>To clear private data at any time:</p>
 
-<ul>
-  <li>When the <q>Ask me before clearing private data</q> option is checked
-    in the <a href="#private_data_prefs">Private Data preference panel</a>,
-    &brandShortName; opens a dialog window where you can confirm and change
-    the <a href="#types_of_private_data">types of private data</a> to be
-    cleared as follows:
-    <ul>
-      <li>The defaults for the individual types are determined by the
-        <a href="#private_data_prefs">Private Data preferences</a>.
-        Note that individual boxes may be disabled if no items of that
-        type are available for deletion.</li>
-      <li>Check or uncheck boxes as desired if you want to clear a different
-        set of private data.</li>
-      <li>Click <q>Clear Private Data Now</q> to clear the selected items,
-        or Cancel to quit the dialog.</li>
-    </ul>
-  </li>
-  <li>When <q>Ask me before clearing private data</q> is <em>not</em> checked,
-    all types selected in the <a href="#private_data_prefs">Private Data
-    preferences</a> to be cleared by default will be deleted immediately
-    without the dialog box being shown.</li>
-</ul>
+<ol>
+  <li>Open the Go menu and choose Clear Recent History, or click Clear Now in
+    the <a href="#private_data_prefs">Private Data preferences</a>.</li>
+  <li>In <strong>Time range to clear</strong>, choose how far back to clear:
+    the last hour, two hours, four hours, today, or everything.</li>
+  <li>Click <strong>Details</strong> to see the types of private data, and
+    check the ones you want to clear.</li>
+  <li>Click Clear Now.</li>
+</ol>
 
 <p>[<a href="#clearing_private_data">Return to beginning of section</a>]</p>
 
@@ -827,10 +724,10 @@
 
 <ul>
   <li>From a browser window, open the File menu, choose New, then Private
-    Window. The new window opens with a page explaining that you are now in
+    Navigator Window. The new window opens with a page explaining that you are now in
     private browsing mode.</li>
   <li>Right-click on a link in a web page you are viewing, then select <q>Open
-    Link in Private Window</q> from the menu. The new private window will open,
+    Link in New Private Window</q> from the menu. The new private window will open,
     showing the page referred to by the selected link.</li>
 </ul>
 
@@ -854,9 +751,7 @@
 
 <p>To determine whether or not a window is in private browsing mode, have a
   look at its title bar. Private windows show
-  <q>-&nbsp;<span class="noMac">&brandShortName; </span>Private Browsing</q>
-  <span class="noMac">rather than just <q>-&nbsp;&brandShortName;</q></span>
-  at the end of the window&apos;s title.</p>
+  <q>(Private Browsing)</q> at the end of the window&apos;s title.</p>
 
 <h3>Navigation and Bookmarks</h3>
 
@@ -1138,7 +1033,15 @@
     third-party websites.</li>
   <li><strong>Load all images</strong>: Select this option if you want to
     display all images. (This option is selected by default.)</li>
+  <li><strong>Exceptions</strong>: Click this to see and change the websites
+    that are always or never allowed to show images.</li>
 </ul>
+
+<p><strong>Tip</strong>: To block or allow images from the website you are
+  viewing, open the Tools menu, choose Image Manager, then Block Images from
+  This Site or Allow Images from This Site. To see all the websites you have
+  blocked or allowed, choose Manage Image Permissions from the same
+  submenu.</p>
 
 <h3>Animated images should loop</h3>
 

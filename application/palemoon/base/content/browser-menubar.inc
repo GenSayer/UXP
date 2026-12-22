@@ -513,8 +513,9 @@
                          onpopupshowing="gSyncUI.updateUI();"
 #endif
                          >
+              <!-- Darkside: shown for the mouse too, as Netscape 7's Search the
+                   Web was -->
               <menuitem id="menu_search"
-                        class="show-only-for-keyboard"
                         label="&search.label;"
                         accesskey="&search.accesskey;"
                         key="key_search"
@@ -588,6 +589,10 @@
                 <menupopup oncommand="DarksideManagers.onMenuCommand(event, 'password');">
                   <menuitem action="manage" label="&passwordManage.label;"
                             accesskey="&passwordManage.accesskey;"/>
+                  <!-- Darkside: as in Mozilla 1.4, lock the master password
+                       again until it is next needed -->
+                  <menuitem action="logout" label="&passwordLogout.label;"
+                            accesskey="&passwordLogout.accesskey;"/>
                 </menupopup>
               </menu>
               <menuseparator id="managersEndSeparator"/>
