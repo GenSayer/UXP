@@ -41,7 +41,9 @@ def Libxul(name):
             'api-ms-win-core-winrt-string-l1-1-0.dll',
         ]
 
-    if CONFIG['OS_ARCH'] == 'WINNT' and not CONFIG['GNU_CC']:
+    # Darkside: MinGW builds need widget.rc too, or the grab, zoom and
+    # resize cursors are missing and the pointer stays an arrow
+    if CONFIG['OS_ARCH'] == 'WINNT':
         LOCAL_INCLUDES += [
             '/widget/windows',
             '/xpcom/base',

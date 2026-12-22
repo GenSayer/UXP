@@ -24,15 +24,23 @@
   animation-duration: 0.75s;
 }
 
-alertBox[hasImage] > box > .alertImageBox {
-  padding: 4px;
-  width: 64px;
+/* Darkside: even space round the picture and the text (the selector had
+   lost its "#", so the picture got no room of its own) */
+#alertBox[hasImage] > box > .alertImageBox {
+  padding: 6px 2px 6px 8px;
 }
 
 .alertTextBox {
-  padding: 4px;
+  padding: 6px 8px;
   width: 255px;
   -moz-box-flex: 1;
+}
+
+#alertIcon {
+  margin-top: 4px;
+  margin-inline-start: 6px;
+  width: 16px;
+  max-height: 16px;
 }
 
 .alertTitle {
@@ -50,6 +58,7 @@ alertBox[hasImage] > box > .alertImageBox {
 #alertImage {
   max-width: 48px;
   max-height: 48px;
+  margin: 0;
   list-style-image: url("chrome://global/skin/alerts/notification-48.png");
 }
 

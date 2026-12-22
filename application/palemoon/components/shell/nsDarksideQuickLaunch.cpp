@@ -87,8 +87,13 @@ nsDarksideQuickLaunch::EnsureWindow()
     sTaskbarCreated = ::RegisterWindowMessageA("TaskbarCreated");
   }
   if (!mIcon) {
+    // the size Windows gives every small icon, so it lines up with the
+    // others by the clock (16x16 unless the display settings change it)
+    int cx = ::GetSystemMetrics(SM_CXSMICON);
+    int cy = ::GetSystemMetrics(SM_CYSMICON);
     mIcon = (HICON)::LoadImageA(inst, MAKEINTRESOURCEA(DS_QL_APPICON),
-                                IMAGE_ICON, 16, 16, 0);
+                                IMAGE_ICON, cx > 0 ? cx : 16,
+                                cy > 0 ? cy : 16, LR_DEFAULTCOLOR);
   }
   return true;
 }

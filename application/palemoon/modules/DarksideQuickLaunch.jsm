@@ -9,6 +9,11 @@
  * notification area, and starts with Windows (darkside.exe -turbo, without
  * a window), so its windows open at once. The icon's menu opens the parts
  * of the suite, turns Quick Launch off or exits.
+ *
+ * As in Mozilla 1.4, the setting belongs to Windows rather than to a
+ * profile: it is the "Darkside Quick Launch" value under HKCU\...\Run,
+ * which the installer also sets. At startup the preference is set to
+ * match it; changing the preference writes or removes it.
  */
 
 this.EXPORTED_SYMBOLS = ["DarksideQuickLaunch"];
@@ -48,7 +53,13 @@ this.DarksideQuickLaunch = {
     Services.prefs.addObserver(PREF, this, false);
     Services.obs.addObserver(this, "darkside-quicklaunch", false);
     Services.obs.addObserver(this, "quit-application-granted", false);
-    this._update();
+    let registered = this._isRunAtStartup();
+    if (registered != this.enabled) {
+      // calls _update through the observer
+      Services.prefs.setBoolPref(PREF, registered);
+    } else {
+      this._update();
+    }
   },
 
   // Started by Windows with -turbo: stay up with no window, if Quick Launch
@@ -107,6 +118,20 @@ this.DarksideQuickLaunch = {
       tray.showIcon(s("tooltip"), menu.join("\n"));
     } catch (ex) {
       Cu.reportError(ex);
+    }
+  },
+
+  _isRunAtStartup: function() {
+    try {
+      let key = Cc["@mozilla.org/windows-registry-key;1"]
+                  .createInstance(Ci.nsIWindowsRegKey);
+      key.open(Ci.nsIWindowsRegKey.ROOT_KEY_CURRENT_USER, RUN_KEY,
+               Ci.nsIWindowsRegKey.ACCESS_READ);
+      let found = key.hasValue(RUN_VALUE);
+      key.close();
+      return found;
+    } catch (ex) {
+      return false;
     }
   },
 
@@ -203,11 +228,10 @@ this.DarksideQuickLaunch = {
         this._command(aData);
         break;
       case "quit-application-granted":
-        // remove the icon now; the pref and the Run entry stay
-        let tray = this._tray;
-        if (tray) {
-          tray.hideIcon();
-        }
+        // Darkside is quitting (Exit, here or in a window): stop holding it
+        // up, or it would keep running once its windows have closed, and
+        // remove the icon. The setting and the Run entry stay.
+        this._release();
         break;
     }
   }

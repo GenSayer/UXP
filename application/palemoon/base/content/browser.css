@@ -997,3 +997,18 @@ panel[type="arrow"] .panel-arrowcontent {
   box-shadow: none !important;
   color: inherit !important;
 }
+
+/* Darkside: the page icon can be dragged (to the Personal Toolbar, a
+   bookmarks folder, the desktop or another window), so it shows the drag
+   cursor. With no page loaded there is nothing to drag. */
+#identity-box {
+  cursor: default !important;
+}
+
+#page-proxy-favicon[pageproxystate="valid"] {
+  cursor: -moz-grab !important;
+}
+
+#page-proxy-favicon[pageproxystate="valid"]:active {
+  cursor: -moz-grabbing !important;
+}

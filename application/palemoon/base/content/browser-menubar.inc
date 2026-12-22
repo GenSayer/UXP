@@ -173,7 +173,9 @@
                           accesskey="&selectAllCmd.accesskey;"
                           command="cmd_selectAll"/>
                 <menuseparator/>
-                <menuitem id="menu_find"
+                <!-- Darkside: not "menu_find", which editMenuOverlay.xul
+                     would relabel plain "Find" -->
+                <menuitem id="menu_findInPage"
                           label="&findOnCmd.label;"
                           accesskey="&findOnCmd.accesskey;"
                           key="key_find"

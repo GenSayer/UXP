@@ -6838,7 +6838,20 @@ var gIdentityHandler = {
     }
 
     // Push the appropriate strings out to the UI
-    this._identityBox.tooltipText = tooltip;
+    // Darkside: the security text is the status bar padlock's tooltip, as
+    // in Netscape 7; the page icon has none (it is there to be dragged)
+    this._verifierText = tooltip;
+    this._identityBox.tooltipText = "";
+    let securityButton = document.getElementById("security-button");
+    if (securityButton) {
+      if (!securityButton.hasAttribute("defaulttooltiptext")) {
+        securityButton.setAttribute("defaulttooltiptext",
+                                    securityButton.getAttribute("tooltiptext"));
+      }
+      securityButton.setAttribute("tooltiptext",
+        (tooltip && newMode != this.IDENTITY_MODE_UNKNOWN) ? tooltip :
+          securityButton.getAttribute("defaulttooltiptext"));
+    }
     this._identityIconLabel.value = icon_label;
     this._identityIconCountryLabel.value = icon_country_label;
     // Set cropping and direction
@@ -6873,14 +6886,14 @@ var gIdentityHandler = {
       case this.IDENTITY_MODE_DOMAIN_VERIFIED:
         host = this.getEffectiveHost();
         owner = gNavigatorBundle.getString("identity.ownerUnknown2");
-        verifier = this._identityBox.tooltipText;
+        verifier = this._verifierText;
         break;
       case this.IDENTITY_MODE_IDENTIFIED: {
         // If it's identified, then we can populate the dialog with credentials
         let iData = this.getIdentityData();
         host = this.getEffectiveHost();
         owner = iData.subjectOrg;
-        verifier = this._identityBox.tooltipText;
+        verifier = this._verifierText;
 
         // Build an appropriate supplemental block out of whatever location data we have
         if (iData.city) {

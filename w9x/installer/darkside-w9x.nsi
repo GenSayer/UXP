@@ -20,8 +20,19 @@ RequestExecutionLevel admin
 !define APPNAME "Darkside"
 !define EXE "darkside.exe"
 !define REGKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Darkside"
+; Quick Launch: Darkside starts with Windows from here (DarksideQuickLaunch.jsm
+; writes and reads the same value)
+!define RUNKEY "Software\Microsoft\Windows\CurrentVersion\Run"
+!define RUNVALUE "Darkside Quick Launch"
+; the window class of a running Darkside (its remoting name + MessageWindow)
+!define MSGWINDOW "darksideMessageWindow"
 
 !include "MUI2.nsh"
+!include "nsDialogs.nsh"
+!include "LogicLib.nsh"
+
+Var QuickLaunchBox
+Var QuickLaunchOn
 
 Name "${APPNAME}"
 OutFile "${OUTFILE}"
@@ -43,7 +54,7 @@ VIAddVersionKey "LegalCopyright" "Mozilla Public License 2.0"
 !define MUI_HEADERIMAGE_RIGHT
 !define MUI_HEADERIMAGE_BITMAP "${SRCDIR}\setup-header.bmp"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TEXT "This will install ${APPNAME} ${VERSION}, an internet suite for Windows 98 and Windows Me.$\r$\n$\r$\nClose ${APPNAME} before continuing."
+!define MUI_WELCOMEPAGE_TEXT "This will install ${APPNAME} ${VERSION}, an internet suite for Windows 98 and Windows Me: a web browser, mail and newsgroups, a web page editor, an address book and IRC chat.$\r$\n$\r$\nClick Next to continue."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXE}"
 !define MUI_FINISHPAGE_RUN_TEXT "Start ${APPNAME}"
 !define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\README-W9X.TXT"
@@ -52,6 +63,8 @@ VIAddVersionKey "LegalCopyright" "Mozilla Public License 2.0"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${SRCDIR}\LICENSE.TXT"
 !insertmacro MUI_PAGE_DIRECTORY
+Page custom QuickLaunchPage QuickLaunchPageLeave
+!define MUI_PAGE_CUSTOMFUNCTION_PRE CheckNotRunning
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -75,6 +88,46 @@ FunctionEnd
 !macroend
 !insertmacro UnloadFontFn ""
 !insertmacro UnloadFontFn "un."
+
+;; Quick Launch, as in the Netscape 7 and Mozilla 1.4 installers: the
+;; choice is shown on every install, set as it is now
+Function .onInit
+  StrCpy $QuickLaunchOn ${BST_UNCHECKED}
+  ReadRegStr $0 HKCU "${RUNKEY}" "${RUNVALUE}"
+  ${If} $0 != ""
+    StrCpy $QuickLaunchOn ${BST_CHECKED}
+  ${EndIf}
+FunctionEnd
+
+Function QuickLaunchPage
+  !insertmacro MUI_HEADER_TEXT "Quick Launch" "Make ${APPNAME} start faster."
+  nsDialogs::Create 1018
+  Pop $0
+  ${If} $0 == error
+    Abort
+  ${EndIf}
+  ${NSD_CreateLabel} 0 0 100% 60u "With Quick Launch, ${APPNAME} starts with Windows and stays in memory when you close its windows, so they open much faster. An icon by the clock opens Navigator, Mail && Newsgroups, Composer, the Address Book or IRC Chat.$\r$\n$\r$\nQuick Launch uses some memory all the time. You can turn it on or off later in Preferences, under Advanced, System."
+  Pop $0
+  ${NSD_CreateCheckbox} 0 70u 100% 12u "&Keep ${APPNAME} in memory to improve startup performance"
+  Pop $QuickLaunchBox
+  ${NSD_SetState} $QuickLaunchBox $QuickLaunchOn
+  nsDialogs::Show
+FunctionEnd
+
+Function QuickLaunchPageLeave
+  ${NSD_GetState} $QuickLaunchBox $QuickLaunchOn
+FunctionEnd
+
+;; A running Darkside keeps its files open. With Quick Launch it can be
+;; running with no window, so say where to find it.
+Function CheckNotRunning
+  check:
+    FindWindow $0 "${MSGWINDOW}"
+    ${If} $0 <> 0
+      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "${APPNAME} is running. Close all of its windows first.$\r$\n$\r$\nIf Quick Launch is on, also right-click the ${APPNAME} icon by the clock and choose Exit ${APPNAME}.$\r$\n$\r$\nThen click Retry." IDRETRY check
+      Quit
+    ${EndIf}
+FunctionEnd
 
 Section "Install"
   SetOutPath "$INSTDIR"
@@ -107,7 +160,23 @@ Section "Install"
   WriteRegStr HKLM "${REGKEY}" "URLInfoAbout" "https://github.com/Y-HRed/UXP/tree/darkside"
   WriteRegDWORD HKLM "${REGKEY}" "NoModify" 1
   WriteRegDWORD HKLM "${REGKEY}" "NoRepair" 1
+
+  ; Quick Launch: Darkside reads this value at startup and sets its
+  ; preference to match
+  ${If} $QuickLaunchOn == ${BST_CHECKED}
+    WriteRegStr HKCU "${RUNKEY}" "${RUNVALUE}" '"$INSTDIR\${EXE}" -turbo'
+  ${Else}
+    DeleteRegValue HKCU "${RUNKEY}" "${RUNVALUE}"
+  ${EndIf}
 SectionEnd
+
+Function un.onInit
+  FindWindow $0 "${MSGWINDOW}"
+  ${If} $0 <> 0
+    MessageBox MB_OK|MB_ICONEXCLAMATION "${APPNAME} is running. Close all of its windows, and if Quick Launch is on, right-click the ${APPNAME} icon by the clock and choose Exit ${APPNAME}. Then run the uninstaller again."
+    Abort
+  ${EndIf}
+FunctionEnd
 
 Section "Uninstall"
   ; only remove the folder if it really holds Darkside
@@ -116,5 +185,6 @@ Section "Uninstall"
     RMDir /r "$INSTDIR"
   Delete "$DESKTOP\${APPNAME}.lnk"
   RMDir /r "$SMPROGRAMS\${APPNAME}"
+  DeleteRegValue HKCU "${RUNKEY}" "${RUNVALUE}"
   DeleteRegKey HKLM "${REGKEY}"
 SectionEnd

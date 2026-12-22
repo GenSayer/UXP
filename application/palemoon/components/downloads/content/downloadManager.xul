@@ -116,29 +116,21 @@
         onselect="DownloadManager.updateCommands();"
         ondblclick="DownloadManager.onDoubleClick(event);">
     <treecols>
-      <treecol id="dmName" label="&col.name.label;" primary="true"
-               flex="5" crop="center" persist="width hidden ordinal"/>
+      <treecol id="dmName" width="160" flex="1" label="&col.name.label;" primary="true" crop="center" persist="width hidden ordinal"/>
       <splitter class="tree-splitter"/>
-      <treecol id="dmProgress" label="&col.progress.label;" type="progressmeter"
-               flex="2" persist="width hidden ordinal"/>
+      <treecol id="dmProgress" width="90" label="&col.progress.label;" type="progressmeter" persist="width hidden ordinal"/>
       <splitter class="tree-splitter"/>
-      <treecol id="dmStatus" label="&col.status.label;"
-               flex="1" persist="width hidden ordinal"/>
+      <treecol id="dmStatus" width="70" label="&col.status.label;" persist="width hidden ordinal"/>
       <splitter class="tree-splitter"/>
-      <treecol id="dmTimeRemaining" label="&col.timeRemaining.label;"
-               flex="1" persist="width hidden ordinal"/>
+      <treecol id="dmTimeRemaining" width="95" label="&col.timeRemaining.label;" persist="width hidden ordinal"/>
       <splitter class="tree-splitter"/>
-      <treecol id="dmTransferred" label="&col.transferred.label;"
-               flex="2" persist="width hidden ordinal"/>
+      <treecol id="dmTransferred" width="95" label="&col.transferred.label;" persist="width hidden ordinal"/>
       <splitter class="tree-splitter"/>
-      <treecol id="dmSpeed" label="&col.speed.label;"
-               flex="1" persist="width hidden ordinal"/>
+      <treecol id="dmSpeed" width="70" label="&col.speed.label;" persist="width hidden ordinal"/>
       <splitter class="tree-splitter"/>
-      <treecol id="dmTimeElapsed" label="&col.timeElapsed.label;" hidden="true"
-               flex="1" persist="width hidden ordinal"/>
+      <treecol id="dmTimeElapsed" width="80" label="&col.timeElapsed.label;" hidden="true" persist="width hidden ordinal"/>
       <splitter class="tree-splitter"/>
-      <treecol id="dmSource" label="&col.source.label;" hidden="true"
-               flex="3" crop="center" persist="width hidden ordinal"/>
+      <treecol id="dmSource" width="200" label="&col.source.label;" hidden="true" crop="center" persist="width hidden ordinal"/>
     </treecols>
     <treechildren id="dmTreeChildren"/>
   </tree>

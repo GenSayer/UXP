@@ -4,7 +4,8 @@
 
 /* Darkside: toolbar grippies for windows that are not suite windows
  * (communicator.css gives the suite windows theirs): the Library, the
- * Error Console, View Source, Scratchpad and WebIDE. Applied to those
+ * Download Manager, Manage Bookmarks, History, the Error Console, View
+ * Source, Scratchpad and WebIDE. Applied to those
  * windows by "style" lines in the suite's chrome manifest (jar.mn), so
  * every menu bar and toolbar in Darkside can be folded away the same way. */
 

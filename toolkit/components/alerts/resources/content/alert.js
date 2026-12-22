@@ -178,6 +178,10 @@ function onAlertLoad() {
       ? alertDurationImmediate : ALERT_DURATION_IMMEDIATE_MIN;
   let alertTextBox = document.getElementById("alertTextBox");
   let alertImageBox = document.getElementById("alertImageBox");
+  // Shrink the window to its content first: until then the text box fills
+  // the window's starting height, and copying that to the picture's box
+  // left a band of empty space under the text.
+  sizeToContent();
   alertImageBox.style.minHeight = alertTextBox.scrollHeight + "px";
 
   sizeToContent();

@@ -8,6 +8,9 @@ browser.jar:
 % style chrome://global/content/viewPartialSource.xul chrome://communicator/content/grippyToolbars.css
 % style chrome://devtools/content/scratchpad/scratchpad.xul chrome://communicator/content/grippyToolbars.css
 % style chrome://webide/content/webide.xul chrome://communicator/content/grippyToolbars.css
+% style chrome://browser/content/downloads/downloadManager.xul chrome://communicator/content/grippyToolbars.css
+% style chrome://browser/content/places/bookmarksManager.xul chrome://communicator/content/grippyToolbars.css
+% style chrome://browser/content/places/historyManager.xul chrome://communicator/content/grippyToolbars.css
    content/communicator/about.js
    content/communicator/about.xhtml
    content/communicator/aboutLife.xhtml
