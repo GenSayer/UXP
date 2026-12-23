@@ -40,7 +40,14 @@ Navigator, the browser part of the suite, is laid out like Netscape 7:
   Show/Hide still hides toolbars the usual way.
 - The Personal Toolbar starts with the My Sidebar tab (F9 does the same),
   then Home and the Bookmarks menu, then the bookmarks toolbar folder.
-- My Sidebar has Search, Bookmarks and History panels stacked as tabs.
+- My Sidebar has Search, Bookmarks, History, News, Weather and Stocks
+  panels stacked as tabs; its Tabs menu adds the Address Book or reorders
+  them. News, Weather and Stocks share their settings with the Start Page.
+- The home page is the Darkside Start Page: DuckDuckGo search, buttons for
+  each component, local weather, stock quotes, news headlines and Darkside
+  news. Edit on a box's title bar picks the city, stocks or news source.
+- Tools > Switch Profile opens the Profile Manager and restarts Darkside in
+  the chosen profile.
 - The tab strip sits on top of the page, with New Tab at its left and Close
   Tab at its right.
 - The status bar starts with the component bar and, once a page has

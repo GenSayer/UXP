@@ -631,6 +631,11 @@
                         label="&pageInfoCmd.label;"
                         key="key_viewInfo"
                         command="View:PageInfo"/>
+              <menuseparator id="switchProfileSeparator"/>
+              <menuitem id="menu_switchProfile"
+                        label="&switchProfileCmd.label;"
+                        accesskey="&switchProfileCmd.accesskey;"
+                        oncommand="DarksideComponents.switchProfile();"/>
               </menupopup>
             </menu>
             <menu id="windowMenu" label="&windowMenu.label;" accesskey="&windowMenu.accesskey;">

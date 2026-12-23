@@ -7,16 +7,16 @@ import sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/site"
 SITE = "https://milocomputing.github.io/darkside/"
 REPO = "https://github.com/MiloComputing/UXP"
-VERSION = "35.0.0 test build 20"
-TAG = "darkside-35.0.0-test20"
+VERSION = "35.0.0"
+TAG = "darkside-35.0.0"
 DATE = "December 22, 2026"
 DL = REPO + "/releases/download/" + TAG + "/"
 SETUP = "darkside-35.0.0-setup.exe"
 ZIP = "darkside-35.0.0.zip"
 SETUP_MB = "46.7 MB"
 ZIP_MB = "59.5 MB"
-SHA_SETUP = "12818e0cd69980a1acabfe02a9ba817c8f8d3bb7c1685fa630fd2cb6a85fa235"
-SHA_ZIP = "2c64e1774ba9fe9108795620fd993eb73b2b8380279bbb70d14ec1729e5ac27e"
+SHA_SETUP = "9ea27b0fe4b7cf62ac07bb50dcbd7e6d200ce26da1879b74f699d9b8f08cc636"
+SHA_ZIP = "f85e98816e8765a8eb6a137140161d0bb0edd696c14bcf8ddbadb6964b033713"
 
 NAV = [
     ("index.html", "Home"),
@@ -30,6 +30,12 @@ NAV = [
 ]
 
 NEWS = [
+    ("December 22, 2026", "Darkside 35.0.0 is here",
+     "After twenty test builds, the first full release of Darkside is ready for Windows 98 SE "
+     "and Windows Me. New in this release: a Start Page with search, weather, stocks and news; "
+     "News, Weather and Stocks tabs in My Sidebar; Tools > Switch Profile; an English spelling "
+     "dictionary; Mail & Newsgroups help rewritten for Darkside; and bookmarks for the lighter web.",
+     "releases.html#r35"),
     ("December 22, 2026", "Test build 20: Darkside runs on Windows 98 SE",
      "Earlier builds would not start on Windows 98 Second Edition. Test build 20 "
      "fixes that, and was tested on 98 SE from installation through Quick Launch, "
@@ -70,7 +76,7 @@ def page(name, title, body, sidebar_extra=""):
 <div class="sbox"><h3>Latest Release</h3><div class="in">
 <b>Darkside %(version)s</b><br>
 <span class="small">%(date)s</span><br>
-<a href="releases.html#test20">What's new</a> &middot; <a href="download.html">Download</a>
+<a href="releases.html#r35">What's new</a> &middot; <a href="download.html">Download</a>
 </div></div>
 %(extra)s<div class="sbox"><h3>The Suite</h3><div class="in"><ul>
 <li><a href="features.html#navigator">Navigator</a></li>
@@ -162,9 +168,10 @@ with an engine that can still open the modern web.</p>
 <div class="shot"><img src="shots/navigator-t.png" width="200" height="150" alt=""></div>
 <ul class="plain">
 <li><b>Laid out like Netscape 7:</b> Back and Forward with history menus, separate Reload and Stop, a location bar with a built-in search picker, and grippies that fold any toolbar away.</li>
-<li><b>My Sidebar:</b> Search, Bookmarks, History and Address Book tabs. Add, remove and reorder them with Customize My Sidebar.</li>
+<li><b>My Sidebar:</b> Search, Bookmarks, History, News, Weather, Stocks and Address Book tabs. Add, remove and reorder them with Customize My Sidebar.</li>
 <li><b>Tabs</b> on top of the page, a <b>Download Manager</b> window, and pop-up blocking.</li>
-<li><b>A Start Page with the day at a glance:</b> DuckDuckGo search, local weather, stock quotes and news headlines (from test build 21).</li>
+<li><b>A Start Page with the day at a glance:</b> DuckDuckGo search, local weather, stock quotes and news headlines.</li>
+<li><b>Spell checking</b> as you type, with an English dictionary included.</li>
 <li><b>The padlock and security details</b> in the status bar, and Page Info for every page.</li>
 </ul>
 <div class="clear"></div>
@@ -219,7 +226,7 @@ under Edit &gt; Preferences &gt; Advanced &gt; System.</p>
 
 SHOTS = [
     ("navigator", "Navigator with the bookmarks in My Sidebar"),
-    ("startpage", "The Start Page: search, weather, stocks and news (test build 21)"),
+    ("startpage", "The Start Page: search, weather, stocks and news"),
     ("mail", "Mail &amp; Newsgroups"),
     ("composer", "Composer"),
     ("irc", "IRC Chat"),
@@ -252,9 +259,8 @@ DOWNLOAD = """
 <a href="%(dl)s%(setup)s">Download the installer</a> <span class="meta">(%(setup)s, %(setupmb)s)</span><br>
 <a href="%(dl)s%(zip)s">Download the portable copy</a> <span class="meta">(%(zip)s, %(zipmb)s)</span>
 </div>
-<p>Darkside is still in testing. Test builds are complete enough for daily use, but expect
-rough edges, and keep backups of mail you care about. See the
-<a href="releases.html#test20">release notes</a> for what changed.</p>
+<p>This is the first full release of Darkside. See the
+<a href="releases.html#r35">release notes</a> for what's new.</p>
 
 <h2>Installing</h2>
 <ol>
@@ -262,7 +268,7 @@ rough edges, and keep backups of mail you care about. See the
 <li>Choose a folder (normally <code>C:\\Program Files\\Darkside</code>) and whether to turn on Quick Launch.</li>
 <li>Darkside starts when setup finishes. The first start sets up your profile and takes a while; the splash screen stays up until the Navigator window appears.</li>
 </ol>
-<p>A new test build installs over the previous one and keeps your bookmarks, mail and settings.</p>
+<p>Darkside 35.0.0 installs over any test build and keeps your bookmarks, mail and settings.</p>
 
 <h2>Portable copy</h2>
 <p>The zip holds the same suite, unpacked. Extract it anywhere, including a removable
@@ -284,7 +290,7 @@ drive, and run <code>darkside.exe</code>. Keep <code>unicows.dll</code> next to 
 </table>
 
 <h2>Older builds and source code</h2>
-<p>Every test build is listed in the <a href="releases.html">release notes</a>. The source
+<p>The test builds that led up to 35.0.0 are on <a href="%(repo)s/releases">GitHub</a>. The source
 code is on <a href="%(repo)s/tree/darkside">GitHub</a>.</p>
 """ % {"version": VERSION, "date": DATE, "dl": DL, "setup": SETUP, "zip": ZIP,
        "setupmb": SETUP_MB, "zipmb": ZIP_MB, "shasetup": SHA_SETUP, "shazip": SHA_ZIP,
@@ -292,9 +298,29 @@ code is on <a href="%(repo)s/tree/darkside">GitHub</a>.</p>
 
 RELEASES = """
 <h1>Release Notes</h1>
-<p>What changed in each Darkside test build. Downloads for the current build are on the
-<a href="download.html">download page</a>; earlier builds are on
+<p>What changed in each Darkside release. Downloads for the current release are on the
+<a href="download.html">download page</a>; the test builds are on
 <a href="%(repo)s/releases">GitHub</a>.</p>
+
+<h2><a name="r35">Darkside 35.0.0</a> <span class="small">December 22, 2026</span></h2>
+<p>The first full release of Darkside, after twenty test builds. It runs natively on
+Windows 98 Second Edition and Windows Me, without KernelEx, and installs over any test build.</p>
+<h3>New since test build 20</h3>
+<ul class="plain">
+<li><b>A Start Page</b> with DuckDuckGo search, buttons for every component, local weather, stock quotes, news headlines and Darkside news. Click Edit on a box to choose your city, stocks or news source.</li>
+<li><b>News, Weather and Stocks tabs in My Sidebar</b>, as in Netscape 7. They share their settings with the Start Page.</li>
+<li><b>Tools &gt; Switch Profile</b> in every Darkside window. It also fixes the same item in Mail &amp; Newsgroups and Composer, which did nothing before.</li>
+<li><b>An English (US) spelling dictionary</b>, so spell checking works out of the box and the Spelling preferences list a language.</li>
+<li><b>Mail &amp; Newsgroups help written for Darkside</b>: menu names and steps match the real windows, and the import pages list only what Darkside can import.</li>
+<li><b>New bookmarks</b>: Lighter Web (FrogFind, 68k.news, Invidious, CNN Lite, NPR Text), Search and Reference, and Retro Computing folders.</li>
+<li><b>A Darkside website</b>: the first-run welcome page, Help &gt; Release Notes and the About window now point here instead of the source repository.</li>
+</ul>
+<h3>Darkside at a glance</h3>
+<ul class="plain">
+<li>Navigator, Mail &amp; Newsgroups, Composer, Address Book and IRC Chat in one suite, laid out like Netscape 7 and Mozilla 1.4.</li>
+<li>Modern, Classic and Strata themes; a customizable My Sidebar; a Download Manager; Quick Launch; a splash screen.</li>
+<li>The UXP engine of Pale Moon 35 with TLS 1.3, built for Windows 9x with its own compatibility layer.</li>
+</ul>
 
 <h2><a name="test20">Test build 20</a> <span class="small">December 22, 2026</span></h2>
 <h3>Windows 98 Second Edition</h3>
@@ -326,9 +352,8 @@ RELEASES = """
 
 <h2>Known issues</h2>
 <ul class="plain">
-<li>The Spelling page's language list is empty.</li>
-<li>There is no Tools &gt; Switch Profile; exit Darkside and use the Profile Manager shortcut.</li>
 <li>Heavy sites are slow on hardware of the 9x era.</li>
+<li>The first edition of Windows 98 is untested.</li>
 </ul>
 <p>More on the <a href="support.html#issues">support page</a>.</p>
 """ % {"repo": REPO}
@@ -352,11 +377,12 @@ share a profile with Pale Moon or New Moon.</p>
 <p>Many work. Get them from <a href="https://addons.palemoon.org/">addons.palemoon.org</a>
 or through Tools &gt; Add-ons. Most themes only restyle Navigator.</p>
 <h3>How do I change the weather city or the news on the Start Page?</h3>
-<p>From test build 21, click <b>Edit</b> on the box's title bar. Leave the city empty to have it guessed from
+<p>Click <b>Edit</b> on the box's title bar. Leave the city empty to have it guessed from
 your Internet address. <b>Hide</b> removes a box; <b>Show hidden boxes</b> at the bottom
-brings it back.</p>
+brings it back. The same boxes are available as News, Weather and Stocks tabs in My Sidebar
+(press <b>F9</b>), and they share the same settings.</p>
 <h3>Which sites work best on an old computer?</h3>
-<p>From test build 21, Darkside's bookmarks include a Lighter Web folder: FrogFind, 68k.news, Invidious for
+<p>Darkside's bookmarks include a Lighter Web folder: FrogFind, 68k.news, Invidious for
 YouTube, CNN Lite, NPR Text and others that stay quick on modest hardware.</p>
 
 <h2><a name="sync">Sync</a></h2>
@@ -365,9 +391,6 @@ from Pale Moon and can't be used without a server you run yourself.</p>
 
 <h2><a name="issues">Known problems</a></h2>
 <ul class="plain">
-<li>The Spelling page's language list is empty.</li>
-<li>There is no Tools &gt; Switch Profile; exit Darkside and use the Profile Manager shortcut.</li>
-<li>Mail &amp; Newsgroups help comes from SeaMonkey and may mention things Darkside lacks.</li>
 <li>Heavy sites are slow on 9x-era hardware, and with 128 MB of memory much of the time goes to the swap file.</li>
 <li>On Windows 98 the hang profiler can only sample the main thread.</li>
 </ul>
@@ -459,8 +482,8 @@ weather, stock quotes and news. Click <b>Edit</b> on any box to choose your city
 news source.</p>
 
 <h2>My Sidebar</h2>
-<p>Press <b>F9</b> to open My Sidebar, with Search, Bookmarks and History. Open the
-<b>Tabs</b> menu at its top to add the Address Book tab or rearrange them.</p>
+<p>Press <b>F9</b> to open My Sidebar, with Search, Bookmarks, History, News, Weather and
+Stocks. Open the <b>Tabs</b> menu at its top to add the Address Book tab or rearrange them.</p>
 
 <h2>Set up mail</h2>
 <p>Click the envelope at the bottom left of the window, or press <b>Ctrl+2</b>, to open

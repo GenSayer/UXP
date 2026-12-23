@@ -1717,6 +1717,11 @@
          nc:link="profiles_help.xhtml#managing_profiles"/>
      </rdf:li>
      <rdf:li>
+       <rdf:Description ID="profiles:switching"
+         nc:name="switching profiles"
+         nc:link="profiles_help.xhtml#switching_profiles"/>
+     </rdf:li>
+     <rdf:li>
        <rdf:Description ID="profiles:renaming"
          nc:name="renaming a profile"
          nc:link="profiles_help.xhtml#deleting_or_renaming_a_profile"/>

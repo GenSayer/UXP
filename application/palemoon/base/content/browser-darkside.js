@@ -230,6 +230,7 @@ var DarksideSidebar = {
   // them. darkside.sidebar.panels is the tabs in My Sidebar, in order;
   // darkside.sidebar.hidden is those the Tabs menu has turned off.
   AVAILABLE: ["viewSearchSidebar", "viewBookmarksSidebar", "viewHistorySidebar",
+              "viewNewsSidebar", "viewWeatherSidebar", "viewStocksSidebar",
               "viewAddressBookSidebar"],
   PANELS_PREF: "darkside.sidebar.panels",
   HIDDEN_PREF: "darkside.sidebar.hidden",
@@ -266,8 +267,33 @@ var DarksideSidebar = {
                           broadcaster.getAttribute("label")) : aId;
   },
 
+  // Tabs added in later versions, put into a My Sidebar the user already
+  // customized (otherwise only new profiles would get them).
+  NEW_PANELS: [[2, ["viewNewsSidebar", "viewWeatherSidebar", "viewStocksSidebar"]]],
+  VERSION_PREF: "darkside.sidebar.version",
+
+  _migrate: function() {
+    let version = Services.prefs.getIntPref(this.VERSION_PREF, 1);
+    let latest = this.NEW_PANELS[this.NEW_PANELS.length - 1][0];
+    if (version >= latest) {
+      return;
+    }
+    Services.prefs.setIntPref(this.VERSION_PREF, latest);
+    if (!Services.prefs.prefHasUserValue(this.PANELS_PREF)) {
+      return;
+    }
+    let panels = this.panels;
+    for (let [v, ids] of this.NEW_PANELS) {
+      if (v > version) {
+        panels = panels.concat(ids.filter(id => panels.indexOf(id) < 0));
+      }
+    }
+    Services.prefs.setCharPref(this.PANELS_PREF, panels.join(","));
+  },
+
   init: function() {
     let box = document.getElementById("sidebar-box");
+    this._migrate();
     this._buildHeaders();
     // a tab taken out of My Sidebar in another session doesn't come back
     let current = box.getAttribute("sidebarcommand");
@@ -858,6 +884,22 @@ var DarksideComponents = {
   // "chrome,all" and no parent window, a component window could come up
   // with its menu bar, toolbars and status bar hidden.
   FEATURES: "chrome,extrachrome,menubar,resizable,scrollbars,status,toolbar,dialog=no",
+
+  // Tools > Switch Profile: the suite's profile dialog, which restarts
+  // Darkside in the profile chosen
+  switchProfile: function() {
+    let win = Services.wm.getMostRecentWindow("mozilla:profileSelection");
+    if (win) {
+      win.focus();
+      return;
+    }
+    let params = Cc["@mozilla.org/embedcomp/dialogparam;1"]
+                   .createInstance(Ci.nsIDialogParamBlock);
+    params.SetNumberStrings(1);
+    params.SetString(0, "menu");
+    window.openDialog("chrome://communicator/content/profile/profileSelection.xul",
+                      "", "centerscreen,chrome,titlebar", params);
+  },
 
   openNavigator: function() {
     this._cycleOrOpen("navigator:browser", () => OpenBrowserWindow(), true);

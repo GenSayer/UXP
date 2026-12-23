@@ -391,11 +391,48 @@ function load(name, cfg) {
   return promise;
 }
 
+// Start Pages that are open follow settings changed elsewhere (My Sidebar,
+// another window). One pref observer per page, removed when it unloads.
+var gWatched = new WeakMap();
+
+function watch(doc) {
+  let win = doc.defaultView;
+  if (!win || gWatched.has(doc)) {
+    return;
+  }
+  let timer = null;
+  let observer = {
+    observe: function () {
+      if (timer) {
+        return;
+      }
+      timer = Cc["@mozilla.org/timer;1"].createInstance(Ci.nsITimer);
+      timer.initWithCallback(function () {
+        timer = null;
+        try {
+          if (doc.defaultView && doc.documentURI.toLowerCase() == "about:home") {
+            DarksidePortal.fill(doc);
+          }
+        } catch (e) {}
+      }, 300, Ci.nsITimer.TYPE_ONE_SHOT);
+    }
+  };
+  gWatched.set(doc, observer);
+  Services.prefs.addObserver(PREF, observer, false);
+  win.addEventListener("unload", function () {
+    Services.prefs.removeObserver(PREF, observer);
+    if (timer) {
+      timer.cancel();
+    }
+  }, false);
+}
+
 this.DarksidePortal = {
   FEEDS: FEEDS,
 
   // Fill the portal boxes of an about:home document.
   fill: function (doc) {
+    watch(doc);
     let cfg = config();
     let root = doc.documentElement;
     root.setAttribute("portal-config", JSON.stringify({
@@ -428,6 +465,54 @@ this.DarksidePortal = {
     }
   },
 
+  // Current settings, for the Start Page and the My Sidebar panels.
+  config: function () {
+    let cfg = config();
+    cfg.feeds = Object.keys(FEEDS).map(k => ({ id: k, name: FEEDS[k].name }));
+    return cfg;
+  },
+
+  // Data for one box ("weather", "stocks", "news" or "darkside"): a promise
+  // of the same object the Start Page receives. aFresh skips the cache.
+  get: function (aName, aFresh) {
+    if (aFresh) {
+      delete gCache[aName];
+    }
+    return load(aName, config());
+  },
+
+  // Save settings for a box. aValues: weather {location, units}, stocks
+  // {symbols}, news {feed, customURL}. Returns false if they were refused.
+  save: function (aName, aValues) {
+    switch (aName) {
+      case "weather":
+        setStringPref("weather.location", String(aValues.location || "").trim().slice(0, 100));
+        setStringPref("weather.units", aValues.units == "C" ? "C" : "F");
+        break;
+      case "stocks":
+        setStringPref("stocks.symbols", String(aValues.symbols || "").slice(0, 200));
+        break;
+      case "news": {
+        let feed = aValues.feed;
+        if (feed == "custom") {
+          let url = safeURL(String(aValues.customURL || "").trim());
+          if (!url) {
+            return false;
+          }
+          setStringPref("news.customURL", url);
+        } else if (!FEEDS[feed]) {
+          feed = "npr";
+        }
+        setStringPref("news.feed", feed);
+        break;
+      }
+      default:
+        return false;
+    }
+    delete gCache[aName];
+    return true;
+  },
+
   // A portal button was pressed on about:home. Returns true if handled.
   handleCommand: function (id, doc) {
     let val = elId => {
@@ -444,29 +529,16 @@ this.DarksidePortal = {
     };
     switch (id) {
       case "portalSaveWeather":
-        setStringPref("weather.location", val("portalLocation").slice(0, 100));
-        setStringPref("weather.units", val("portalUnits") == "C" ? "C" : "F");
-        delete gCache.weather;
+        this.save("weather", { location: val("portalLocation"), units: val("portalUnits") });
         break;
       case "portalSaveStocks":
-        setStringPref("stocks.symbols", val("portalSymbols").slice(0, 200));
-        delete gCache.stocks;
+        this.save("stocks", { symbols: val("portalSymbols") });
         break;
-      case "portalSaveNews": {
-        let feed = val("portalFeed");
-        if (feed == "custom") {
-          let url = safeURL(val("portalCustomURL").trim());
-          if (!url) {
-            return true;
-          }
-          setStringPref("news.customURL", url);
-        } else if (!FEEDS[feed]) {
-          feed = "npr";
+      case "portalSaveNews":
+        if (!this.save("news", { feed: val("portalFeed"), customURL: val("portalCustomURL") })) {
+          return true;
         }
-        setStringPref("news.feed", feed);
-        delete gCache.news;
         break;
-      }
       case "portalHideWeather": setHidden("weather", true); break;
       case "portalHideStocks": setHidden("stocks", true); break;
       case "portalHideNews": setHidden("news", true); break;
@@ -476,10 +548,13 @@ this.DarksidePortal = {
         break;
       case "portalRefresh":
         gCache = {};
-        break;
+        this.fill(doc);
+        return true;
       default:
         return false;
     }
+    // Saved settings refill the page through watch(); fill now as well in
+    // case nothing changed, so the edit form still closes.
     this.fill(doc);
     return true;
   },

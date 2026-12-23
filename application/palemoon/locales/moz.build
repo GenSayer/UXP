@@ -4,3 +4,9 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 JAR_MANIFESTS += ['jar.mn']
+# Darkside: ship an English dictionary for the spell checker, as Netscape 7
+# did (Pale Moon leaves dictionaries to add-ons).
+FINAL_TARGET_FILES.dictionaries += [
+    '/extensions/spellcheck/locales/en-US/hunspell/en-US.aff',
+    '/extensions/spellcheck/locales/en-US/hunspell/en-US.dic',
+]

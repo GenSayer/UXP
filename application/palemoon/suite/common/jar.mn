@@ -40,6 +40,8 @@ browser.jar:
    content/communicator/helpSecurityOverlay.xul
    content/communicator/labelsencodings.properties                  (/dom/encoding/labelsencodings.properties)
    content/communicator/nsContextMenu.js
+   content/communicator/profile/profileSelection.js (profile/profileSelection.js)
+   content/communicator/profile/profileSelection.xul (profile/profileSelection.xul)
    content/communicator/openLocation.js
    content/communicator/openLocation.xul
    content/communicator/safeMode.js

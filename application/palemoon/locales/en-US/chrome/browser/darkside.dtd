@@ -150,3 +150,10 @@
 <!ENTITY permDefault.accesskey      "D">
 <!ENTITY managerOK.label            "OK">
 <!ENTITY managerCancel.label        "Cancel">
+<!ENTITY switchProfileCmd.label     "Switch Profile…">
+<!ENTITY switchProfileCmd.accesskey "h">
+<!ENTITY newsPanel.label            "News">
+<!ENTITY weatherPanel.label         "Weather">
+<!ENTITY stocksPanel.label          "Stocks">
+<!ENTITY portalPanel.title          "My Sidebar">
+<!ENTITY portalPanel.autoPlace      "Your area">

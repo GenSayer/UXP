@@ -989,8 +989,12 @@ pref("signon.startup.prompt", false);
 // of in balloons hanging off the address bar.
 pref("darkside.notifications.dialogs", true);
 // My Sidebar: its tabs in order, and those the Tabs menu has turned off
-pref("darkside.sidebar.panels", "viewSearchSidebar,viewBookmarksSidebar,viewHistorySidebar");
+pref("darkside.sidebar.panels", "viewSearchSidebar,viewBookmarksSidebar,viewHistorySidebar,viewNewsSidebar,viewWeatherSidebar,viewStocksSidebar");
 pref("darkside.sidebar.hidden", "");
+
+// Darkside ships the English (US) dictionary; preselect it so the Spelling
+// preferences show it rather than a blank language
+pref("spellchecker.dictionary", "en-US");
 
 // Start Page (about:home) portal boxes: weather, stocks, news, Darkside news.
 // An empty location lets wttr.in place you by your IP address.

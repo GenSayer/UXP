@@ -143,6 +143,21 @@
                  sidebarurl="chrome://messenger/content/addressbook/addressbook-panel.xul"
                  oncommand="toggleSidebar('viewAddressBookSidebar');"/>
 
+    <!-- Darkside: News, Weather and Stocks tabs of My Sidebar, as in
+         Netscape 7; same data and settings as the Start Page -->
+    <broadcaster id="viewNewsSidebar" autoCheck="false" sidebartitle="&newsPanel.label;"
+                 type="checkbox" group="sidebar"
+                 sidebarurl="chrome://browser/content/darkside-portal-panel.xhtml?box=news"
+                 oncommand="toggleSidebar('viewNewsSidebar');"/>
+    <broadcaster id="viewWeatherSidebar" autoCheck="false" sidebartitle="&weatherPanel.label;"
+                 type="checkbox" group="sidebar"
+                 sidebarurl="chrome://browser/content/darkside-portal-panel.xhtml?box=weather"
+                 oncommand="toggleSidebar('viewWeatherSidebar');"/>
+    <broadcaster id="viewStocksSidebar" autoCheck="false" sidebartitle="&stocksPanel.label;"
+                 type="checkbox" group="sidebar"
+                 sidebarurl="chrome://browser/content/darkside-portal-panel.xhtml?box=stocks"
+                 oncommand="toggleSidebar('viewStocksSidebar');"/>
+
     <broadcaster id="viewWebPanelsSidebar" autoCheck="false"
                  type="checkbox" group="sidebar" sidebarurl="chrome://browser/content/web-panels.xul"
                  oncommand="toggleSidebar('viewWebPanelsSidebar');"/>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- My Sidebar's News, Weather and Stocks tabs, as in Netscape 7.
+     Opened as darkside-portal-panel.xhtml?box=news|weather|stocks. -->
+
+<!DOCTYPE html [
+  <!ENTITY % darksideDTD SYSTEM "chrome://browser/locale/darkside.dtd">
+  %darksideDTD;
+  <!ENTITY % aboutHomeDTD SYSTEM "chrome://browser/locale/aboutHome.dtd">
+  %aboutHomeDTD;
+]>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>&portalPanel.title;</title>
+  <link rel="stylesheet" type="text/css" href="chrome://browser/content/darkside-portal-panel.css"/>
+  <script type="application/javascript" src="chrome://browser/content/darkside-portal-panel.js"/>
+</head>
+<body>
+  <div id="toolbar">
+    <a href="#" id="editLink">&portal.edit;</a>
+    <a href="#" id="refreshLink">&portal.refresh;</a>
+  </div>
+
+  <form id="edit" hidden="true" onsubmit="return false;">
+    <div class="edit-weather">
+      <label for="location">&portal.weather.location;</label>
+      <input type="text" id="location" maxlength="100"/>
+      <div class="hint">&portal.weather.locationHint;</div>
+      <label for="units">&portal.weather.units;</label>
+      <select id="units">
+        <option value="F">&portal.weather.fahrenheit;</option>
+        <option value="C">&portal.weather.celsius;</option>
+      </select>
+    </div>
+    <div class="edit-stocks">
+      <label for="symbols">&portal.stocks.symbols;</label>
+      <input type="text" id="symbols" maxlength="200"/>
+      <div class="hint">&portal.stocks.symbolsHint;</div>
+    </div>
+    <div class="edit-news">
+      <label for="feed">&portal.news.feed;</label>
+      <select id="feed"/>
+      <label for="customURL" id="customLabel">&portal.news.customURL;</label>
+      <input type="text" id="customURL" maxlength="300"/>
+    </div>
+    <div class="buttons">
+      <button id="saveButton" type="submit">&portal.save;</button>
+      <a href="#" id="cancelLink">&portal.cancel;</a>
+    </div>
+  </form>
+
+  <div id="content">
+    <div class="status">&portal.loading;</div>
+  </div>
+
+  <div id="strings" hidden="true"
+       data-loading="&portal.loading;" data-failed="&portal.failed;"
+       data-stale="&portal.stale;" data-updated="&portal.updated;"
+       data-feels="&portal.weather.feels;" data-humidity="&portal.weather.humidity;"
+       data-wind="&portal.weather.wind;" data-wsource="&portal.weather.source;"
+       data-notfound="&portal.stocks.notFound;" data-ssource="&portal.stocks.source;"
+       data-custom="&portal.news.custom;" data-auto="&portalPanel.autoPlace;"/>
+</body>
+</html>

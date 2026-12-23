@@ -1,0 +1,188 @@
+/* My Sidebar's News, Weather and Stocks tabs */
+
+html {
+  background: -moz-Field;
+  color: -moz-FieldText;
+}
+
+body {
+  margin: 0;
+  padding: 0 0 6px;
+  font: message-box;
+}
+
+a {
+  color: -moz-nativehyperlinktext;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#toolbar {
+  padding: 2px 6px;
+  text-align: right;
+  border-bottom: 1px solid ThreeDShadow;
+  background: -moz-Dialog;
+  color: -moz-DialogText;
+}
+
+#toolbar a {
+  margin-left: 8px;
+}
+
+#edit {
+  padding: 4px 6px 6px;
+  background: -moz-Dialog;
+  color: -moz-DialogText;
+  border-bottom: 1px solid ThreeDShadow;
+}
+
+#edit label {
+  display: block;
+  margin: 4px 0 2px;
+}
+
+#edit input[type="text"],
+#edit select {
+  width: 96%;
+}
+
+.edit-weather,
+.edit-stocks,
+.edit-news {
+  display: none;
+}
+
+.box-weather .edit-weather,
+.box-stocks .edit-stocks,
+.box-news .edit-news {
+  display: block;
+}
+
+.hint,
+.note,
+.source {
+  margin-top: 3px;
+  font-size: 90%;
+  color: GrayText;
+}
+
+.buttons {
+  margin-top: 6px;
+}
+
+.buttons a {
+  margin-left: 8px;
+}
+
+#content {
+  padding: 4px 6px;
+}
+
+.status {
+  color: GrayText;
+  font-style: italic;
+}
+
+/* news */
+
+.feedName {
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.headlines {
+  margin: 0;
+  padding: 0 0 0 14px;
+}
+
+.headlines li {
+  margin: 4px 0;
+}
+
+/* weather */
+
+.wxPlace {
+  font-weight: bold;
+}
+
+.wxNow {
+  margin: 4px 0;
+}
+
+.wxTemp {
+  font-size: 200%;
+  font-weight: bold;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.wxDesc {
+  vertical-align: middle;
+}
+
+.wxDetail {
+  color: GrayText;
+}
+
+.wxDays {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+}
+
+.wxDays td {
+  padding: 1px 0;
+}
+
+.wxDay {
+  font-weight: bold;
+  border-top: 1px solid ThreeDLightShadow;
+  padding-top: 3px !important;
+}
+
+.wxHiLo {
+  text-align: right;
+  border-top: 1px solid ThreeDLightShadow;
+  padding-top: 3px !important;
+}
+
+.wxDayDesc {
+  color: GrayText;
+}
+
+/* stocks */
+
+.quotes {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.qName {
+  padding-top: 4px;
+}
+
+.qLine,
+.qMissing {
+  padding-bottom: 3px;
+  border-bottom: 1px dotted ThreeDLightShadow;
+}
+
+.qUp {
+  color: #11702a;
+}
+
+.qDown {
+  color: #b01c1c;
+}
+
+.qMissing {
+  color: GrayText;
+  font-style: italic;
+}
