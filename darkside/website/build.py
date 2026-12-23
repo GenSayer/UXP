@@ -218,7 +218,7 @@ under Edit &gt; Preferences &gt; Advanced &gt; System.</p>
 """
 
 SHOTS = [
-    ("navigator", "Navigator with My Sidebar, showing a Wikipedia article"),
+    ("navigator", "Navigator with the bookmarks in My Sidebar"),
     ("startpage", "The Start Page: search, weather, stocks and news (test build 21)"),
     ("mail", "Mail &amp; Newsgroups"),
     ("composer", "Composer"),
