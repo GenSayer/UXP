@@ -86,6 +86,7 @@ this.__defineSetter__("AddonManager", function(val) {
 XPCOMUtils.defineLazyModuleGetter(this, "PluralForm", "resource://gre/modules/PluralForm.jsm");
 
 XPCOMUtils.defineLazyModuleGetter(this, "AboutHomeUtils", "resource:///modules/AboutHomeUtils.jsm");
+XPCOMUtils.defineLazyModuleGetter(this, "DarksidePortal", "resource:///modules/DarksidePortal.jsm");
 
 #ifdef MOZ_SERVICES_SYNC
 XPCOMUtils.defineLazyModuleGetter(this, "Weave", "resource://services-sync/main.js");
@@ -2347,6 +2348,13 @@ function BrowserOnAboutPageLoad(doc) {
     }
     Services.search.init(updateSearchEngine);
 
+    // Weather, stocks and news boxes
+    try {
+      DarksidePortal.fill(doc);
+    } catch (e) {
+      Cu.reportError(e);
+    }
+
     // Listen for the event that's triggered when the user changes search engine.
     // At this point we simply reload about:home to reflect the change.
     Services.obs.addObserver(updateSearchEngine, "browser-search-engine-modified", false);
@@ -2471,6 +2479,22 @@ var BrowserOnClick = {
         aOwnerDoc.getElementById("launcher").removeAttribute("session");
         break;
 
+      case "mail":
+        DarksideComponents.openMail();
+        break;
+
+      case "composer":
+        DarksideComponents.openComposer();
+        break;
+
+      case "addressbook":
+        DarksideComponents.openAddressBook();
+        break;
+
+      case "irc":
+        DarksideComponents.openIRC();
+        break;
+
       case "downloads":
         BrowserDownloadsUI();
         break;
@@ -2493,6 +2517,12 @@ var BrowserOnClick = {
 
       case "settings":
         openPreferences();
+        break;
+
+      default:
+        if (elmId && elmId.startsWith("portal")) {
+          DarksidePortal.handleCommand(elmId, aOwnerDoc);
+        }
         break;
     }
   },

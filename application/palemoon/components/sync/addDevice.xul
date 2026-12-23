@@ -43,7 +43,7 @@
       &pairDevice.dialog.description.label;
       <label class="text-link"
              value="&addDevice.showMeHow.label;"
-             href="https://github.com/Y-HRed/UXP/blob/darkside/darkside/README.md#sync"/>
+             href="https://milocomputing.github.io/darkside/support.html#sync"/>
     </description>
     <separator class="groove-thin"/>
     <description>

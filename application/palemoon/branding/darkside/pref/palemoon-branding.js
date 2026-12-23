@@ -6,14 +6,14 @@
 // ===| Darkside |=============================================================
 // Later entries override the shared Pale Moon defaults included above.
 
-#define DS_HOME https://github.com/Y-HRed/UXP/tree/darkside
+#define DS_HOME https://milocomputing.github.io/darkside/
 
-pref("startup.homepage_welcome_url", "");
+pref("startup.homepage_welcome_url", "@DS_HOME@welcome.html");
 pref("startup.homepage_override_url", "");
 pref("app.vendorURL", "@DS_HOME@");
-pref("app.releaseNotesURL", "https://github.com/Y-HRed/UXP/releases");
-pref("app.support.baseURL", "https://github.com/Y-HRed/UXP/blob/darkside/darkside/README.md#");
-pref("browser.feedback.url", "https://github.com/Y-HRed/UXP/issues");
+pref("app.releaseNotesURL", "@DS_HOME@releases.html");
+pref("app.support.baseURL", "@DS_HOME@support.html#");
+pref("browser.feedback.url", "@DS_HOME@support.html#report");
 
 // Pages Pale Moon sends users to for explanations
 pref("browser.geolocation.warning.infoURL", "https://developer.mozilla.org/docs/Web/API/Geolocation_API");

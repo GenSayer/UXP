@@ -26,6 +26,7 @@ Theme or Tools > Add-ons > Themes. Themes and add-ons for Pale Moon 33 to 35
 from addons.palemoon.org install normally, though most themes only cover
 Navigator. The built-in Strata theme is used in Safe Mode.
 
-Source and notes: https://github.com/Y-HRed/UXP/tree/darkside (darkside/README.md)
-Problems: https://github.com/Y-HRed/UXP/issues
+Website, help and downloads: https://milocomputing.github.io/darkside/
+Problems: https://milocomputing.github.io/darkside/support.html#report
+Source: https://github.com/MiloComputing/UXP/tree/darkside
 If it crashes, C:\w9xcrash.txt has the details.

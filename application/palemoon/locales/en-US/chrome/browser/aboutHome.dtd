@@ -24,3 +24,52 @@
 #ifdef MOZ_SERVICES_SYNC
 <!ENTITY abouthome.syncButton.label      "&syncBrand.shortName.label;">
 #endif
+<!-- Darkside Start Page: suite launcher and portal boxes -->
+<!ENTITY abouthome.tagline "internet suite for Windows 98 and Me">
+<!ENTITY abouthome.searchWeb.label "Search the Web">
+<!ENTITY abouthome.mailButton.label "Mail &amp; Newsgroups">
+<!ENTITY abouthome.composerButton.label "Composer">
+<!ENTITY abouthome.addressBookButton.label "Address Book">
+<!ENTITY abouthome.ircButton.label "IRC Chat">
+<!ENTITY abouthome.restore.label "Restore Previous Session">
+
+<!ENTITY portal.edit "Edit">
+<!ENTITY portal.hide "Hide">
+<!ENTITY portal.save "Save">
+<!ENTITY portal.cancel "Cancel">
+<!ENTITY portal.loading "Loading…">
+<!ENTITY portal.failed "Couldn't load this right now.">
+<!ENTITY portal.stale "Couldn't update; showing earlier figures.">
+<!ENTITY portal.updated "Updated">
+
+<!ENTITY portal.weather.title "Weather">
+<!ENTITY portal.weather.location "City or ZIP code:">
+<!ENTITY portal.weather.locationHint "Leave empty to guess from your Internet address.">
+<!ENTITY portal.weather.units "Temperatures in:">
+<!ENTITY portal.weather.fahrenheit "Fahrenheit">
+<!ENTITY portal.weather.celsius "Celsius">
+<!ENTITY portal.weather.feels "Feels like">
+<!ENTITY portal.weather.humidity "Humidity">
+<!ENTITY portal.weather.wind "Wind">
+<!ENTITY portal.weather.source "Forecast from">
+
+<!ENTITY portal.stocks.title "Stocks">
+<!ENTITY portal.stocks.symbols "Symbols, separated by commas:">
+<!ENTITY portal.stocks.symbolsHint "For example ^DJI, ^GSPC, ^IXIC, AAPL, MSFT">
+<!ENTITY portal.stocks.notFound "not found">
+<!ENTITY portal.stocks.source "Quotes from Yahoo Finance, may be delayed.">
+
+<!ENTITY portal.news.title "News">
+<!ENTITY portal.news.feed "Headlines from:">
+<!ENTITY portal.news.custom "Another feed (RSS or Atom):">
+<!ENTITY portal.news.customURL "Feed address:">
+
+<!ENTITY portal.darkside.title "Darkside News">
+<!ENTITY portal.darkside.more "More on the Darkside website">
+
+<!ENTITY portal.links.title "The Lighter Web">
+<!ENTITY portal.links.intro "Sites that stay quick on older computers:">
+
+<!ENTITY portal.showAll "Show hidden boxes">
+<!ENTITY portal.refresh "Refresh">
+<!ENTITY portal.site "Darkside website">

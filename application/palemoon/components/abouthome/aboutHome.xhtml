@@ -31,32 +31,170 @@
   </head>
 
   <body dir="&locale.dir;">
-    <div class="spacer"/>
-    <div id="topSection">
-      <div id="brandLogo"></div>
+    <div id="masthead">
+      <div id="brand">
+        <div id="brandLogo"/>
+        <div id="brandText">
+          <div id="brandName">&brandShortName;</div>
+          <div id="brandTagline">&abouthome.tagline;</div>
+        </div>
+      </div>
 
       <div id="searchContainer">
         <form name="searchForm" id="searchForm" onsubmit="onSearchSubmit(event)">
-          <div id="searchLogoContainer"><img id="searchEngineLogo"/></div>
-          <input type="text" name="q" value="" id="searchText" maxlength="256"
-                 autofocus="autofocus"/>
-          <input id="searchSubmit" type="submit" value="&abouthome.searchEngineButton.label;"/>
+          <label for="searchText" id="searchLabel">&abouthome.searchWeb.label;</label>
+          <div id="searchRow">
+            <div id="searchLogoContainer"><img id="searchEngineLogo"/></div>
+            <input type="text" name="q" value="" id="searchText" maxlength="256"
+                   autofocus="autofocus"/>
+            <input id="searchSubmit" type="submit" value="&abouthome.searchEngineButton.label;"/>
+          </div>
         </form>
       </div>
     </div>
-    <div class="spacer"/>
 
     <div id="launcher">
-      <button class="launchButton" id="downloads">&abouthome.downloadsButton.label;</button>
-      <button class="launchButton" id="bookmarks">&abouthome.bookmarksButton.label;</button>
-      <button class="launchButton" id="history">&abouthome.historyButton.label;</button>
-      <button class="launchButton" id="addons">&abouthome.addonsButton.label;</button>
-#ifdef MOZ_SERVICES_SYNC
-      <button class="launchButton" id="sync">&abouthome.syncButton.label;</button>
-#endif
-      <button class="launchButton" id="settings">&abouthome.settingsButton.label;</button>
+      <div class="launchGroup">
+        <button class="launchButton" id="mail">&abouthome.mailButton.label;</button>
+        <button class="launchButton" id="composer">&abouthome.composerButton.label;</button>
+        <button class="launchButton" id="addressbook">&abouthome.addressBookButton.label;</button>
+        <button class="launchButton" id="irc">&abouthome.ircButton.label;</button>
+      </div>
+      <div class="launchGroup">
+        <button class="launchButton" id="bookmarks">&abouthome.bookmarksButton.label;</button>
+        <button class="launchButton" id="history">&abouthome.historyButton.label;</button>
+        <button class="launchButton" id="downloads">&abouthome.downloadsButton.label;</button>
+        <button class="launchButton" id="addons">&abouthome.addonsButton.label;</button>
+        <button class="launchButton" id="settings">&abouthome.settingsButton.label;</button>
+      </div>
       <div id="restorePreviousSessionSeparator"/>
-      <button class="launchButton" id="restorePreviousSession">&historyRestoreLastSession.label;</button>
+      <button class="launchButton" id="restorePreviousSession">&abouthome.restore.label;</button>
     </div>
+
+    <div id="portal" hidden="true">
+      <div class="column" id="leftColumn">
+
+        <div class="box" id="box-weather">
+          <div class="boxTitle">
+            <span class="boxName">&portal.weather.title;</span>
+            <span class="boxTools">
+              <a href="#" class="editLink" data-box="weather">&portal.edit;</a>
+              <button class="toolButton" id="portalHideWeather">&portal.hide;</button>
+            </span>
+          </div>
+          <div class="boxEdit" hidden="true">
+            <label for="portalLocation">&portal.weather.location;</label>
+            <input type="text" id="portalLocation" maxlength="100"/>
+            <div class="hint">&portal.weather.locationHint;</div>
+            <label for="portalUnits">&portal.weather.units;</label>
+            <select id="portalUnits">
+              <option value="F">&portal.weather.fahrenheit;</option>
+              <option value="C">&portal.weather.celsius;</option>
+            </select>
+            <div class="editButtons">
+              <button id="portalSaveWeather">&portal.save;</button>
+              <a href="#" class="cancelLink" data-box="weather">&portal.cancel;</a>
+            </div>
+          </div>
+          <div class="boxBody" id="weather">
+            <div class="status">&portal.loading;</div>
+          </div>
+        </div>
+
+        <div class="box" id="box-stocks">
+          <div class="boxTitle">
+            <span class="boxName">&portal.stocks.title;</span>
+            <span class="boxTools">
+              <a href="#" class="editLink" data-box="stocks">&portal.edit;</a>
+              <button class="toolButton" id="portalHideStocks">&portal.hide;</button>
+            </span>
+          </div>
+          <div class="boxEdit" hidden="true">
+            <label for="portalSymbols">&portal.stocks.symbols;</label>
+            <input type="text" id="portalSymbols" maxlength="200"/>
+            <div class="hint">&portal.stocks.symbolsHint;</div>
+            <div class="editButtons">
+              <button id="portalSaveStocks">&portal.save;</button>
+              <a href="#" class="cancelLink" data-box="stocks">&portal.cancel;</a>
+            </div>
+          </div>
+          <div class="boxBody" id="stocks">
+            <div class="status">&portal.loading;</div>
+          </div>
+        </div>
+
+        <div class="box" id="box-darkside">
+          <div class="boxTitle">
+            <span class="boxName">&portal.darkside.title;</span>
+            <span class="boxTools">
+              <button class="toolButton" id="portalHideDarkside">&portal.hide;</button>
+            </span>
+          </div>
+          <div class="boxBody" id="darkside">
+            <div class="status">&portal.loading;</div>
+          </div>
+          <div class="boxFoot">
+            <a href="https://milocomputing.github.io/darkside/">&portal.darkside.more;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="column" id="rightColumn">
+        <div class="box" id="box-news">
+          <div class="boxTitle">
+            <span class="boxName" id="newsName">&portal.news.title;</span>
+            <span class="boxTools">
+              <a href="#" class="editLink" data-box="news">&portal.edit;</a>
+              <button class="toolButton" id="portalHideNews">&portal.hide;</button>
+            </span>
+          </div>
+          <div class="boxEdit" hidden="true">
+            <label for="portalFeed">&portal.news.feed;</label>
+            <select id="portalFeed"/>
+            <label for="portalCustomURL">&portal.news.customURL;</label>
+            <input type="text" id="portalCustomURL" maxlength="300"/>
+            <div class="editButtons">
+              <button id="portalSaveNews">&portal.save;</button>
+              <a href="#" class="cancelLink" data-box="news">&portal.cancel;</a>
+            </div>
+          </div>
+          <div class="boxBody" id="news">
+            <div class="status">&portal.loading;</div>
+          </div>
+        </div>
+
+        <div class="box" id="box-links">
+          <div class="boxTitle">
+            <span class="boxName">&portal.links.title;</span>
+          </div>
+          <div class="boxBody">
+            <div class="intro">&portal.links.intro;</div>
+            <ul class="links">
+              <li><a href="http://frogfind.com/">FrogFind</a> search and read any site as a simple page</li>
+              <li><a href="https://invidious.tiekoetter.com/">Invidious</a> YouTube without the weight</li>
+              <li><a href="http://68k.news/">68k.news</a> headlines in plain HTML</li>
+              <li><a href="https://text.npr.org/">NPR Text</a> and <a href="https://lite.cnn.com/">CNN Lite</a></li>
+              <li><a href="https://wiby.me/">Wiby</a> a search engine for the classic web</li>
+              <li><a href="https://lite.duckduckgo.com/lite/">DuckDuckGo Lite</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer">
+      <button class="toolButton" id="portalShowAll" hidden="true">&portal.showAll;</button>
+      <button class="toolButton" id="portalRefresh">&portal.refresh;</button>
+      <a href="https://milocomputing.github.io/darkside/">&portal.site;</a>
+    </div>
+
+    <!-- localized strings for aboutHome.js -->
+    <div id="strings" hidden="true"
+         data-loading="&portal.loading;" data-failed="&portal.failed;"
+         data-stale="&portal.stale;" data-updated="&portal.updated;"
+         data-feels="&portal.weather.feels;" data-humidity="&portal.weather.humidity;"
+         data-wind="&portal.weather.wind;" data-wsource="&portal.weather.source;"
+         data-notfound="&portal.stocks.notFound;" data-ssource="&portal.stocks.source;"
+         data-custom="&portal.news.custom;" data-newstitle="&portal.news.title;"/>
   </body>
 </html>

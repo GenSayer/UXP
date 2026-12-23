@@ -991,6 +991,17 @@ pref("darkside.notifications.dialogs", true);
 // My Sidebar: its tabs in order, and those the Tabs menu has turned off
 pref("darkside.sidebar.panels", "viewSearchSidebar,viewBookmarksSidebar,viewHistorySidebar");
 pref("darkside.sidebar.hidden", "");
+
+// Start Page (about:home) portal boxes: weather, stocks, news, Darkside news.
+// An empty location lets wttr.in place you by your IP address.
+pref("darkside.portal.enabled", true);
+pref("darkside.portal.weather.location", "");
+pref("darkside.portal.weather.units", "F");
+pref("darkside.portal.stocks.symbols", "^DJI,^GSPC,^IXIC");
+pref("darkside.portal.news.feed", "npr");
+pref("darkside.portal.news.customURL", "");
+pref("darkside.portal.darksideNewsURL", "https://milocomputing.github.io/darkside/news.rss");
+pref("darkside.portal.hidden", "");
 pref("signon.useDialogs", true);
 
 // Whether to use a panel that looks like an OS X sheet for customization

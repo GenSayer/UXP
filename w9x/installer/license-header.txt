@@ -16,7 +16,8 @@ under the Mozilla Public License 2.0 (below). Other parts:
   LGPL 2.1).
 - Parts of the w9xcompat layer are adapted from KernelEx (GPL v2 or later).
 
-Source for all of it: https://github.com/Y-HRed/UXP/tree/darkside
+Website: https://milocomputing.github.io/darkside/
+Source for all of it: https://github.com/MiloComputing/UXP/tree/darkside
 
 unicows.dll is the Microsoft Layer for Unicode on Windows 95/98/Me, included
 as a redistributable runtime component.

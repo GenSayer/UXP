@@ -159,7 +159,7 @@ Section "Install"
   WriteRegStr HKLM "${REGKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKLM "${REGKEY}" "UninstallString" '"$INSTDIR\uninstall.exe"'
   WriteRegStr HKLM "${REGKEY}" "Publisher" "The Darkside project"
-  WriteRegStr HKLM "${REGKEY}" "URLInfoAbout" "https://github.com/Y-HRed/UXP/tree/darkside"
+  WriteRegStr HKLM "${REGKEY}" "URLInfoAbout" "https://milocomputing.github.io/darkside/"
   WriteRegDWORD HKLM "${REGKEY}" "NoModify" 1
   WriteRegDWORD HKLM "${REGKEY}" "NoRepair" 1
 

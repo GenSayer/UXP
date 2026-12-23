@@ -10,7 +10,7 @@ Pale Moon forum; open an issue here instead.
 
 ## Download and install
 
-Builds are on the [releases page](https://github.com/Y-HRed/UXP/releases).
+Builds, screenshots and help are on the [Darkside website](https://milocomputing.github.io/darkside/); downloads are on its [download page](https://milocomputing.github.io/darkside/download.html).
 
 - `darkside-<version>-setup.exe` installs into `C:\Program Files\Darkside`
   and adds Start menu and desktop shortcuts.

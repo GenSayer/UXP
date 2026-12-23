@@ -4,346 +4,425 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 %endif
 
+/* Darkside Start Page: masthead with search, suite launcher, portal boxes.
+   Sized to work from 640x480 up. */
+
 html {
-  font: message-box;
-  font-size: 100%;
-  background-color: #eee;
+  background-color: #dde2ec;
   color: #000;
-  height: 100%;
 }
 
 body {
   margin: 0;
-  display: -moz-box;
-  -moz-box-orient: vertical;
-  width: 100%;
-  height: 100%;
+  font: 12px Tahoma, Verdana, "MS Sans Serif", sans-serif;
 }
 
 input,
-button {
-  font-size: inherit;
-  font-family: inherit;
+button,
+select {
+  font: inherit;
 }
 
 a {
-  color: -moz-nativehyperlinktext;
+  color: #1f3f8f;
   text-decoration: none;
 }
 
-.spacer {
-  -moz-box-flex: 1;
+a:hover {
+  text-decoration: underline;
 }
 
-#topSection {
-  text-align: center;
+[hidden] {
+  display: none !important;
+}
+
+/* MASTHEAD */
+
+#masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px 12px;
+  color: #fff;
+  background: url("chrome://branding/content/about-logo.png") no-repeat right -36px center / 150px auto,
+              linear-gradient(to bottom, #141d44, #070b1d);
+  border-bottom: 1px solid #050814;
+}
+
+#brand {
+  display: flex;
+  align-items: center;
+  margin: 2px 24px 2px 0;
 }
 
 #brandLogo {
-  height: 192px;
-  width: 192px;
-  margin: 22px auto 31px;
-  background-image: url("chrome://branding/content/about-logo.png");
-  background-size: 192px auto;
-  background-position: center center;
-  background-repeat: no-repeat;
+  width: 48px;
+  height: 48px;
+  margin-inline-end: 10px;
+  background: url("chrome://branding/content/icon48.png") no-repeat center;
+}
+
+#brandName {
+  font: bold 26px "Century Gothic", "Avant Garde", Tahoma, sans-serif;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+#brandTagline {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #c9cfe6;
 }
 
 /* SEARCH */
+
 #searchContainer {
-  display: -moz-box;
-  position: relative;
-  -moz-box-pack: center;
-  margin: 10px 0 15px;
+  flex: 1 1 300px;
+  max-width: 520px;
+  margin: 6px 0 2px;
 }
 
-#searchForm {
-  width: 470px;
-  display: -moz-box;
-  position: relative;
-  height: 36px; /* 32 px logo + 2*1px pad + 2*1px border */
-  -moz-box-flex: 1;
-  max-width: 600px;
+#searchLabel {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: bold;
+  font-size: 11px;
+  color: #e8e2c8;
+}
+
+#searchRow {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border: 1px solid #050814;
+  box-shadow: 0 0 0 1px #3a4a80;
+}
+
+#searchLogoContainer {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
 }
 
 #searchEngineLogo {
-  border: 1px transparent;
-  padding: 4px;
-  margin: 0;
-  width: 28px;
-  height: 28px;
-  position: absolute;
+  width: 20px;
+  height: 20px;
 }
 
 #searchText {
-  -moz-box-flex: 1;
-  padding-top: 6px;
-  padding-bottom: 6px;
-  padding-inline-start: 38px; /* room for logo */
-  padding-inline-end: 8px;
-  background: rgba(255, 255, 255, 0.9) padding-box;
-  border: 1px solid;
-  border-color: rgba(37, 46, 65, 0.15) rgba(37, 46, 65, 0.17) rgba(37, 46, 65, 0.2);
-  box-shadow: 0 1px 0 rgba(37, 46, 65, 0.02) inset,
-              0 0 2px rgba(37, 46, 65, 0.1) inset,
-              0 1px 0 rgba(255, 255, 255, 0.2);
-  border-radius: 2.5px 0 0 2.5px;
-}
-
-#searchText:-moz-dir(rtl) {
-  border-radius: 0 2.5px 2.5px 0;
-}
-
-#searchText:focus,
-#searchText[autofocus] {
-  border-color: rgba(92, 133, 214, 0.6) rgba(78, 114, 188, 0.6) rgba(41, 82, 163, 0.6);
+  flex: 1;
+  min-width: 60px;
+  padding: 4px 4px;
+  border: 0;
+  background: transparent;
 }
 
 #searchText::placeholder {
   font-style: italic;
-  opacity: 0.3;
-}  
+  color: #8a8f9c;
+}
 
 #searchSubmit {
-  margin-inline-start: -1px;
-  background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1)) padding-box;
-  padding: 0 9px;
-  border: 1px solid;
-  border-color: rgba(37, 46, 65, 0.2) rgba(37, 46, 65, 0.2) rgba(37, 46, 65, 0.2);
-  border-inline-start: 1px solid transparent;
-  border-radius: 0 2.5px 2.5px 0;
-  box-shadow: 0 0 2px rgba(255, 255, 255, 0.5) inset,
-              0 1px 0 rgba(255, 255, 255, 0.2);
+  padding: 0 14px;
+  border: 0;
+  border-left: 1px solid #8b93ad;
+  color: #fff;
+  font-weight: bold;
+  background: linear-gradient(#4a5d9c, #26356b);
   cursor: pointer;
-  transition-property: background-color, border-color, box-shadow;
-  transition-duration: 150ms;
 }
 
-#searchSubmit:-moz-dir(rtl) {
-  border-radius: 2.5px 0 0 2.5px;
-}
-
-#searchText:focus + #searchSubmit,
-#searchText + #searchSubmit:hover,
-#searchText[autofocus] + #searchSubmit {
-  border-color: #8da1c8 #768bb5 #6579a2;
-  color: white;
-}
-
-#searchText:focus + #searchSubmit,
-#searchText[autofocus] + #searchSubmit {
-  background-image: linear-gradient(#85a8e0, #3d75cf);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset,
-              0 0 0 1px rgba(255, 255, 255, 0.1) inset,
-              0 1px 0 rgba(23, 46, 67, 0.03);
-}
-
-#searchText + #searchSubmit:hover {
-  background-image: linear-gradient(#85a8e0, #3d75cf);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset,
-              0 0 0 1px rgba(255, 255, 255, 0.1) inset,
-              0 1px 0 rgba(23, 42, 79, 0.03),
-              0 0 4px rgba(0, 34, 102, 0.2);}
-
-#searchText + #searchSubmit:hover:active {
-  box-shadow: 0 1px 1px rgba(3, 11, 27, 0.1) inset,
-              0 0 1px rgba(3, 11, 27, 0.2) inset;
-  transition-duration: 0ms;
+#searchSubmit:hover {
+  background: linear-gradient(#5a6fb2, #2e3f7d);
 }
 
 /* LAUNCHER */
+
 #launcher {
-  display: -moz-box;
-  -moz-box-align: center;
-  -moz-box-pack: center;
-  width: 100%;
-  background-color: rgba(0, 0, 0, 0.03);
-  border-top: 1px solid rgba(0, 0, 0, 0.03);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) inset,
-              0 -1px 0 rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 3px 10px;
+  background: linear-gradient(#f4f5f9, #c9cfdd);
+  border-bottom: 1px solid #8f98b0;
 }
 
-#launcher:not([session]),
-body[narrow] #launcher[session] {
-  display: block; /* display separator and restore button on separate lines */
-  text-align: center;
-  white-space: nowrap; /* prevent navigational buttons from wrapping */
+.launchGroup {
+  display: flex;
+  flex-wrap: wrap;
+  padding-inline-end: 8px;
+  margin-inline-end: 8px;
+  border-inline-end: 1px solid #a3abc0;
 }
 
-.launchButton {
-  display: -moz-box;
-  -moz-box-orient: vertical;
-  margin: 16px 1px;
-  padding: 14px 6px;
-  min-width: 88px;
-  max-width: 176px;
-  max-height: 85px;
-  vertical-align: top;
-  white-space: normal;
-  background: transparent padding-box;
+.launchGroup:last-of-type {
+  border-inline-end: 0;
+}
+
+.launchButton,
+.toolButton {
+  margin: 1px 0;
+  padding: 2px 7px;
   border: 1px solid transparent;
-  border-radius: 2.5px;
-  color: #525c66;
-  font-size: 75%;
+  background: transparent;
+  color: #1a2a5e;
   cursor: pointer;
-  transition-property: background-color, border-color, box-shadow;
-  transition-duration: 150ms;
-}
-
-body[narrow] #launcher[session] > .launchButton {
-  margin: 4px 1px;
 }
 
 .launchButton:hover {
-  background-color: hsla(211,79%,6%,.03);
-  border-color: hsla(210,54%,20%,.15) hsla(210,54%,20%,.17) hsla(210,54%,20%,.2);
+  border-color: #fff #7d86a0 #7d86a0 #fff;
+  background: #eef0f6;
 }
 
 .launchButton:hover:active {
-  background-image: linear-gradient(hsla(211,79%,6%,.02), hsla(211,79%,6%,.05));
-  border-color: hsla(210,54%,20%,.2) hsla(210,54%,20%,.23) hsla(210,54%,20%,.25);
-  box-shadow: 0 1px 1px hsla(211,79%,6%,.05) inset,
-              0 0 1px hsla(211,79%,6%,.1) inset;
-  transition-duration: 0ms;
+  border-color: #7d86a0 #fff #fff #7d86a0;
 }
 
-.launchButton[hidden],
 #launcher:not([session]) > #restorePreviousSessionSeparator,
 #launcher:not([session]) > #restorePreviousSession {
   display: none;
 }
 
-#restorePreviousSessionSeparator {
-  width: 3px;
-  height: 116px;
-  margin: 0 10px;
-  background-image: linear-gradient(hsla(0,0%,100%,0), hsla(0,0%,100%,.35), hsla(0,0%,100%,0)),
-                    linear-gradient(hsla(211,79%,6%,0), hsla(211,79%,6%,.2), hsla(211,79%,6%,0)),
-                    linear-gradient(hsla(0,0%,100%,0), hsla(0,0%,100%,.35), hsla(0,0%,100%,0));
-  background-position: left top, center, right bottom;
-  background-size: 1px auto;
-  background-repeat: no-repeat;
-}
-
-body[narrow] #restorePreviousSessionSeparator {
-  margin: 0 auto;
-  width: 512px;
-  height: 3px;
-  background-image: linear-gradient(to right, hsla(0,0%,100%,0), hsla(0,0%,100%,.35), hsla(0,0%,100%,0)),
-                    linear-gradient(to right, hsla(211,79%,6%,0), hsla(211,79%,6%,.2), hsla(211,79%,6%,0)),
-                    linear-gradient(to right, hsla(0,0%,100%,0), hsla(0,0%,100%,.35), hsla(0,0%,100%,0));
-  background-size: auto 1px;
-}
-
 #restorePreviousSession {
-  max-width: none;
-  font-size: 90%;
+  font-weight: bold;
 }
 
-body[narrow] #restorePreviousSession {
-  font-size: 80%;
+/* PORTAL */
+
+#portal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding: 8px 6px 0;
 }
 
-.launchButton::before {
+.column {
+  flex: 1 1 290px;
+  min-width: 0;
+  margin: 0 5px;
+}
+
+#leftColumn {
+  flex-grow: 2;
+}
+
+#rightColumn {
+  flex-grow: 3;
+}
+
+.box {
+  margin-bottom: 10px;
+  background: #fff;
+  border: 1px solid #7f89a6;
+}
+
+.boxTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 2px 7px;
+  color: #fff;
+  background: linear-gradient(#34477f, #1b2754);
+  border-bottom: 1px solid #0d1430;
+}
+
+.boxName {
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boxTools {
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.boxTools a,
+.boxTools .toolButton {
+  margin-inline-start: 6px;
+  padding: 0;
+  color: #c9d3f2;
+}
+
+.boxTools .toolButton:hover,
+.boxTools a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.boxEdit {
+  padding: 6px 8px;
+  background: #eef0f6;
+  border-bottom: 1px solid #c3c9d8;
+}
+
+.boxEdit label {
   display: block;
-  width: 32px;
-  height: 32px;
-  margin: 0 auto 6px;
-  line-height: 0; /* remove extra vertical space due to non-zero font-size */
+  margin: 4px 0 2px;
 }
 
-#downloads::before {
-  content: url("chrome://browser/content/abouthome/downloads.png");
+.boxEdit input[type="text"] {
+  width: 96%;
 }
 
-#bookmarks::before {
-  content: url("chrome://browser/content/abouthome/bookmarks.png");
+.hint,
+.source,
+.note {
+  margin-top: 3px;
+  font-size: 10px;
+  color: #6a7186;
 }
 
-#history::before {
-  content: url("chrome://browser/content/abouthome/history.png");
+.editButtons {
+  margin-top: 6px;
 }
 
-#addons::before {
-  content: url("chrome://browser/content/abouthome/addons.png");
+.editButtons a {
+  margin-inline-start: 8px;
 }
 
-%ifdef MOZ_SERVICES_SYNC
-#sync::before {
-  content: url("chrome://browser/content/abouthome/sync.png");
-}
-%endif
-
-#settings::before {
-  content: url("chrome://browser/content/abouthome/settings.png");
+.boxBody {
+  padding: 6px 8px;
 }
 
-#restorePreviousSession::before {
-  content: url("chrome://browser/content/abouthome/restore-large.png");
-  height: 48px;
-  width: 48px;
-  display: inline-block; /* display on same line as text label */
-  vertical-align: middle;
-  margin-bottom: 0;
-  margin-inline-end: 8px;
+.boxFoot {
+  padding: 3px 8px 5px;
+  font-size: 11px;
+  border-top: 1px solid #e1e4ec;
 }
 
-#restorePreviousSession:-moz-dir(rtl)::before {
-  transform: scaleX(-1);
+.status {
+  color: #6a7186;
+  font-style: italic;
 }
 
-body[narrow] #restorePreviousSession::before {
-  content: url("chrome://browser/content/abouthome/restore.png");
-  height: 32px;
-  width: 32px;
+/* weather */
+
+.wxNow {
+  display: flex;
+  align-items: center;
 }
 
-/* [HiDPI]
- * At resolutions above 1dppx, prefer downscaling the 2x Retina graphics
- * rather than upscaling the original-size ones (bug 818940).
- */
-@media not all and (max-resolution: 1dppx) {
-  #brandLogo {
-    background-image: url("chrome://branding/content/about-logo@2x.png");
-  }
-
-  .launchButton::before {
-    transform: scale(.5);
-    transform-origin: 0 0;
-  }
-
-  #downloads::before {
-    content: url("chrome://browser/content/abouthome/downloads@2x.png");
-  }
-
-  #bookmarks::before {
-    content: url("chrome://browser/content/abouthome/bookmarks@2x.png");
-  }
-
-  #history::before {
-    content: url("chrome://browser/content/abouthome/history@2x.png");
-  }
-
-  #addons::before {
-    content: url("chrome://browser/content/abouthome/addons@2x.png");
-  }
-
-%ifdef MOZ_SERVICES_SYNC
-  #sync::before {
-    content: url("chrome://browser/content/abouthome/sync@2x.png");
-  }
-%endif
-
-  #settings::before {
-    content: url("chrome://browser/content/abouthome/settings@2x.png");
-  }
-
-  #restorePreviousSession::before {
-    content: url("chrome://browser/content/abouthome/restore-large@2x.png");
-  }
-
-  body[narrow] #restorePreviousSession::before {
-    content: url("chrome://browser/content/abouthome/restore@2x.png");
-  }
+.wxTemp {
+  font: bold 28px Tahoma, Verdana, sans-serif;
+  color: #1b2754;
+  margin-inline-end: 10px;
 }
 
+.wxDesc {
+  font-weight: bold;
+}
+
+.wxPlace {
+  color: #4a5168;
+}
+
+.wxDetail {
+  margin: 4px 0 6px;
+  color: #4a5168;
+  font-size: 11px;
+}
+
+.wxDays {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.wxDays td {
+  padding: 3px 2px;
+  text-align: center;
+  vertical-align: top;
+  background: #f0f2f8;
+  border: 1px solid #fff;
+}
+
+.wxDay {
+  font-weight: bold;
+}
+
+.wxDayDesc {
+  font-size: 10px;
+  color: #4a5168;
+}
+
+/* stocks */
+
+.quotes {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.quotes td {
+  padding: 2px 0;
+  border-bottom: 1px dotted #c3c9d8;
+}
+
+.qPrice,
+.qUp,
+.qDown,
+.qMissing {
+  text-align: right;
+  padding-inline-start: 8px !important;
+  white-space: nowrap;
+}
+
+.qUp {
+  color: #11702a;
+}
+
+.qDown {
+  color: #b01c1c;
+}
+
+.qMissing {
+  color: #6a7186;
+  font-style: italic;
+}
+
+/* headlines */
+
+.headlines,
+.links {
+  margin: 0;
+  padding-inline-start: 16px;
+}
+
+.headlines li,
+.links li {
+  margin: 3px 0;
+}
+
+.intro {
+  margin-bottom: 4px;
+  color: #4a5168;
+}
+
+.links li a {
+  font-weight: bold;
+}
+
+/* FOOTER */
+
+#footer {
+  padding: 2px 16px 12px;
+  text-align: center;
+  font-size: 11px;
+  color: #4a5168;
+}
+
+#footer .toolButton {
+  color: #1f3f8f;
+  padding: 0;
+  margin: 0 8px;
+}
+
+#footer .toolButton:hover {
+  text-decoration: underline;
+}
+
+#footer a {
+  margin: 0 8px;
+}
