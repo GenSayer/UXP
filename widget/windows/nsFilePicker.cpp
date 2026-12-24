@@ -702,6 +702,12 @@ nsFilePicker::ShowXPFilePicker(const nsString& aInitialDir)
 {
   OPENFILENAMEW ofn = {0};
   ofn.lStructSize = sizeof(ofn);
+  // Darkside: NT 4 refuses the size with the fields Windows 2000 added
+  // (CDERR_STRUCTSIZE), and no dialog appears.
+  DWORD version = ::GetVersion();
+  if (!(version & 0x80000000) && LOBYTE(version) < 5) {
+    ofn.lStructSize = OPENFILENAME_SIZE_VERSION_400W;
+  }
   nsString filterBuffer = mFilterList;
                                 
   auto fileBuffer = MakeUnique<wchar_t[]>(FILE_BUFFER_SIZE);
