@@ -1,4 +1,4 @@
-; Installer for Darkside, the Windows 9x internet suite.
+; Installer for Darkside, the internet suite for Windows 9x and NT 4.0.
 ; ANSI NSIS (Unicode installers don't run on Windows 9x).
 ;   makensis -DSRCDIR=<packaged darkside dir> -DVERSION=<x.y.z> -DOUTFILE=<exe> darkside-w9x.nsi
 
@@ -30,6 +30,7 @@ RequestExecutionLevel admin
 !include "MUI2.nsh"
 !include "nsDialogs.nsh"
 !include "LogicLib.nsh"
+!include "WinVer.nsh"
 
 Var QuickLaunchBox
 Var QuickLaunchOn
@@ -54,7 +55,7 @@ VIAddVersionKey "LegalCopyright" "Mozilla Public License 2.0"
 !define MUI_HEADERIMAGE_RIGHT
 !define MUI_HEADERIMAGE_BITMAP "${SRCDIR}\setup-header.bmp"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TEXT "This will install ${APPNAME} ${VERSION}, an internet suite for Windows 98 and Windows Me: a web browser, mail and newsgroups, a web page editor, an address book and IRC chat.$\r$\n$\r$\nClick Next to continue."
+!define MUI_WELCOMEPAGE_TEXT "This will install ${APPNAME} ${VERSION}, an internet suite for Windows 98, Windows Me and Windows NT 4.0: a web browser, mail and newsgroups, a web page editor, an address book and IRC chat.$\r$\n$\r$\nClick Next to continue."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXE}"
 !define MUI_FINISHPAGE_RUN_TEXT "Start ${APPNAME}"
 !define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\README-W9X.TXT"
@@ -92,6 +93,23 @@ FunctionEnd
 ;; Quick Launch, as in the Netscape 7 and Mozilla 1.4 installers: the
 ;; choice is shown on every install, set as it is now
 Function .onInit
+  ; NT: the program folder, HKEY_LOCAL_MACHINE and the shortcuts for all users
+  ; need rights. Without them setup would seem to work and leave no way to
+  ; uninstall. On 9x everyone counts as an administrator.
+  UserInfo::GetAccountType
+  Pop $0
+  ${If} $0 != "Admin"
+  ${AndIf} $0 != "Power"
+    MessageBox MB_OK|MB_ICONSTOP "To install ${APPNAME}, log on as an administrator.$\r$\n$\r$\nWithout an administrator you can use the zip instead: unzip it into a folder of your own and run ${EXE}." /SD IDOK
+    SetErrorLevel 5
+    Quit
+  ${EndIf}
+  ${If} ${IsWinNT4}
+  ${AndIf} ${AtMostServicePack} 5
+    MessageBox MB_YESNO|MB_ICONEXCLAMATION "${APPNAME} was made for Windows NT 4.0 with Service Pack 6a, and this computer has an older one. It may not start.$\r$\n$\r$\nInstall anyway?" /SD IDYES IDYES +2
+    Quit
+  ${EndIf}
+
   StrCpy $QuickLaunchOn ${BST_UNCHECKED}
   ReadRegStr $0 HKCU "${RUNKEY}" "${RUNVALUE}"
   ${If} $0 != ""
@@ -142,6 +160,11 @@ Section "Install"
 
   WriteUninstaller "$INSTDIR\uninstall.exe"
 
+  ; shortcuts for all users on NT (no difference on 9x). Setup used to make
+  ; them only for whoever installed: remove those first.
+  Delete "$DESKTOP\${APPNAME}.lnk"
+  RMDir /r "$SMPROGRAMS\${APPNAME}"
+  SetShellVarContext all
   CreateDirectory "$SMPROGRAMS\${APPNAME}"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME}.lnk" "$INSTDIR\${EXE}"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME} Mail & Newsgroups.lnk" "$INSTDIR\${EXE}" "-mail"
@@ -172,10 +195,71 @@ Section "Install"
   ${EndIf}
 SectionEnd
 
+; Setting Darkside as the default browser before Windows 2000 writes these for
+; all users (nsWindowsShellService.cpp). Undo what still points here, or web
+; links would start a program that is gone. Internet Explorer gets them.
+!macro RestoreProtocol PROTO
+  ReadRegStr $0 HKCR "${PROTO}\shell\open\command" ""
+  StrLen $1 '"$INSTDIR\${EXE}"'
+  StrCpy $0 $0 $1
+  ${If} $0 == '"$INSTDIR\${EXE}"'
+    ${If} $R2 != ""
+      WriteRegStr HKCR "${PROTO}\shell\open\command" "" '"$R2" "%1"'
+      WriteRegStr HKCR "${PROTO}\DefaultIcon" "" "$R2,0"
+    ${Else}
+      DeleteRegKey HKCR "${PROTO}\shell"
+      DeleteRegKey HKCR "${PROTO}\DefaultIcon"
+    ${EndIf}
+  ${EndIf}
+!macroend
+!macro RestoreExt EXT
+  ReadRegStr $0 HKCR "${EXT}" ""
+  ${If} $0 == "DarksideHTML"
+    ReadRegStr $1 HKCR "htmlfile\shell\open\command" ""
+    ${If} $1 != ""
+      WriteRegStr HKCR "${EXT}" "" "htmlfile"
+    ${Else}
+      DeleteRegValue HKCR "${EXT}" ""
+    ${EndIf}
+  ${EndIf}
+!macroend
+
+Function un.RestoreDefaultBrowser
+  ReadRegStr $R2 HKLM "Software\Microsoft\Windows\CurrentVersion\App Paths\IEXPLORE.EXE" ""
+  ${IfNot} ${FileExists} "$R2"
+    StrCpy $R2 "$PROGRAMFILES\Plus!\Microsoft Internet\iexplore.exe"
+    ${IfNot} ${FileExists} "$R2"
+      StrCpy $R2 ""
+    ${EndIf}
+  ${EndIf}
+  !insertmacro RestoreProtocol "http"
+  !insertmacro RestoreProtocol "https"
+  !insertmacro RestoreProtocol "ftp"
+  !insertmacro RestoreExt ".htm"
+  !insertmacro RestoreExt ".html"
+  !insertmacro RestoreExt ".shtml"
+  !insertmacro RestoreExt ".xht"
+  !insertmacro RestoreExt ".xhtml"
+  DeleteRegKey HKCR "DarksideHTML"
+  DeleteRegKey HKCR "DarksideURL"
+  ReadRegStr $0 HKLM "Software\Clients\StartMenuInternet" ""
+  ${If} $0 == "DARKSIDE.EXE"
+    DeleteRegValue HKLM "Software\Clients\StartMenuInternet" ""
+  ${EndIf}
+  DeleteRegKey HKLM "Software\Clients\StartMenuInternet\DARKSIDE.EXE"
+FunctionEnd
+
 Function un.onInit
+  UserInfo::GetAccountType
+  Pop $0
+  ${If} $0 != "Admin"
+  ${AndIf} $0 != "Power"
+    MessageBox MB_OK|MB_ICONSTOP "To remove ${APPNAME}, log on as an administrator." /SD IDOK
+    Abort
+  ${EndIf}
   FindWindow $0 "${MSGWINDOW}"
   ${If} $0 <> 0
-    MessageBox MB_OK|MB_ICONEXCLAMATION "${APPNAME} is running. Close all of its windows, and if Quick Launch is on, right-click the ${APPNAME} icon by the clock and choose Exit ${APPNAME}. Then run the uninstaller again."
+    MessageBox MB_OK|MB_ICONEXCLAMATION "${APPNAME} is running. Close all of its windows, and if Quick Launch is on, right-click the ${APPNAME} icon by the clock and choose Exit ${APPNAME}. Then run the uninstaller again." /SD IDOK
     Abort
   ${EndIf}
 FunctionEnd
@@ -183,8 +267,12 @@ FunctionEnd
 Section "Uninstall"
   ; only remove the folder if it really holds Darkside
   Call un.UnloadFonts
+  Call un.RestoreDefaultBrowser
   IfFileExists "$INSTDIR\${EXE}" 0 +2
     RMDir /r "$INSTDIR"
+  Delete "$DESKTOP\${APPNAME}.lnk"
+  RMDir /r "$SMPROGRAMS\${APPNAME}"
+  SetShellVarContext all
   Delete "$DESKTOP\${APPNAME}.lnk"
   RMDir /r "$SMPROGRAMS\${APPNAME}"
   DeleteRegValue HKCU "${RUNKEY}" "${RUNVALUE}"
