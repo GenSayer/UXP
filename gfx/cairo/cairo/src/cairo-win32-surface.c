@@ -1798,6 +1798,12 @@ _cairo_win32_surface_show_glyphs_internal (void			*surface,
 	if (cairo_scaled_font_get_type (scaled_font) != CAIRO_FONT_TYPE_WIN32)
 	    return CAIRO_INT_STATUS_UNSUPPORTED;
 
+	/* Darkside: rotated text on Windows 9x. The printing surface has
+	 * dealt with it already and has no other fallback. */
+	if ((dst->flags & CAIRO_WIN32_SURFACE_FOR_PRINTING) == 0 &&
+	    _cairo_win32_scaled_font_uses_outlines (scaled_font))
+	    return CAIRO_INT_STATUS_UNSUPPORTED;
+
 	/* We can only handle opaque solid color sources */
 	if (!_cairo_pattern_is_opaque_solid(source))
 	    return CAIRO_INT_STATUS_UNSUPPORTED;
