@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
 """List imports in PE files that Windows Me can't satisfy.
 
-  me_imports.py [--summary] [--98se] file_or_dir ...
+  me_imports.py [--summary] [--98se | --nt4] file_or_dir ...
 
 --98se checks against Windows 98 Second Edition's DLLs (98se-exports.json)
-instead of Windows Me's.
+instead of Windows Me's; --nt4 against a plain Windows NT 4.0 SP6a install
+without Internet Explorer 4 or later (nt4-exports.json).
 
 For every DLL/EXE, reports:
   MISSING  dll!func   export doesn't exist in the Me system DLL
   NODLL    dll        DLL isn't part of Windows Me (or isn't in our list)
   WSTUB    dll!funcW  Unicode API that exists on Me only as a failing stub
-                      (needs unicows / the compat layer)
+                      (needs unicows / the compat layer); not used with --nt4
 DLLs that ship next to the program (found in the scanned dirs) are skipped.
 """
 import json, os, sys, collections
 import pefile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+NT4 = '--nt4' in sys.argv
 EXPORTS = json.load(open(os.path.join(
-    HERE, '98se-exports.json' if '--98se' in sys.argv else 'me-exports.json')))
+    HERE, 'nt4-exports.json' if NT4 else
+    '98se-exports.json' if '--98se' in sys.argv else 'me-exports.json')))
 EXPORTS = {k: set(v) for k, v in EXPORTS.items()}
 
 # Unicode APIs that really work on Win9x (implemented, not stubs).
@@ -56,7 +59,7 @@ def scan(path, local):
                 n = imp.name.decode()
                 if n not in EXPORTS[dll]:
                     out.append((kind + 'MISSING', dll, n))
-                elif n.endswith('W') and n not in REAL_W and dll in (
+                elif not NT4 and n.endswith('W') and n not in REAL_W and dll in (
                         'kernel32.dll', 'user32.dll', 'gdi32.dll', 'advapi32.dll',
                         'shell32.dll', 'comdlg32.dll', 'winspool.drv', 'winmm.dll',
                         'version.dll', 'mpr.dll', 'secur32.dll', 'rasapi32.dll',
@@ -68,7 +71,7 @@ def scan(path, local):
 def main():
     args = sys.argv[1:]
     summary = '--summary' in args
-    args = [a for a in args if a not in ('--summary', '--98se')]
+    args = [a for a in args if a not in ('--summary', '--98se', '--nt4')]
     files = []
     for a in args:
         if os.path.isdir(a):

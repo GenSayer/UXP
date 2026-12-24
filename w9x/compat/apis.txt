@@ -1,6 +1,7 @@
 # dll      api                         mode
 # u = on 9x use unicows.dll (then our fallback); f = our fallback only if the export is missing
 # F = always our fallback on 9x (export exists but is a stub); s = failing stub if missing
+# a digit after the mode: also our fallback on NT up to that major version, even if the export exists
 kernel32   GetTickCount64              f
 kernel32   GetFileSizeEx               f
 kernel32   SetFilePointerEx            f
@@ -17,8 +18,8 @@ user32     MessageBoxW                 u
 kernel32   EncodePointer               f
 kernel32   DecodePointer               f
 kernel32   VerSetConditionMask         f
-kernel32   VerifyVersionInfoA          f
-kernel32   VerifyVersionInfoW          f
+kernel32   VerifyVersionInfoA          f4
+kernel32   VerifyVersionInfoW          f4
 kernel32   RegisterWaitForSingleObject f
 kernel32   UnregisterWaitEx            f
 kernel32   UnregisterWait              f
@@ -267,7 +268,7 @@ msvcrt     _wstat                      F
 gdi32      CreateFontIndirectW         F
 gdi32      EnumFontFamiliesExW         u
 gdi32      GetCharABCWidthsW           u
-gdi32      GetGlyphOutlineW            F
+gdi32      GetGlyphOutlineW            F4
 gdi32      GetOutlineTextMetricsW      u
 gdi32      GetTextFaceW                u
 gdi32      GetTextMetricsW             u
@@ -289,7 +290,7 @@ gdi32      GetWorldTransform           F
 gdi32      ModifyWorldTransform        F
 kernel32   LockFileEx                  F
 kernel32   UnlockFileEx                F
-gdi32      ExtTextOutW                 F
+gdi32      ExtTextOutW                 F4
 kernel32   LoadLibraryA                F
 kernel32   LoadLibraryExA              F
 kernel32   CreateIoCompletionPort      F
@@ -323,3 +324,43 @@ kernel32   GetUserGeoID                s:-1
 msvcrt     _fstat64                    f
 shell32    SHOpenFolderAndSelectItems  s:0x80004001
 shlwapi    PathUnExpandEnvStringsW     s
+# --- Windows NT 4.0 lacks these; 98 SE and Me have them all ---
+user32     MonitorFromPoint            f
+user32     MonitorFromRect             f
+user32     MonitorFromWindow           f
+user32     EnumDisplayMonitors         f
+user32     AnimateWindow               f
+user32     FlashWindowEx               f
+user32     InSendMessageEx             f
+# only the profiler uses these: "no snapshot" (INVALID_HANDLE_VALUE)
+kernel32   CreateToolhelp32Snapshot    s:-1
+kernel32   Module32First               s
+kernel32   Module32Next                s
+kernel32   Thread32First               s
+kernel32   Thread32Next                s
+kernel32   GetLongPathNameA            f
+kernel32   SetThreadExecutionState     s
+gdi32      SetLayout                   s:-1
+imm32      ImmAssociateContextEx       f
+# not part of a plain NT 4.0 (no IE 4): shlwapi, msimg32, usp10, wininet.
+# EVERY function used from these four must be listed, or the program won't load.
+shlwapi    PathAppendW                 f
+shlwapi    PathCanonicalizeW           f
+shlwapi    PathFindFileNameW           f
+shlwapi    PathGetDriveNumberW         f
+shlwapi    PathIsRelativeW             f
+shlwapi    PathRemoveFileSpecW         f
+shlwapi    PathSearchAndQualifyW       f
+shlwapi    PathStripPathW              f
+shlwapi    SHDeleteKeyW                f
+shlwapi    SHStrDupW                   f
+# only called on Windows 8 and later
+shlwapi    AssocQueryStringW           s:0x80004005
+msimg32    GradientFill                f
+usp10      ScriptBreak                 s:0x80004001
+usp10      ScriptGetCMap               f
+usp10      ScriptItemize               s:0x80004001
+usp10      ScriptShape                 s:0x80004001
+# failing means "no system proxy settings"
+wininet    InternetGetConnectedStateExW s
+wininet    InternetQueryOptionW        s
