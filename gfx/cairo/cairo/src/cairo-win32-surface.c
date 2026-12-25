@@ -1015,6 +1015,9 @@ _cairo_win32_surface_composite_inner (cairo_win32_surface_t *src,
 	if (needs_alpha || needs_scale)
 	    return CAIRO_INT_STATUS_UNSUPPORTED;
 
+	if (src_r.width <= 0 || src_r.height <= 0)
+	    return CAIRO_STATUS_SUCCESS;
+
 	if (dst->flags & CAIRO_WIN32_SURFACE_CAN_STRETCHBLT) {
 	    BITMAPINFO bi;
 	    bi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
@@ -1029,21 +1032,19 @@ _cairo_win32_surface_composite_inner (cairo_win32_surface_t *src,
 	    bi.bmiHeader.biClrUsed = 0;
 	    bi.bmiHeader.biClrImportant = 0;
 
-	    /* StretchDIBits is broken with top-down dibs; you need to do some
-	     * special munging to make the coordinate space work (basically,
-	     * need to address everything based on the bottom left, instead of top left,
-	     * and need to tell it to flip the resulting image.
-	     *
-	     * See http://blog.vlad1.com/archives/2006/10/26/134/ and comments.
+	    /* With top-down DIBs, Windows counts the source y from the bottom
+	     * when only a part is copied, but NT 3.51 counts from the top.
+	     * Pass just the rows we need, so that it makes no difference.
 	     */
+	    bi.bmiHeader.biHeight = - (int) src_r.height;
 	    if (!StretchDIBits (dst->dc,
 				/* dst x,y,w,h */
-				dst_r.x, dst_r.y + dst_r.height - 1,
-				dst_r.width, - (int) dst_r.height,
+				dst_r.x, dst_r.y,
+				dst_r.width, dst_r.height,
 				/* src x,y,w,h */
-				src_r.x, src_extents.height - src_r.y + 1,
-				src_r.width, - (int) src_r.height,
-				src_image->data,
+				src_r.x, 0,
+				src_r.width, src_r.height,
+				src_image->data + src_r.y * src_image->stride,
 				&bi,
 				DIB_RGB_COLORS,
 				SRCCOPY))

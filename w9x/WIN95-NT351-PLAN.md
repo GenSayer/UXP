@@ -71,6 +71,9 @@ Fixed so far:
 - [x] NT 3.51: draws characters only, not glyph numbers (`w9xf_chars` in
       `gdi32/cmap.c`). Glyphs without a character, such as ligatures in web fonts,
       are left blank.
+- [x] NT 3.51: toolbar buttons showed the wrong icons. `StretchDIBits` counts the rows
+      of a top-down image from the top there, other systems from the bottom; cairo now
+      passes only the rows it needs (`cairo-win32-surface.c`).
 
 Still to do:
 
