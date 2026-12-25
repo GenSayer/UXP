@@ -80,11 +80,23 @@ Fixed so far:
 - [x] NT 3.51 and NT 4: no bookmark could be created, as each needs a random id from
       CryptoAPI. NT 3.51 has none, NT 4 refuses `CRYPT_SILENT`. The shim now supplies
       the random numbers, or retries without the flag (`advapi32/random.c`).
+- [x] NT 3.51: no Open or Save window. It refuses the Explorer style together with a
+      hook, writes to the initial directory's string, and separates several files with
+      spaces (`nsFilePicker.cpp`).
+- [x] NT 3.51: every download ended as "Failed". `OS.File.move` called
+      `GetNamedSecurityInfoW`, which came with NT 4 (`osfile_win_front.jsm`).
+- [x] 95: downloads stopped without a message, as there is no "My Documents" folder until
+      Office or IE 4 adds one (`shell32/folders.c`).
+- [x] NT 3.51: the page of a second Composer window stayed black. It now gets the second
+      repaint that 9x has (`nsWindowGfx.cpp`).
+
+Checked on both: Mail (up to the account wizard), Address Book, Composer, Chat (without
+connecting), downloads, image, audio and video formats, and sound with a Sound Blaster 16.
 
 Still to do:
 
 - [ ] NT 3.51: no folder picker, file icons, tray icon or recycle bin (not in its shell).
-- [ ] Both: JavaScript speed, dialogs, downloads, Mail, Composer, Chat, sound, printing.
+- [ ] Both: JavaScript speed, printing, sending and receiving mail.
 - [ ] `me_imports.py` can't see functions that are only stubs in the system's DLLs.
 
 ## Stage 5: installer

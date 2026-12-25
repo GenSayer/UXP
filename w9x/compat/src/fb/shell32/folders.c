@@ -18,7 +18,9 @@ static int append(LPWSTR path, int n, LPCWSTR s)
 /* Folders the shell doesn't know: "Application Data" came with IE 4 and NT 4.0,
    and the shell of NT 3.51 has no special folders at all.
    Windows 95: beside the Start Menu, where IE 4 puts it (that is below
-   Windows, or in the user's profile if there are several users).
+   Windows, or in the user's profile if there are several users). Its shell
+   doesn't know "My Documents" either, until Office or IE 4 adds it; use the
+   directory they do.
    NT 3.51: in the home directory that User Manager has set for the user.
    Without one, all users share C:\USERS\DEFAULT, so use a directory of the
    user's own below Windows. */
@@ -30,11 +32,18 @@ static BOOL folder_of_our_own(LPWSTR path, int csidl, BOOL create)
     GUN gun;
     DWORD len = 260;
     int n, k;
-    if (csidl != CSIDL_APPDATA && (w9xu_is9x() ||
-        (csidl != CSIDL_PERSONAL && csidl != CSIDL_PROFILE && csidl != CSIDL_DESKTOPDIRECTORY &&
+    if (csidl != CSIDL_APPDATA && csidl != CSIDL_PERSONAL && (w9xu_is9x() ||
+        (csidl != CSIDL_PROFILE && csidl != CSIDL_DESKTOPDIRECTORY &&
          csidl != CSIDL_DESKTOP)))
         return FALSE;
-    if (w9xu_is9x()) {
+    if (w9xu_is9x() && csidl == CSIDL_PERSONAL) {
+        char win[MAX_PATH];
+        if (!GetWindowsDirectoryA(win, MAX_PATH) || win[1] != ':')
+            return FALSE;
+        path[0] = (WCHAR)win[0];
+        path[1] = ':';
+        append(path, 2, L"My Documents");
+    } else if (w9xu_is9x()) {
         if (!w9x_SHGetSpecialFolderPathW(0, path, CSIDL_STARTMENU, FALSE))
             return FALSE;
         for (n = 0; path[n]; n++) ;
