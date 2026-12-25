@@ -8,6 +8,7 @@
 
 #include "mozilla/Logging.h"
 #include "mozilla/Sprintf.h"
+#include "mozilla/gfx/Logging.h"
 
 #include "gfxGDIFontList.h"
 #include "gfxWindowsPlatform.h"
@@ -258,6 +259,44 @@ GDIFontEntry::CopyFontTable(uint32_t aTableTag, nsTArray<uint8_t>& aBuffer)
         }
     }
     return NS_ERROR_FAILURE;
+}
+
+/* static */ bool
+GDIFontEntry::W9xSelectedFontMatches(HDC aDC, const LOGFONTW& aLogFont,
+                                     nsACString& aGotFace)
+{
+    // 9x has no GetTextFaceW; web font names are plain ASCII ("uf" + base64).
+    char face[LF_FACESIZE + 1];
+    int n = ::GetTextFaceA(aDC, sizeof(face) - 1, face);
+    if (n <= 0) {
+        return true; // can't tell, so don't reject the font
+    }
+    face[std::min<int>(n, LF_FACESIZE)] = '\0';
+    aGotFace.Assign(face);
+
+    TEXTMETRICA tm;
+    if (::GetTextMetricsA(aDC, &tm) &&
+        !(tm.tmPitchAndFamily & TMPF_TRUETYPE)) {
+        return false; // a raster or vector font: glyph indices are ignored
+    }
+
+    for (int i = 0; i < LF_FACESIZE; i++) {
+        char16_t want = aLogFont.lfFaceName[i];
+        char got = face[i];
+        if (want == 0 || got == 0) {
+            return want == 0 && got == 0;
+        }
+        if (want > 0x7f) {
+            return true; // not one of our names; nothing to compare
+        }
+        char w = char(want);
+        if (w >= 'A' && w <= 'Z') w += 'a' - 'A';
+        if (got >= 'A' && got <= 'Z') got += 'a' - 'A';
+        if (w != got) {
+            return false;
+        }
+    }
+    return true;
 }
 
 void
@@ -1019,6 +1058,28 @@ gfxGDIFontList::MakePlatformFont(const nsAString& aFontName,
 
     if (::GetVersion() & 0x80000000) {
         fe->UseW9xUserFontLogFont();
+
+        // Make sure the font mapper gives this font back for its name. If
+        // not, fail the load so the page's next font is used: readable text
+        // in another font rather than glyph indices drawn with the wrong one.
+        bool selectable = true;
+        nsAutoCString got;
+        {
+            LOGFONTW lf;
+            fe->FillLogFont(&lf, 400, 16.0, false);
+            AutoDC dc;
+            AutoSelectFont font(dc.GetDC(), &lf);
+            if (font.IsValid()) {
+                selectable =
+                    GDIFontEntry::W9xSelectedFontMatches(dc.GetDC(), lf, got);
+            }
+        }
+        if (!selectable) {
+            gfxCriticalNote << "Web font not selectable on Windows 9x (GDI gave '"
+                            << got.get() << "', " << fontLength << " bytes)";
+            delete fe; // its WinUserFontData removes the font again
+            return nullptr;
+        }
     }
 
     // Uniscribe doesn't place CFF fonts loaded privately
