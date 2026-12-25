@@ -665,6 +665,10 @@ gfxGDIFontList::GetFontSubstitutes()
             actualFontName.AssignASCII(kBuiltinSubstitutes[k][1]);
             BuildKeyNameFromFontName(actualFontName);
             ff = mFontFamilies.GetWeak(actualFontName);
+            if (!ff && actualFontName.EqualsLiteral("tahoma")) {
+                // Windows 95 came without Tahoma.
+                ff = mFontFamilies.GetWeak(NS_LITERAL_STRING("arial"));
+            }
             if (ff) {
                 mFontSubstitutes.Put(substituteName, ff);
                 mNonExistingFonts.RemoveElement(substituteName);

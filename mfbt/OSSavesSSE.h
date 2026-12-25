@@ -15,6 +15,8 @@
  * NT 4.0 SP6a comes with a driver, intlfxsr.sys, that adds the saving on Intel
  * CPUs. This function doesn't look for it yet: it says no for every NT below 5.0.
  *
+ * Windows 95 doesn't save them either; Windows 98 was the first that did.
+ *
  * MMX is not affected: its registers are the x87 ones, which NT does save.
  *
  * This header is used from C and C++, and by third-party libraries, so it must
@@ -37,8 +39,11 @@ static __inline int
 MozOSSavesSSE(void)
 {
   unsigned long version = GetVersion();
-  /* The top bit is set on Windows 95, 98 and Me. */
-  return (version & 0x80000000UL) || (version & 0xFF) >= 5;
+  /* The top bit is set on Windows 95 (4.0), 98 (4.10) and Me (4.90). */
+  if (version & 0x80000000UL) {
+    return ((version >> 8) & 0xFF) >= 10;
+  }
+  return (version & 0xFF) >= 5;
 }
 
 #else
