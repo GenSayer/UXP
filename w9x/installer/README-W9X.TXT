@@ -1,5 +1,5 @@
-Darkside, an internet suite for Windows 98, Windows Me and
-Windows NT 4.0
+Darkside, an internet suite for Windows 95, 98 and Me and
+Windows NT 3.51 and 4.0
 
 Darkside has a web browser (Navigator), Mail & Newsgroups with an Address
 Book, an HTML editor (Composer) and IRC Chat (ChatZilla). Switch between
@@ -21,6 +21,14 @@ later isn't needed. The setup program and "Set as default browser" need an
 administrator, and both apply to all users. Without an administrator, unzip
 the zip into a folder of your own. On a Pentium 4 or newer, scripts run
 slower than on Windows 98 or Me, because NT 4.0 doesn't support SSE2.
+
+Windows 95 and Windows NT 3.51 support is new and has had little testing.
+Both need a file that they don't come with, MSVCRT.DLL (Microsoft C Run-Time
+Library); later versions of Windows have it. It is part of Microsoft's Visual
+C++ 6.0 run-time files (VCREDIST.EXE, Microsoft article Q259403), and many
+other programs install it too. The one on the Windows 95 CD is too old;
+version 5.0 or later works. The setup program checks for it. If you use the
+zip, you can also put MSVCRT.DLL next to darkside.exe.
 
 To start in Mail & Newsgroups, run darkside.exe -mail; for Composer,
 darkside.exe -edit; for IRC Chat, darkside.exe -chat. The setup program

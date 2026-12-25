@@ -1,4 +1,4 @@
-# New Moon for Windows 9x and NT 4.0 (no KernelEx)
+# New Moon for Windows 9x, NT 3.51 and NT 4.0 (no KernelEx)
 
 Experimental MinGW-w64 build of New Moon (roytam1's UXP `custom` branch) that
 runs natively on Windows 98/Me and NT 4.0 (SP6a) without KernelEx.
@@ -22,6 +22,9 @@ Known limits:
   Windows 98 is untested.
 - On Windows 98, Darkside can't open threads other than its own (no
   `OpenThread`), so the hang profiler doesn't sample other threads there.
+- Windows 95 (OSR 2) and NT 3.51 (SP5) support is new and has had little
+  testing. Both need `msvcrt.dll` 5.0 or later (or NT 4 SP6a's), which they
+  don't come with. See `WIN95-NT351-PLAN.md`.
 - NT 4.0 needs SP6a, but not IE 4. It was tested in a VM only; printing was not
   tested there. See `NT4-PLAN.md`.
 - The code is compiled for Pentium II, because NT 4.0 doesn't enable SSE. Media
@@ -42,8 +45,8 @@ Known limits:
   `apis.txt` lists them; fallbacks live in `src/fb/<dll>/`. Build with
   `compat/build.sh` (output in `compat/out/lib`). `me_imports.py` checks
   built binaries against Windows Me's exports (`me-exports.json`), or with
-  `--98se` against Windows 98 SE's (`98se-exports.json`) and with `--nt4`
-  against NT 4.0 SP6a's (`nt4-exports.json`).
+  `--98se`, `--95`, `--nt4` or `--nt351` against those of 98 SE, 95 OSR 2,
+  NT 4.0 SP6a or NT 3.51.
   Set `W9XCOMPAT_LOG=1` to log every resolved fallback to `w9xcompat.log`;
   crashes on 9x and NT 4 are written to `C:\w9xcrash.txt` (`tools/symcrash.py`
   symbolizes them).
@@ -62,7 +65,8 @@ Known limits:
 2. `compat/build.sh`
 3. `cp w9x/mozconfig .mozconfig && ./mach build && ./mach package`
 4. `w9x/installer/make-installer.sh <objdir> <unicows.dll> <outdir>` builds the
-   setup program (ANSI NSIS, runs on 9x) and a zip.
+   setup program (ANSI NSIS, runs on 9x) and a zip. `CC` names the MinGW
+   compiler for its plug-in (default `i686-w64-mingw32-gcc`).
 5. For a hand-made copy, put `unicows.dll` (Microsoft Layer for Unicode redistributable) next to
    `palemoon.exe`.
 

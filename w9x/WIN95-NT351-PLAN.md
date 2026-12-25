@@ -35,9 +35,12 @@ systems (`95b-exports.json`, `nt351-exports.json`).
 - [x] Our entry point must not be exported, or DLLs linked to `mozglue.dll` import it
       and run the wrong startup code (`-exclude-symbols` in `dllentry.c`).
 - [x] Neither system converts UTF-8 (`CP_UTF8`): `compat/src/fb/kernel32/utf8.c`.
-- [ ] **`msvcrt.dll` on 95: open decision.** Windows 95 has none. The one on the
-      OSR 2 CD (4.20) lacks `_lock`, `_unlock` and `__lc_codepage`; 98 SE's works in
-      the tests. Internet Explorer 4 and later and many programs install a newer one.
+- [x] `msvcrt.dll`: neither Windows 95 nor NT 3.51 (SP5 included) comes with it, and
+      the one on the OSR 2 CD (4.00) lacks `_lock`, `_unlock` and `__lc_codepage`.
+      Users install it themselves (Visual C++ 6.0 `vcredist.exe`). The setup program
+      looks for these functions on every system and explains what to do; the version
+      number doesn't tell, as NT 4 SP6a's 4.20 has them. Tried: 6.00.8397 (98 SE) on
+      95, 6.10.8924 on NT 3.51.
 
 ## Stage 2: random numbers
 
@@ -86,6 +89,11 @@ Still to do:
 
 ## Stage 5: installer
 
-- [ ] 95: does the NSIS setup program run, and do its shortcuts work?
-- [ ] NT 3.51: Program Manager groups instead of shortcuts; a different default
-      browser registration.
+- [x] NSIS's `System` plug-in can't load on 95 (it has a TLS directory). Our own small
+      plug-in, `installer/w9xsetup.c`, does what setup needs instead.
+- [x] 95: setup installs Darkside and starts it.
+- [x] NT 3.51: asking NSIS for `$DESKTOP` or `$SMPROGRAMS` crashes setup. It makes a
+      Program Manager group instead, and skips the Quick Launch page (no tray).
+      Uninstalling removes the group.
+- [ ] NT 3.51: setup has no picture and opens in the corner. Harmless.
+- [ ] NT 3.51: setting Darkside as the default browser is untested.
