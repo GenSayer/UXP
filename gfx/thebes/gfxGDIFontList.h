@@ -271,6 +271,15 @@ public:
         mLogFont.lfItalic = 0;
     }
 
+    // Windows 9x: web fonts are found by their unique face name through the
+    // system-wide font mapper, which can still hand back some other font.
+    // Glyph indices shaped with the web font then come out as the wrong
+    // letters (or as character codes, in a font that is not TrueType).
+    // Returns false when the font selected into aDC is clearly not the one
+    // aLogFont names; aGotFace receives the face GDI chose.
+    static bool W9xSelectedFontMatches(HDC aDC, const LOGFONTW& aLogFont,
+                                       nsACString& aGotFace);
+
 protected:
     friend class gfxWindowsFont;
 

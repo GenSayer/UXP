@@ -18,6 +18,7 @@
 #include "gfxTextRun.h"
 
 #include "cairo-win32.h"
+#include "mozilla/gfx/Logging.h"
 
 #define ROUND(x) floor((x) + 0.5)
 
@@ -250,6 +251,15 @@ gfxGDIFont::Initialize()
     // the "italicization".
     bool useCairoFakeItalic = wantFakeItalic && fe->mFamilyHasItalicFace;
 
+    // Windows 9x: web fonts are added system-wide and found by their unique
+    // name. Asking 98 SE's font mapper for one at weight 700 (GDI synthetic
+    // bold) made it hand back other fonts: the web font itself for a
+    // request for a system font's bold face, or another web font, and the
+    // glyph indices shaped for one font were drawn with the other's glyphs
+    // (shifted letters). Ask GDI for weight 400 only and multi-strike bold
+    // ourselves.
+    bool w9xUserFont = fe->mIsDataUserFont && (::GetVersion() & 0x80000000);
+
     if (mAdjustedSize == 0.0) {
         mAdjustedSize = mStyle.size;
         if (mStyle.sizeAdjust > 0.0 && mAdjustedSize > 0.0) {
@@ -282,7 +292,7 @@ gfxGDIFont::Initialize()
     // (bug 724231) for local user fonts, we don't use GDI's synthetic bold,
     // as it could lead to a different, incompatible face being used
     // but instead do our own multi-striking
-    if (mNeedsBold && GetFontEntry()->IsLocalUserFont()) {
+    if (mNeedsBold && (GetFontEntry()->IsLocalUserFont() || w9xUserFont)) {
         mApplySyntheticBold = true;
     }
 
@@ -512,6 +522,24 @@ gfxGDIFont::Initialize()
         mIsValid = true;
     }
 
+    // Windows 9x: a web font is found by name through the system-wide font
+    // mapper. If this size came back as some other font, the glyph indices
+    // shaped with the web font would be drawn with that one's glyphs (the
+    // wrong letters, or character codes in a non-TrueType font). Mark the
+    // instance invalid so the next font of the font-family list is used.
+    if (mIsValid && mFont && fe->mIsDataUserFont &&
+        (::GetVersion() & 0x80000000)) {
+        AutoDC dc;
+        AutoSelectFont selected(dc.GetDC(), mFont);
+        nsAutoCString got;
+        if (!GDIFontEntry::W9xSelectedFontMatches(dc.GetDC(), logFont, got)) {
+            gfxCriticalNote << "Web font size " << mAdjustedSize
+                            << " not selectable on Windows 9x (GDI gave '"
+                            << got.get() << "')";
+            mIsValid = false;
+        }
+    }
+
 #if 0
     printf("Font: %p (%s) size: %f adjusted size: %f valid: %s\n", this,
            NS_ConvertUTF16toUTF8(GetName()).get(), mStyle.size, mAdjustedSize, (mIsValid ? "yes" : "no"));
@@ -546,8 +574,9 @@ gfxGDIFont::FillLogFont(LOGFONTW& aLogFont, gfxFloat aSize,
             // loaded (W9xNormalizeUserFontStyle in gfxGDIFontList.cpp) and
             // the system font mapper must see an exact weight match, or it
             // may hand back a different web font of the "right" weight.
+            // Bold is made by multi-striking instead (see Initialize).
             if (::GetVersion() & 0x80000000) {
-                weight = mNeedsBold ? 700 : 400;
+                weight = 400;
             }
         }
     } else {
