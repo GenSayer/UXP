@@ -23,6 +23,7 @@ typedef struct {
     DWORD size;
     DWORD sub;      /* offset of the chosen subtable, 0 if none is usable */
     int symbol;
+    WORD *rev;      /* NT 3.51: the character of each glyph, made when needed */
     WORD code[256]; /* symbol fonts: the glyph of each character code */
     DWORD used;
 } FONTMAP;
@@ -156,6 +157,8 @@ static FONTMAP *font_map(HDC hdc)
     }
     f = &cache[old];
     if (f->data) HeapFree(GetProcessHeap(), 0, f->data);
+    if (f->rev) HeapFree(GetProcessHeap(), 0, f->rev);
+    f->rev = 0;
     f->data = (BYTE *)HeapAlloc(GetProcessHeap(), 0, size);
     if (!f->data)
         return 0;
@@ -171,6 +174,46 @@ static FONTMAP *font_map(HDC hdc)
     return f;
 }
 
+int w9xf_nt3(void)
+{
+    return (GetVersion() & 0x800000FF) < 4;
+}
+
+/* NT 3.51 draws and measures characters only: with a glyph index, ExtTextOut
+   draws nothing (and reports success) and GetGlyphOutline fails. Translate
+   glyphs to characters. Bitmap fonts need none, w9xf_glyphs gives their
+   characters as glyphs. A glyph that no character has, such as a ligature,
+   becomes a space. Returns 0 on other systems. */
+int w9xf_chars(HDC hdc, const WORD *g, int n, WORD *out)
+{
+    FONTMAP *f;
+    int i;
+    UINT c, k;
+    if (!w9xf_nt3())
+        return 0;
+    enter();
+    f = font_map(hdc);
+    if (f && !f->rev && f->sub) {
+        f->rev = (WORD *)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, 0x10000 * sizeof(WORD));
+        if (f->rev && f->symbol) {
+            for (c = 0x20; c < 256; c++)
+                if (!f->rev[f->code[c]]) f->rev[f->code[c]] = (WORD)c;
+        } else if (f->rev) {
+            for (c = 0x20; c < 0xFFFF; c++) {
+                k = lookup(f, c);
+                if (!f->rev[k]) f->rev[k] = (WORD)c;
+            }
+        }
+        if (f->rev) f->rev[0] = 0;
+    }
+    for (i = 0; i < n; i++) {
+        out[i] = !f ? g[i] : f->rev ? f->rev[g[i]] : 0;
+        if (!out[i]) out[i] = ' ';
+    }
+    leave();
+    return 1;
+}
+
 /* NT 4 numbers the glyphs of symbol fonts (Symbol, Wingdings, Marlett) by
    character code, while everything in Darkside uses the numbers in the font
    file. Returns 1 when g had to be translated into out. */
@@ -178,7 +221,7 @@ int w9xf_nt4_symbol(HDC hdc, const WORD *g, int n, WORD *out)
 {
     FONTMAP *f;
     int i, c, yes;
-    if (w9xu_is9x() || (GetVersion() & 0xFF) >= 5 || GetTextCharset(hdc) != SYMBOL_CHARSET)
+    if ((GetVersion() & 0x800000FF) != 4 || GetTextCharset(hdc) != SYMBOL_CHARSET)
         return 0;
     enter();
     f = font_map(hdc);
@@ -202,6 +245,10 @@ static int place(HDC hdc, const WCHAR *s, int n, WORD *out)
     static PLACE p;
     GCP_RESULTSW r;
     if (w9xu_is9x()) return 0;
+    if (w9xf_nt3()) {       /* not implemented there; see w9xf_chars */
+        for (; n > 0; n--) *out++ = *s++;
+        return 1;
+    }
     if (!p) p = (PLACE)w9xu_real("gdi32.dll", "GetCharacterPlacementW");
     if (!p) return 0;
     memset(&r, 0, sizeof r);
@@ -342,9 +389,10 @@ int w9xf_widths(HDC hdc, const WORD *g, UINT first, int n, int *w)
             GLYPHMETRICS gm;
             WORD gi = g ? g[i] : (WORD)(first + (UINT)i);
             WORD in = gi;
+            UINT index = w9xf_chars(dc, &in, 1, &gi) ? 0 : GGO_GLYPH_INDEX;
             w9xf_nt4_symbol(dc, &in, 1, &gi);
-            if (outl(dc, gi, GGO_METRICS | GGO_GLYPH_INDEX, &gm, 0, 0, &m) == GDI_ERROR &&
-                outl(dc, gi, GGO_NATIVE | GGO_GLYPH_INDEX, &gm, 0, 0, &m) == GDI_ERROR)
+            if (outl(dc, gi, GGO_METRICS | index, &gm, 0, 0, &m) == GDI_ERROR &&
+                outl(dc, gi, GGO_NATIVE | index, &gm, 0, 0, &m) == GDI_ERROR)
                 goto done;
             w[i] = gm.gmCellIncX;
             if (w9xu_is9x())

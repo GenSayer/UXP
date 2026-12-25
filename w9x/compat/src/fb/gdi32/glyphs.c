@@ -184,6 +184,10 @@ DWORD WINAPI w9x_GetGlyphOutlineW(HDC hdc, UINT ch, UINT fmt, LPGLYPHMETRICS gm,
             WORD in = (WORD)ch, g;
             if (w9xf_nt4_symbol(hdc, &in, 1, &g))
                 ch = g;
+            if (w9xf_chars(hdc, &in, 1, &g)) {
+                ch = g;
+                fmt &= ~GGO_GLYPH_INDEX;
+            }
         }
         if ((GetVersion() & 0xFF) < 5)
             fmt &= ~0x100u;     /* GGO_UNHINTED is new in Windows 2000 */

@@ -4,6 +4,68 @@
 #include <shlobj.h>
 
 int WINAPI w9x_SHCreateDirectoryExW(HWND, LPCWSTR, const SECURITY_ATTRIBUTES *);
+BOOL WINAPI w9x_SHGetSpecialFolderPathW(HWND, LPWSTR, int, BOOL);
+
+static int append(LPWSTR path, int n, LPCWSTR s)
+{
+    if (n && path[n - 1] == '\\') n--;
+    path[n++] = '\\';
+    while (*s && n < MAX_PATH - 1) path[n++] = *s++;
+    path[n] = 0;
+    return n;
+}
+
+/* Folders the shell doesn't know: "Application Data" came with IE 4 and NT 4.0,
+   and the shell of NT 3.51 has no special folders at all.
+   Windows 95: beside the Start Menu, where IE 4 puts it (that is below
+   Windows, or in the user's profile if there are several users).
+   NT 3.51: in the home directory that User Manager has set for the user.
+   Without one, all users share C:\USERS\DEFAULT, so use a directory of the
+   user's own below Windows. */
+static BOOL folder_of_our_own(LPWSTR path, int csidl, BOOL create)
+{
+    typedef BOOL (WINAPI *GUN)(LPWSTR, LPDWORD);
+    static const WCHAR ad[] = L"Application Data", def[] = L"\\users\\default";
+    WCHAR home[MAX_PATH], user[260];
+    GUN gun;
+    DWORD len = 260;
+    int n, k;
+    if (csidl != CSIDL_APPDATA && (w9xu_is9x() ||
+        (csidl != CSIDL_PERSONAL && csidl != CSIDL_PROFILE && csidl != CSIDL_DESKTOPDIRECTORY &&
+         csidl != CSIDL_DESKTOP)))
+        return FALSE;
+    if (w9xu_is9x()) {
+        if (!w9x_SHGetSpecialFolderPathW(0, path, CSIDL_STARTMENU, FALSE))
+            return FALSE;
+        for (n = 0; path[n]; n++) ;
+        while (n > 3 && path[n - 1] != '\\') n--;
+        if (n <= 3)
+            return FALSE;
+        append(path, n, ad);
+    } else {
+        n = (int)GetEnvironmentVariableW(L"HOMEDRIVE", path, 100);
+        k = (int)GetEnvironmentVariableW(L"HOMEPATH", home, 140);
+        if (n > 0 && n < 100 && k > 1 && k < 140 && lstrcmpiW(home, def)) {
+            n = append(path, n, home[0] == '\\' ? home + 1 : home);
+            if (csidl == CSIDL_APPDATA)
+                append(path, n, ad);
+        } else {
+            gun = (GUN)w9xu_real("advapi32.dll", "GetUserNameW");
+            n = (int)GetWindowsDirectoryW(path, 100);
+            if (!gun || !gun(user, &len) || !n || n >= 100)
+                return FALSE;
+            if (csidl == CSIDL_APPDATA)
+                append(path, append(path, n, ad), user);
+            else if (GetEnvironmentVariableW(L"HOMEDRIVE", path, 100) == 2)
+                append(path, 2, L"");
+            else
+                path[3] = 0;
+        }
+    }
+    if (create)
+        w9x_SHCreateDirectoryExW(0, path, 0);
+    return TRUE;
+}
 
 /* Without either SHGetSpecialFolderPath (NT 4.0 and Windows 95 before IE 4). */
 static BOOL folder_without_api(HWND hwnd, LPWSTR path, int csidl, BOOL create)
@@ -30,7 +92,7 @@ static BOOL folder_without_api(HWND hwnd, LPWSTR path, int csidl, BOOL create)
         return TRUE;
     }
     if (!gfl || !pfi || FAILED(gfl(hwnd, csidl, &id)) || !id)
-        return FALSE;
+        return folder_of_our_own(path, csidl, create);
     if (pfi(id, w)) {
         ok = TRUE;
         if (nine)

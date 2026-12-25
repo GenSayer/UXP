@@ -103,7 +103,9 @@ BOOL WINAPI w9x_ExtTextOutW(HDC dc, int x, int y, UINT opts, const RECT *rc, LPC
         WORD buf[256], *g = n <= 256 ? buf : (WORD *)HeapAlloc(GetProcessHeap(), 0, n * sizeof(WORD));
         if (!g)
             return FALSE;
-        if (w9xf_nt4_symbol(dc, (const WORD *)s, (int)n, g))
+        if (w9xf_chars(dc, (const WORD *)s, (int)n, g))
+            r = ext_text_out(real, dc, x, y, opts & ~ETO_GLYPH_INDEX, rc, (LPCWSTR)g, n, dx);
+        else if (w9xf_nt4_symbol(dc, (const WORD *)s, (int)n, g))
             r = ext_text_out(real, dc, x, y, opts, rc, (LPCWSTR)g, n, dx);
         else
             r = ext_text_out(real, dc, x, y, opts, rc, s, n, dx);

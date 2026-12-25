@@ -370,6 +370,22 @@ static void w9x_install_crash_log(void)
     w9x_start_sampler();
 }
 
+/* unicows.dll calls the A version of a function. Windows 95 lacks some of those,
+   and then the W version only fails; our fallback is better. */
+static int w9x_ansi_missing(const struct w9x_api *a)
+{
+    char b[64];
+    int n;
+    if (HIBYTE(LOWORD(GetVersion())) >= 10)
+        return 0;
+    for (n = 0; a->name[n] && n < 63; n++) b[n] = a->name[n];
+    if (!n || b[n - 1] != 'W')
+        return 0;
+    b[n - 1] = 'A';
+    b[n] = 0;
+    return !w9x_real(a->dll, b);
+}
+
 static void *w9x_resolve_one(const struct w9x_api *a)
 {
     void *p = 0;
@@ -382,7 +398,8 @@ static void *w9x_resolve_one(const struct w9x_api *a)
     }
 
     if (nine && a->mode == 'u') {
-        p = (void *)from_unicows(a->name);
+        if (!a->fallback || !w9x_ansi_missing(a))
+            p = (void *)from_unicows(a->name);
         how = "unicows";
         if (!p && a->fallback) { p = a->fallback; how = "fallback"; }
     } else if (nine && a->mode == 'F') {
