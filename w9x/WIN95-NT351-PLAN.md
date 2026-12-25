@@ -74,11 +74,12 @@ Fixed so far:
 - [x] NT 3.51: toolbar buttons showed the wrong icons. `StretchDIBits` counts the rows
       of a top-down image from the top there, other systems from the bottom; cairo now
       passes only the rows it needs (`cairo-win32-surface.c`).
+- [x] NT 3.51 and NT 4: no bookmark could be created, as each needs a random id from
+      CryptoAPI. NT 3.51 has none, NT 4 refuses `CRYPT_SILENT`. The shim now supplies
+      the random numbers, or retries without the flag (`advapi32/random.c`).
 
 Still to do:
 
-- [ ] NT 3.51: importing the default bookmarks fails (`createFolder`). NT 4 shows the
-      same short bookmarks toolbar, so check there too.
 - [ ] NT 3.51: no folder picker, file icons, tray icon or recycle bin (not in its shell).
 - [ ] Both: JavaScript speed, dialogs, downloads, Mail, Composer, Chat, sound, printing.
 - [ ] `me_imports.py` can't see functions that are only stubs in the system's DLLs.

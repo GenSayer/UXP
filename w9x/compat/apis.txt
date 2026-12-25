@@ -58,7 +58,7 @@ uxtheme    IsAppThemed                 s
 uxtheme    IsThemeBackgroundPartiallyTransparent s
 uxtheme    OpenThemeData               s
 # Unicode APIs that are stubs on 9x: route through unicows.dll
-advapi32   CryptAcquireContextW        F
+advapi32   CryptAcquireContextW        F4
 advapi32   RegCreateKeyExW             u
 advapi32   RegDeleteKeyW               u
 advapi32   RegDeleteValueW             u
@@ -390,9 +390,9 @@ ole32      PropVariantClear            f
 # also missing before OSR 2
 kernel32   GetDiskFreeSpaceExA         F
 comctl32   InitCommonControlsEx        f
-advapi32   CryptAcquireContextA        s
-advapi32   CryptGenRandom              s
-advapi32   CryptReleaseContext         s
+advapi32   CryptAcquireContextA        F4
+advapi32   CryptGenRandom              F4
+advapi32   CryptReleaseContext         F4
 # DLLs that are not part of them. EVERY function used from these must be
 # listed, or the program won't load. 50 = ERROR_NOT_SUPPORTED.
 crypt32    CertCloseStore              s

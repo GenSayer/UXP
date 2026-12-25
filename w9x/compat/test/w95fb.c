@@ -78,6 +78,10 @@ static void rng(void)
     ok("SHA-256(a million a)", o[0] == 0xcd && o[1] == 0xc7 && o[31] == 0xd0);
     printf("CryptoAPI: %s\n", CryptAcquireContextA(&p, 0, 0, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT) &&
            CryptGenRandom(p, 8, a) ? "works" : "missing or refused");
+    ok("CryptAcquireContextW, silent", w9x_CryptAcquireContextW(&p, 0, 0, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT | CRYPT_SILENT));
+    printf("provider: %s\n", p == OWN_PROV ? "our own" : "the system's");
+    ok("CryptGenRandom", w9x_CryptGenRandom(p, 32, a) && w9x_CryptGenRandom(p, 32, b) && memcmp(a, b, 32));
+    ok("CryptReleaseContext", w9x_CryptReleaseContext(p, 0));
     t0 = GetTickCount();
     own_random(a, 32);
     printf("own generator: first call %lu ms\n", GetTickCount() - t0);
@@ -240,7 +244,10 @@ int main(int argc, char **argv)
         ok("PropVariantClear", w9x_PropVariantClear(&pv) == S_OK && pv.vt == VT_EMPTY);
         CoUninitialize();
     }
-    utf8();
+    if ((ver & 0x80000000) ? HIBYTE(LOWORD(ver)) >= 10 : LOBYTE(ver) >= 4)
+        printf("UTF-8: the system's own conversion is used\n");
+    else
+        utf8();
     rng();
     printf(bad ? "%d FAILED\n" : "all passed\n", bad);
     return bad;

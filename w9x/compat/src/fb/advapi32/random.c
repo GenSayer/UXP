@@ -145,20 +145,45 @@ static void own_random(unsigned char *p, ULONG len)
     InterlockedExchange((LONG *)&lock, 0);
 }
 
-BOOLEAN WINAPI w9x_SystemFunction036(PVOID buf, ULONG len)
+/* --- CryptoAPI, for random numbers only ---
+   Before Windows 98 and NT 4 it is missing or may refuse to work. Callers that
+   only want random numbers (no key container, CRYPT_VERIFYCONTEXT) get this
+   provider then; it can do nothing else. Bookmarks need it for their ids. */
+static DWORD own_prov[16];
+#define OWN_PROV ((HCRYPTPROV)own_prov)
+
+typedef BOOL (WINAPI *ACQUIRE)(HCRYPTPROV *, LPCSTR, LPCSTR, DWORD, DWORD);
+typedef BOOL (WINAPI *GENRANDOM)(HCRYPTPROV, DWORD, BYTE *);
+typedef BOOL (WINAPI *RELEASE)(HCRYPTPROV, DWORD);
+
+/* Older CryptoAPI doesn't know CRYPT_SILENT and fails: retry without it. */
+static BOOL real_acquire(HCRYPTPROV *prov, LPCSTR cont, LPCSTR name, DWORD type, DWORD flags)
 {
-    static HCRYPTPROV prov;
-    unsigned char *p = (unsigned char *)buf;
-    if (!prov && !CryptAcquireContextA(&prov, 0, 0, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT | CRYPT_SILENT) &&
-        !CryptAcquireContextA(&prov, 0, 0, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT))
-        prov = 0;
-    if (!prov || !CryptGenRandom(prov, len, p))
-        own_random(p, len);
-    return TRUE;
+    ACQUIRE f = (ACQUIRE)w9xu_real("advapi32.dll", "CryptAcquireContextA");
+    if (!f) {
+        SetLastError(ERROR_CALL_NOT_IMPLEMENTED);
+        return FALSE;
+    }
+    return f(prov, cont, name, type, flags) ||
+           ((flags & CRYPT_SILENT) && f(prov, cont, name, type, flags & ~CRYPT_SILENT));
 }
 
-/* CryptAcquireContextW: unicows' version fails on flags older CryptoAPI
-   doesn't know (CRYPT_SILENT). Convert the names and retry without it. */
+BOOL WINAPI w9x_CryptAcquireContextA(HCRYPTPROV *prov, LPCSTR cont, LPCSTR name,
+                                     DWORD type, DWORD flags)
+{
+    DWORD e;
+    if (real_acquire(prov, cont, name, type, flags))
+        return TRUE;
+    e = GetLastError();
+    if (prov && !cont && type == PROV_RSA_FULL && (flags & CRYPT_VERIFYCONTEXT)) {
+        *prov = OWN_PROV;
+        return TRUE;
+    }
+    w9xu_logf("CryptAcquireContext-failed", cont ? cont : "", e);
+    SetLastError(e);
+    return FALSE;
+}
+
 BOOL WINAPI w9x_CryptAcquireContextW(HCRYPTPROV *prov, LPCWSTR cont, LPCWSTR provname,
                                      DWORD type, DWORD flags)
 {
@@ -172,14 +197,36 @@ BOOL WINAPI w9x_CryptAcquireContextW(HCRYPTPROV *prov, LPCWSTR cont, LPCWSTR pro
         WideCharToMultiByte(CP_ACP, 0, provname, -1, p, sizeof p, 0, 0);
         pa = p;
     }
-    if (CryptAcquireContextA(prov, ca, pa, type, flags))
+    return w9x_CryptAcquireContextA(prov, ca, pa, type, flags);
+}
+
+BOOL WINAPI w9x_CryptGenRandom(HCRYPTPROV prov, DWORD len, BYTE *buf)
+{
+    GENRANDOM f;
+    if (prov == OWN_PROV) {
+        own_random(buf, len);
         return TRUE;
-    if ((flags & CRYPT_SILENT) && CryptAcquireContextA(prov, ca, pa, type, flags & ~CRYPT_SILENT))
-        return TRUE;
-    {
-        DWORD e = GetLastError();
-        w9xu_logf("CryptAcquireContextW-failed", ca ? ca : "", e);
-        SetLastError(e);
     }
-    return FALSE;
+    f = (GENRANDOM)w9xu_real("advapi32.dll", "CryptGenRandom");
+    return f && f(prov, len, buf);
+}
+
+BOOL WINAPI w9x_CryptReleaseContext(HCRYPTPROV prov, DWORD flags)
+{
+    RELEASE f;
+    if (prov == OWN_PROV)
+        return TRUE;
+    f = (RELEASE)w9xu_real("advapi32.dll", "CryptReleaseContext");
+    return f && f(prov, flags);
+}
+
+BOOLEAN WINAPI w9x_SystemFunction036(PVOID buf, ULONG len)
+{
+    static HCRYPTPROV prov;
+    HCRYPTPROV h;
+    if (!prov)
+        prov = real_acquire(&h, 0, 0, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT | CRYPT_SILENT) ? h : OWN_PROV;
+    if (!w9x_CryptGenRandom(prov, len, (BYTE *)buf))
+        own_random((unsigned char *)buf, len);
+    return TRUE;
 }
