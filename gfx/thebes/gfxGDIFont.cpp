@@ -178,6 +178,55 @@ gfxGDIFont::Measure(const gfxTextRun *aTextRun,
     return metrics;
 }
 
+// Windows 9x lets the display have different horizontal and vertical DPI
+// (DPILogicalX/DPILogicalY). GDI then draws TrueType text wider or narrower
+// than its pixel height, while Gecko lays out everything else with the
+// vertical DPI alone, so text did not match the rest of the page. Returns
+// LOGPIXELSY / LOGPIXELSX, or 1.0 on a square display.
+static double
+NonSquareDisplayRatio()
+{
+    static double sRatio = 0.0;
+    if (sRatio == 0.0) {
+        sRatio = 1.0;
+        HDC dc = ::GetDC(nullptr);
+        if (dc) {
+            int dpiX = ::GetDeviceCaps(dc, LOGPIXELSX);
+            int dpiY = ::GetDeviceCaps(dc, LOGPIXELSY);
+            if (dpiX > 0 && dpiY > 0 && dpiX != dpiY) {
+                sRatio = double(dpiY) / double(dpiX);
+            }
+            ::ReleaseDC(nullptr, dc);
+        }
+    }
+    return sRatio;
+}
+
+// The lfWidth (GDI's average character width) that makes a TrueType font
+// as wide as it would be on a square display, so glyphs keep the shape
+// Gecko lays them out with. 0 if the font has no OS/2 table.
+static LONG
+SquarePixelFontWidth(HFONT aFont, gfxFloat aSize)
+{
+    AutoDC dc;
+    AutoSelectFont selectFont(dc.GetDC(), aFont);
+    const DWORD kOS2 = DWORD('O') | (DWORD('S') << 8) |
+                       (DWORD('/') << 16) | (DWORD('2') << 24);
+    uint8_t avg[2];
+    OUTLINETEXTMETRICW otm;
+    if (::GetFontData(dc.GetDC(), kOS2, 2, avg, 2) != 2 ||
+        ::GetOutlineTextMetricsW(dc.GetDC(), sizeof(otm), &otm) == 0 ||
+        otm.otmEMSquare == 0) {
+        return 0;
+    }
+    int16_t xAvgCharWidth = int16_t((avg[0] << 8) | avg[1]);
+    if (xAvgCharWidth <= 0) {
+        return 0;
+    }
+    return std::max<LONG>(1, LONG(ROUND(xAvgCharWidth * aSize /
+                                        otm.otmEMSquare)));
+}
+
 void
 gfxGDIFont::Initialize()
 {
@@ -241,6 +290,22 @@ gfxGDIFont::Initialize()
     mAdjustedSize = ROUND(mAdjustedSize);
     FillLogFont(logFont, mAdjustedSize, wantFakeItalic && !useCairoFakeItalic);
     mFont = ::CreateFontIndirectW(&logFont);
+
+    // Non-square display (Windows 9x): ask GDI for square glyphs. Cairo
+    // keeps this width (scaled) for the fonts it makes from logFont.
+    if (mFont && mAdjustedSize > 0.0 && NonSquareDisplayRatio() != 1.0) {
+        LONG width = SquarePixelFontWidth(mFont, mAdjustedSize);
+        if (width > 0) {
+            logFont.lfWidth = width;
+            HFONT square = ::CreateFontIndirectW(&logFont);
+            if (square) {
+                ::DeleteObject(mFont);
+                mFont = square;
+            } else {
+                logFont.lfWidth = 0;
+            }
+        }
+    }
 
     mMetrics = new gfxFont::Metrics;
     ::memset(mMetrics, 0, sizeof(*mMetrics));

@@ -401,6 +401,19 @@ _win32_scaled_font_set_identity_transform (HDC hdc)
     return CAIRO_STATUS_SUCCESS;
 }
 
+/* Darkside: on a Windows 9x display with different horizontal and vertical
+ * DPI, Gecko gives the face's LOGFONT an explicit lfWidth so GDI draws
+ * square glyphs. Keep the same width-to-height proportion for the fonts made
+ * here at other heights (0 keeps GDI's default). */
+static LONG
+_cairo_win32_proportional_lfwidth (const LOGFONTW *face_logfont, int height)
+{
+    if (face_logfont->lfWidth == 0 || face_logfont->lfHeight == 0)
+	return 0;
+    return (LONG) _cairo_lround ((double) face_logfont->lfWidth * height /
+				 abs (face_logfont->lfHeight));
+}
+
 static cairo_status_t
 _win32_scaled_font_get_scaled_hfont (cairo_win32_scaled_font_t *scaled_font,
 				     HFONT *hfont_out)
@@ -408,7 +421,8 @@ _win32_scaled_font_get_scaled_hfont (cairo_win32_scaled_font_t *scaled_font,
     if (!scaled_font->scaled_hfont) {
 	LOGFONTW logfont = scaled_font->logfont;
 	logfont.lfHeight = -scaled_font->logical_size;
-	logfont.lfWidth = 0;
+	logfont.lfWidth = _cairo_win32_proportional_lfwidth (&scaled_font->logfont,
+							     scaled_font->logical_size);
 	logfont.lfEscapement = 0;
 	logfont.lfOrientation = 0;
 	logfont.lfQuality = scaled_font->quality;
@@ -461,7 +475,8 @@ _win32_scaled_font_get_unscaled_hfont (cairo_win32_scaled_font_t *scaled_font,
 
 	logfont = scaled_font->logfont;
 	logfont.lfHeight = -scaled_font->em_square;
-	logfont.lfWidth = 0;
+	logfont.lfWidth = _cairo_win32_proportional_lfwidth (&scaled_font->logfont,
+							     scaled_font->em_square);
 	logfont.lfEscapement = 0;
 	logfont.lfOrientation = 0;
 	logfont.lfQuality = scaled_font->quality;
