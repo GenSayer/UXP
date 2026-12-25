@@ -12,6 +12,8 @@ PKG=$(ls "$OBJ"/dist/darkside-*.win32.7z | head -1)
 BR="$SRC/application/palemoon/branding/darkside"
 W=$(mktemp -d)
 7z x -y -o"$W" "$PKG" > /dev/null
+# Windows 95 can't load DLLs with a TLS directory
+python3 "$SRC/w9x/tools/notls.py" "$W/darkside" > /dev/null
 # fixed, non-overlapping DLL bases: no load-time relocation on 9x
 python3 "$SRC/w9x/tools/rebase.py" "$W/darkside" > /dev/null
 cp "$UNICOWS" "$W/darkside/unicows.dll"
