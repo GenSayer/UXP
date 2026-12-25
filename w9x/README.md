@@ -24,9 +24,9 @@ Known limits:
   `OpenThread`), so the hang profiler doesn't sample other threads there.
 - Windows 95 (OSR 2) and NT 3.51 (SP5) support is new and has had little
   testing. Both need `msvcrt.dll` 5.0 or later (or NT 4 SP6a's), which they
-  don't come with. See `WIN95-NT351-PLAN.md`.
+  don't come with. See `NOTES.md`.
 - NT 4.0 needs SP6a, but not IE 4. It was tested in a VM only; printing was not
-  tested there. See `NT4-PLAN.md`.
+  tested there. See `NOTES.md`.
 - The code is compiled for Pentium II, because NT 4.0 doesn't enable SSE. Media
   code uses SSE where the system supports it. Without SSE2 the optimizing
   JavaScript compiler (Ion) is off, so scripts are slower.
