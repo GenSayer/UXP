@@ -108,10 +108,13 @@ on NT 4 and older, `f3` on NT 3.x only.
   has the Cirrus and PCnet drivers.
 - Me may not find the PCI bus (16 colours, no network). Device Manager > Plug and Play
   BIOS > Update Driver > show all hardware > "PCI bus", then restart.
+- To find SSE code that isn't guarded, use a CPU on which NT 4 leaves SSE off:
+  `VMCPU=pentium3,+sse2,vendor=AuthenticAMD`. With the default CPU `intlfxsr.sys` turns
+  SSE on, and unguarded code works. `ssetest.c` must report exception `c000001d`.
 
 ## Open
 
-- Get the random number generator reviewed, and measure it on real hardware.
+- Measure the random number generator on real hardware.
 - Without SSE2 the optimizing JavaScript compiler is off. The JavaScript test took about
   30 s on NT 4 and 2-3 s on Me in the VM. Drivers can add the missing support, and
   Darkside could use SSE when one is running. How to tell that reliably is open; trying

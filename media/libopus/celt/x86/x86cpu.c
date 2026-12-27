@@ -34,6 +34,7 @@
 #include "main.h"
 #include "pitch.h"
 #include "x86cpu.h"
+#include "mozilla/OSSavesSSE.h"
 
 #if (defined(OPUS_X86_MAY_HAVE_SSE) && !defined(OPUS_X86_PRESUME_SSE)) || \
   (defined(OPUS_X86_MAY_HAVE_SSE2) && !defined(OPUS_X86_PRESUME_SSE2)) || \
@@ -104,7 +105,8 @@ static void opus_cpu_feature_check(CPU_Feature *cpu_feature)
     cpuid(info, 0);
     nIds = info[0];
 
-    if (nIds >= 1){
+    /* All of these need the OS to save the SSE registers. */
+    if (nIds >= 1 && MozOSSavesSSE()){
         cpuid(info, 1);
         cpu_feature->HW_SSE = (info[3] & (1 << 25)) != 0;
         cpu_feature->HW_SSE2 = (info[3] & (1 << 26)) != 0;

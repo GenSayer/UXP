@@ -10,7 +10,13 @@
    work whose length depends on interrupts, the caches, the disk and the other
    programs, together with state that differs between computers and runs. Output
    is SHA-256(key, counter); the key is replaced after every request, so earlier
-   output can't be worked out from memory. */
+   output can't be worked out from memory.
+
+   Limits: the seed is gathered once per process and its quality isn't checked.
+   Later requests add only one reading of the cycle counter, no new seed. In an
+   emulator or virtual machine the timing can vary much less than on real
+   hardware, which makes the seed easier to guess. We accept that because these
+   systems have nothing better to offer. */
 static unsigned char key[32];
 static ULONG counter;
 static volatile LONG lock;
