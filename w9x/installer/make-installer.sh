@@ -16,7 +16,7 @@ W=$(mktemp -d)
 python3 "$SRC/w9x/tools/rebase.py" "$W/darkside" > /dev/null
 cp "$UNICOWS" "$W/darkside/unicows.dll"
 sed 's/$/\r/' "$HERE/README-W9X.TXT" > "$W/darkside/README-W9X.TXT"
-{ cat "$HERE/license-header.txt"; echo; cat "$SRC/nsprpub/LICENSE"; } | sed 's/$/\r/' > "$W/darkside/LICENSE.TXT"
+{ cat "$HERE/license-header.txt"; echo; cat "$SRC/nsprpub/LICENSE"; echo; echo; cat "$SRC/modules/freetype2/docs/GPLv2.TXT"; } | tr -d "\r\f" | sed 's/$/\r/' > "$W/darkside/LICENSE.TXT"
 cp "$BR/firefox.ico" "$W/darkside/setup.ico"
 cp "$BR/wizWatermark.bmp" "$W/darkside/setup-side.bmp"
 cp "$BR/wizHeader.bmp" "$W/darkside/setup-header.bmp"

@@ -1,5 +1,5 @@
 /* TryEnterCriticalSection for Windows 98/Me, where the export is a stub.
-   Adapted from KernelEx (C) Xeno86 and contributors, GPL v2 or later. */
+   Adapted from KernelEx (C) Xeno86 and contributors, GPL v2 only. */
 #include "w9xutil.h"
 
 typedef struct {

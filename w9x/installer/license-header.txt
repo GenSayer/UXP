@@ -14,7 +14,8 @@ under the Mozilla Public License 2.0 (below). Other parts:
   Composer skins come from XPFE-Classic for SeaMonkey by Exalm (MPL 2.0),
   with images from the Mozilla 1.4 Classic theme (MPL 1.1 / GPL 2.0 /
   LGPL 2.1).
-- Parts of the w9xcompat layer are adapted from KernelEx (GPL v2 or later).
+- Parts of the w9xcompat layer are adapted from KernelEx (GPL v2 only; the
+  GPL v2 text is at the end of this file).
 
 Website: https://milocomputing.github.io/darkside/
 Source for all of it: https://github.com/MiloComputing/UXP/tree/darkside
