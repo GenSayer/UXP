@@ -1,6 +1,6 @@
 /* Fixes for kernel32 functions that exist on Windows 9x but behave
    differently from NT. Mostly adapted from KernelEx (C) Xeno86 and
-   contributors, GPL v2 or later. All are used only on 9x (mode F). */
+   contributors, GPL v2 only. All are used only on 9x (mode F). */
 #include "w9xutil.h"
 
 /* These functions are themselves thunked in this library, so the real ones
