@@ -227,11 +227,14 @@ Section "Install"
     ; Program Manager came to the front, with Uninstall selected
     BringToFront
   ${Else}
-    ; shortcuts for all users on NT (no difference on 9x). Setup used to make
-    ; them only for whoever installed: remove those first.
+    ; Setup used to make the shortcuts only for whoever installed: remove
+    ; those first. On NT they are now for all users. Not on 9x: with user
+    ; profiles off (the default), Windows 98 leaves All Users out of the Start menu.
     Delete "$DESKTOP\${APPNAME}.lnk"
     RMDir /r "$SMPROGRAMS\${APPNAME}"
-    SetShellVarContext all
+    ${If} ${IsNT}
+      SetShellVarContext all
+    ${EndIf}
     CreateDirectory "$SMPROGRAMS\${APPNAME}"
     CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME}.lnk" "$INSTDIR\${EXE}"
     CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME} Mail & Newsgroups.lnk" "$INSTDIR\${EXE}" "-mail"
@@ -344,9 +347,11 @@ Section "Uninstall"
   ${Else}
     Delete "$DESKTOP\${APPNAME}.lnk"
     RMDir /r "$SMPROGRAMS\${APPNAME}"
-    SetShellVarContext all
-    Delete "$DESKTOP\${APPNAME}.lnk"
-    RMDir /r "$SMPROGRAMS\${APPNAME}"
+    ${If} ${IsNT}
+      SetShellVarContext all
+      Delete "$DESKTOP\${APPNAME}.lnk"
+      RMDir /r "$SMPROGRAMS\${APPNAME}"
+    ${EndIf}
   ${EndIf}
   DeleteRegValue HKCU "${RUNKEY}" "${RUNVALUE}"
   DeleteRegKey HKLM "${REGKEY}"

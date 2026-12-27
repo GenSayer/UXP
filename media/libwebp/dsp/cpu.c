@@ -12,6 +12,7 @@
 // Author: Christian Duvivier (cduvivier@google.com)
 
 #include "../dsp/dsp.h"
+#include "mozilla/OSSavesSSE.h"
 
 #if defined(WEBP_HAVE_NEON_RTCD)
 #include <stdio.h>
@@ -126,6 +127,10 @@ static int x86CPUInfo(CPUFeature feature) {
   int max_cpuid_value;
   int cpu_info[4];
   int is_intel = 0;
+
+  // SSE and AVX need an OS that saves their registers (Windows 95 and NT 4
+  // don't).
+  if (!MozOSSavesSSE()) return 0;
 
   // get the highest feature value cpuid supports
   GetCPUInfo(cpu_info, 0);

@@ -12,7 +12,10 @@ QEMU, never on real old hardware.
   (`mfbt/OSSavesSSE.h`). 95 and NT before 5.0 don't save the SSE registers when they
   switch threads. MMX is fine.
 - Build with `-march=pentium2`. With `pentium3` the compiler puts SSE instructions
-  everywhere, and they crash on NT 4.
+  everywhere, and they crash on NT 4. After changing `-march`, clobber: `js/src` and
+  NSS keep their old objects otherwise.
+- Setup may use `SetShellVarContext all` only on NT. With user profiles off, the
+  default, Windows 98 leaves the All Users folder out of the Start menu.
 - After merging from upstream, look for new `cpuid` checks, `HWND_MESSAGE` windows and
   `Local\` or `Global\` object names, and run the import checks below.
 
