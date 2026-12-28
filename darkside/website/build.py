@@ -7,12 +7,12 @@ import sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/site"
 SITE = "https://milocomputing.github.io/darkside/"
 REPO = "https://github.com/MiloComputing/UXP"
-VERSION = "35.0.0"
-TAG = "darkside-35.0.0"
-DATE = "December 22, 2026"
+VERSION = "35.1.1"
+TAG = "darkside-35.1.1"
+DATE = "December 29, 2026"
 DL = REPO + "/releases/download/" + TAG + "/"
-SETUP = "darkside-35.0.0-setup.exe"
-ZIP = "darkside-35.0.0.zip"
+SETUP = "darkside-35.1.1-setup.exe"
+ZIP = "darkside-35.1.1.zip"
 SETUP_MB = "46.7 MB"
 ZIP_MB = "59.5 MB"
 SHA_SETUP = "9ea27b0fe4b7cf62ac07bb50dcbd7e6d200ce26da1879b74f699d9b8f08cc636"
@@ -30,6 +30,12 @@ NAV = [
 ]
 
 NEWS = [
+    ("December 29, 2026", "Darkside 35.1.1: now for Windows 95 and NT too",
+     "Darkside now runs on Windows 95, Windows NT 3.51 and Windows NT 4.0 as well as on 98 and Me, "
+     "thanks to GenSayer. The version number now follows Pale Moon's, so add-ons for Pale Moon 35.1 "
+     "install. This release also fixes rotated text and a crash in Ogg Theora video on Windows 98 and Me, "
+     "and needs only a Pentium II.",
+     "releases.html#r351"),
     ("December 22, 2026", "Darkside 35.0.0 is here",
      "After twenty test builds, the first full release of Darkside is ready for Windows 98 SE "
      "and Windows Me. New in this release: a Start Page with search, weather, stocks and news; "
@@ -61,14 +67,14 @@ def page(name, title, body, sidebar_extra=""):
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>%(title)s</title>
-<meta name="description" content="Darkside: a free internet suite for Windows 98 and Windows Me, in the style of Netscape 7 and the Mozilla Suite.">
+<meta name="description" content="Darkside: a free internet suite for Windows 95, 98, Me and NT, in the style of Netscape 7 and the Mozilla Suite.">
 <link rel="stylesheet" type="text/css" href="style.css">
 <link rel="icon" href="favicon.ico">
 <link rel="alternate" type="application/rss+xml" title="Darkside News" href="news.rss">
 </head>
 <body>
 <div id="page">
-<a href="index.html"><img id="masthead" src="images/masthead.png" width="760" height="100" alt="Darkside: internet suite for Windows 98 and Me"></a>
+<a href="index.html"><img id="masthead" src="images/masthead.png" width="760" height="100" alt="Darkside: internet suite for Windows 95, 98, Me and NT"></a>
 <div id="nav">%(nav)s</div>
 <div id="columns">
 <div id="sidebar">
@@ -90,6 +96,11 @@ def page(name, title, body, sidebar_extra=""):
 <li><a href="support.html#issues">Known problems</a></li>
 <li><a href="support.html#report">Report a problem</a></li>
 </ul></div></div>
+<div class="sbox"><h3>Also from Milo Software</h3><div class="in" style="text-align:center">
+<a href="../dusk/"><img src="../dusk/buttons/dusk-88x31.gif" width="88" height="31" alt="Dusk Codec Pack"></a><br>
+<a href="../dusk/">Dusk Codec Pack</a>: modern video and audio for Windows 98 and Me<br>
+<a href="../">Milo Software home</a>
+</div></div>
 <div class="sbox"><h3>Spread the Word</h3><div class="in" style="text-align:center">
 <a href="buttons.html"><img src="buttons/darkside-anim-88x31.gif" width="88" height="31" alt="Darkside"></a><br>
 <a href="buttons.html">Add a button to your site</a>
@@ -104,9 +115,9 @@ def page(name, title, body, sidebar_extra=""):
 <div class="buttons">
 <a href="buttons.html"><img src="buttons/darkside-best-88x31.gif" width="88" height="31" alt="Best viewed with Darkside"></a>
 <a href="download.html"><img src="buttons/darkside-88x31.gif" width="88" height="31" alt="Darkside: get it free"></a>
-<a href="download.html"><img src="buttons/darkside-win9x-88x31.gif" width="88" height="31" alt="Darkside for Windows 98 and Me"></a>
+<a href="download.html"><img src="buttons/darkside-win9x-88x31.gif" width="88" height="31" alt="Darkside for Windows 9x and NT"></a>
 </div>
-&copy; 2026 Milo Software. Darkside is free software under the Mozilla Public License 2.0 and other free licenses (<a href="about.html#credits">credits</a>).<br>
+&copy; 2026 <a href="../">Milo Software</a>. Darkside is free software under the Mozilla Public License 2.0 and other free licenses (<a href="about.html#credits">credits</a>).<br>
 Darkside is an independent project, not affiliated with Netscape, Mozilla, Moonchild Productions or Microsoft.
 </div>
 </div>
@@ -127,12 +138,12 @@ def news_html(limit=None):
 INDEX = """
 <h1>Welcome to Darkside</h1>
 <div class="shot"><a href="screenshots.html"><img src="shots/navigator-t.png" width="200" height="150" alt="Darkside Navigator"></a><br>Navigator on Windows Me</div>
-<p class="lead">Darkside is a free internet suite for Windows 98 and Windows Me. It brings
+<p class="lead">Darkside is a free internet suite for Windows 95, 98 and Me and Windows NT 3.51 and 4.0. It brings
 together a web browser, mail and newsgroups, a web page editor, an address book and IRC
 chat, laid out like Netscape 7 and the Mozilla Suite.</p>
 <p>Underneath is the UXP engine that Pale Moon uses, so Darkside reads today's web: modern
 HTML and CSS, current JavaScript, and secure sites over TLS 1.3. It runs natively on
-Windows 9x, without KernelEx or other add-on layers.</p>
+Windows 9x and NT, without KernelEx or other add-on layers.</p>
 <p><a href="download.html"><b>Download Darkside %(version)s</b></a> &middot;
 <a href="features.html">See what's in it</a> &middot; <a href="screenshots.html">Screenshots</a></p>
 <div class="clear"></div>
@@ -152,8 +163,8 @@ Windows 9x, without KernelEx or other add-on layers.</p>
 
 <h2>System requirements</h2>
 <ul class="plain">
-<li>Windows 98 Second Edition or Windows Me (also runs on Windows 2000 and later)</li>
-<li>Pentium III or newer processor</li>
+<li>Windows 95 OSR 2, 98 Second Edition, Me, NT 3.51 or NT 4.0 (also runs on Windows 2000 and later)</li>
+<li>Pentium II or newer processor</li>
 <li>128 MB of memory; 256 MB recommended</li>
 <li>About 140 MB of disk space</li>
 </ul>
@@ -218,7 +229,7 @@ under Edit &gt; Preferences &gt; Advanced &gt; System.</p>
 <h2><a name="engine">Under the hood</a></h2>
 <ul class="plain">
 <li>The UXP platform (the engine of Pale Moon 35), built for Windows 9x with MinGW.</li>
-<li>A compatibility layer that supplies the Windows functions 9x lacks, so no KernelEx is needed.</li>
+<li>A compatibility layer that supplies the Windows functions that 95, 98, Me and NT 3.51 and 4.0 lack, so no KernelEx is needed.</li>
 <li>TLS 1.3 and an up-to-date certificate list for secure sites.</li>
 <li>Bundled fonts for pages that expect them, and careful text drawing on 9x.</li>
 </ul>
@@ -255,12 +266,12 @@ DOWNLOAD = """
 <h1>Download Darkside</h1>
 <div class="bigdl">
 <span class="ver">Darkside %(version)s</span><br>
-<span class="meta">Released %(date)s &middot; Windows 98 SE, Windows Me and later &middot; Free</span><br><br>
+<span class="meta">Released %(date)s &middot; Windows 95, 98, Me, NT 3.51, NT 4.0 and later &middot; Free</span><br><br>
 <a href="%(dl)s%(setup)s">Download the installer</a> <span class="meta">(%(setup)s, %(setupmb)s)</span><br>
 <a href="%(dl)s%(zip)s">Download the portable copy</a> <span class="meta">(%(zip)s, %(zipmb)s)</span>
 </div>
-<p>This is the first full release of Darkside. See the
-<a href="releases.html#r35">release notes</a> for what's new.</p>
+<p>Darkside %(version)s adds Windows 95 and Windows NT. See the
+<a href="releases.html#r351">release notes</a> for what's new.</p>
 
 <h2>Installing</h2>
 <ol>
@@ -268,7 +279,11 @@ DOWNLOAD = """
 <li>Choose a folder (normally <code>C:\\Program Files\\Darkside</code>) and whether to turn on Quick Launch.</li>
 <li>Darkside starts when setup finishes. The first start sets up your profile and takes a while; the splash screen stays up until the Navigator window appears.</li>
 </ol>
-<p>Darkside 35.0.0 installs over any test build and keeps your bookmarks, mail and settings.</p>
+<p>Darkside %(version)s installs over 35.0.0 or any test build and keeps your bookmarks, mail and settings.</p>
+<p><b>Windows 95 and NT 3.51</b> also need <code>MSVCRT.DLL</code>, which they don't come with. It is part of
+Microsoft's Visual C++ 6.0 run-time files (<code>VCREDIST.EXE</code>), and many other programs install it too.
+Setup checks for it. <b>On Windows NT</b>, run setup as an administrator; the shortcuts are then made for all
+users. On NT 4.0, install Service Pack 6a first.</p>
 
 <h2>Portable copy</h2>
 <p>The zip holds the same suite, unpacked. Extract it anywhere, including a removable
@@ -282,15 +297,15 @@ drive, and run <code>darkside.exe</code>. Keep <code>unicows.dll</code> next to 
 <h2>System requirements</h2>
 <table class="data">
 <tr><th style="width:150px">Item</th><th>Requirement</th></tr>
-<tr><td>Windows</td><td>98 Second Edition or Me. Windows 2000, XP and later also work. The first edition of Windows 98 is untested.</td></tr>
-<tr class="alt"><td>Processor</td><td>Pentium III or newer (the build uses SSE)</td></tr>
+<tr><td>Windows</td><td>95 OSR 2, 98 Second Edition, Me, NT 3.51 or NT 4.0 with Service Pack 6a. Windows 2000, XP and later also work. Windows 95 before OSR 2 and the first edition of Windows 98 are untested. NT 3.5 and earlier are not supported.</td></tr>
+<tr class="alt"><td>Processor</td><td>Pentium II or newer</td></tr>
 <tr><td>Memory</td><td>128 MB minimum, 256 MB recommended</td></tr>
 <tr class="alt"><td>Disk space</td><td>About 140 MB</td></tr>
-<tr><td>Extras</td><td>None. KernelEx is not needed and is best left off for Darkside.</td></tr>
+<tr><td>Extras</td><td>Windows 95 and NT 3.51: <code>MSVCRT.DLL</code> from the Visual C++ 6.0 run-time files. Otherwise none. KernelEx is not needed and is best left off for Darkside.</td></tr>
 </table>
 
 <h2>Older builds and source code</h2>
-<p>The test builds that led up to 35.0.0 are on <a href="%(repo)s/releases">GitHub</a>. The source
+<p>Darkside 35.0.0 and the test builds that led up to it are on <a href="%(repo)s/releases">GitHub</a>. The source
 code is on <a href="%(repo)s/tree/darkside">GitHub</a>.</p>
 """ % {"version": VERSION, "date": DATE, "dl": DL, "setup": SETUP, "zip": ZIP,
        "setupmb": SETUP_MB, "zipmb": ZIP_MB, "shasetup": SHA_SETUP, "shazip": SHA_ZIP,
@@ -301,6 +316,29 @@ RELEASES = """
 <p>What changed in each Darkside release. Downloads for the current release are on the
 <a href="download.html">download page</a>; the test builds are on
 <a href="%(repo)s/releases">GitHub</a>.</p>
+
+<h2><a name="r351">Darkside 35.1.1</a> <span class="small">December 29, 2026</span></h2>
+<p>Darkside now runs on Windows 95 and Windows NT as well as on 98 and Me. The version number
+now follows Pale Moon's, so add-ons made for Pale Moon 35.1 install.</p>
+<h3>New</h3>
+<ul class="plain">
+<li><b>Windows 95 (OSR 2), Windows NT 3.51 and Windows NT 4.0 (Service Pack 6a)</b>, contributed by GenSayer. Windows 95 and NT 3.51 need <code>MSVCRT.DLL</code> from Microsoft's Visual C++ 6.0 run-time files; setup checks for it. On NT, setup and Set as Default Browser need an administrator and apply to all users, and NT 3.51 gets a Program Manager group.</li>
+<li><b>The Classic theme is the default on Windows 95 and NT 3.51</b>, where it fits the rest of the system better. Modern stays the default elsewhere.</li>
+<li><b>Version 35.1.1</b>, matching Pale Moon, so add-ons that need Pale Moon 35.1 install.</li>
+</ul>
+<h3>Fixes</h3>
+<ul class="plain">
+<li><b>Rotated, slanted and mirrored text</b>, on pages and in canvas drawings, showed up as black boxes on Windows 98 and Me.</li>
+<li><b>Ogg Theora video</b> could crash Darkside on Windows 98 and Me.</li>
+<li>Web fonts on a page no longer scramble other text on Windows 98.</li>
+<li>Text lines up with the page on displays set to a non-square DPI.</li>
+<li>UXP fixes from roytam1's tree through December 24.</li>
+</ul>
+<h3>Changes</h3>
+<ul class="plain">
+<li>Darkside is now compiled for the Pentium II, so it also runs on Pentium II and Celeron processors, which lack SSE. It still uses SSE and SSE2 where the processor and Windows support them.</li>
+<li>LICENSE.TXT now includes the GNU General Public License version 2.</li>
+</ul>
 
 <h2><a name="r35">Darkside 35.0.0</a> <span class="small">December 22, 2026</span></h2>
 <p>The first full release of Darkside, after twenty test builds. It runs natively on
@@ -353,6 +391,8 @@ Windows 98 Second Edition and Windows Me, without KernelEx, and installs over an
 <h2>Known issues</h2>
 <ul class="plain">
 <li>Heavy sites are slow on hardware of the 9x era.</li>
+<li>Support for Windows 95 and NT 3.51 is new and has had little testing. NT 3.5 and earlier are not supported.</li>
+<li>On Windows NT 4.0 with a Pentium 4 or newer, scripts run slower than on 98 or Me, because NT 4.0 doesn't support SSE2.</li>
 <li>The first edition of Windows 98 is untested.</li>
 </ul>
 <p>More on the <a href="support.html#issues">support page</a>.</p>
@@ -364,6 +404,10 @@ SUPPORT = """
 Darkside window. This page covers common questions and how to report a problem.</p>
 
 <h2><a name="faq">Frequent questions</a></h2>
+<h3>Windows 95 or NT 3.51 says MSVCRT.DLL is missing</h3>
+<p>Those two don't come with it. Install Microsoft's Visual C++ 6.0 run-time files
+(<code>VCREDIST.EXE</code>), or copy <code>MSVCRT.DLL</code> version 5.0 or later next to
+<code>darkside.exe</code>. The one on the Windows 95 CD is too old.</p>
 <h3>Do I need KernelEx?</h3>
 <p>No. Darkside brings its own compatibility layer. If KernelEx is installed, leave it
 turned off for <code>darkside.exe</code>.</p>
@@ -371,7 +415,8 @@ turned off for <code>darkside.exe</code>.</p>
 <p>The first start creates your profile and prepares its caches. Later starts are much
 quicker, and Quick Launch makes windows open almost at once.</p>
 <h3>Where is my profile?</h3>
-<p>On Windows 98 and Me, in <code>C:\\WINDOWS\\Application Data\\Darkside</code>. Darkside does not
+<p>On Windows 95, 98 and Me, in <code>C:\\WINDOWS\\Application Data\\Darkside</code>; on Windows NT,
+in the Application Data folder of your user profile. Darkside does not
 share a profile with Pale Moon or New Moon.</p>
 <h3>Can I use Pale Moon themes and add-ons?</h3>
 <p>Many work. Get them from <a href="https://addons.palemoon.org/">addons.palemoon.org</a>
@@ -393,6 +438,8 @@ from Pale Moon and can't be used without a server you run yourself.</p>
 <ul class="plain">
 <li>Heavy sites are slow on 9x-era hardware, and with 128 MB of memory much of the time goes to the swap file.</li>
 <li>On Windows 98 the hang profiler can only sample the main thread.</li>
+<li>Support for Windows 95 and NT 3.51 is new and has had little testing.</li>
+<li>On Windows NT 4.0 with a Pentium 4 or newer, scripts run slower than on 98 or Me (NT 4.0 doesn't support SSE2).</li>
 </ul>
 
 <h2><a name="report">Reporting a problem</a></h2>
@@ -415,7 +462,7 @@ BUTTONS_LIST = [
     ("darkside-88x31.gif", 88, 31, "Darkside: get it free", "download.html"),
     ("darkside-anim-88x31.gif", 88, 31, "Darkside internet suite", "index.html"),
     ("darkside-best-88x31.gif", 88, 31, "Best viewed with Darkside", "index.html"),
-    ("darkside-win9x-88x31.gif", 88, 31, "Darkside for Windows 98 and Me", "download.html"),
+    ("darkside-win9x-88x31.gif", 88, 31, "Darkside for Windows 9x and NT", "download.html"),
     ("darkside-light-88x31.gif", 88, 31, "Darkside internet suite", "index.html"),
     ("darkside-80x15.gif", 80, 15, "Darkside 35", "index.html"),
 ]
@@ -444,7 +491,8 @@ ABOUT = """
 <h1>About Darkside</h1>
 <p>Darkside began as a way to give Windows 98 and Windows Me a complete, current internet
 suite: one that looks and works like the suites those systems grew up with, but can still
-open today's web. It is made by <b>Milo Software</b>.</p>
+open today's web. Since version 35.1.1 it also runs on Windows 95 and Windows NT 3.51 and 4.0.
+It is made by <b>Milo Software</b>.</p>
 <p>Darkside is free software. It is built from the source code of several open projects,
 listed below with thanks.</p>
 
@@ -455,7 +503,8 @@ listed below with thanks.</p>
 <li><b>Ambassador</b> by Ascrod, the UXP port of <b>ChatZilla</b>, for IRC Chat (MPL 2.0), with icons from Mozilla 1.4.</li>
 <li>The <b>Modern</b> theme is based on Past Modern Revisited by Lootyhoof (MPL 2.0) with images from Mozilla 1.4's Modern theme.</li>
 <li>The <b>Classic</b> theme is based on XPFE-Classic for Pale Moon by FranklinDM and contributors (GPL 3) and XPFE-Classic for SeaMonkey by Exalm (MPL 2.0), with images from Mozilla 1.4's Classic theme.</li>
-<li>Parts of the Windows 9x compatibility layer are adapted from <b>KernelEx</b> (GPL 2 or later).</li>
+<li>Support for Windows 95 and Windows NT 3.51 and 4.0 by <b>GenSayer</b>.</li>
+<li>Parts of the Windows 9x compatibility layer are adapted from <b>KernelEx</b> (GPL 2).</li>
 <li>Mozilla 1.4 images are under the MPL 1.1, GPL 2.0 and LGPL 2.1.</li>
 </ul>
 <p>The full source code is on <a href="%(repo)s/tree/darkside">GitHub</a>.</p>
@@ -507,7 +556,8 @@ def rss():
     items = []
     from email.utils import format_datetime
     from datetime import datetime, timezone
-    dates = {"December 22, 2026": datetime(2026, 12, 22, 22, 0, tzinfo=timezone.utc),
+    dates = {"December 29, 2026": datetime(2026, 12, 29, 22, 0, tzinfo=timezone.utc),
+             "December 22, 2026": datetime(2026, 12, 22, 22, 0, tzinfo=timezone.utc),
              "December 18, 2026": datetime(2026, 12, 18, 14, 0, tzinfo=timezone.utc)}
     for i, (d, t, text, link) in enumerate(NEWS):
         url = link if link.startswith("http") else SITE + link
@@ -524,7 +574,7 @@ def rss():
 <channel>
   <title>Darkside News</title>
   <link>%s</link>
-  <description>News about Darkside, the internet suite for Windows 98 and Me.</description>
+  <description>News about Darkside, the internet suite for Windows 95, 98, Me and NT.</description>
   <language>en-us</language>
 %s
 </channel>
@@ -534,7 +584,7 @@ def rss():
 
 def main():
     pages = [
-        ("index.html", "Darkside: internet suite for Windows 98 and Me", INDEX),
+        ("index.html", "Darkside: internet suite for Windows 95, 98, Me and NT", INDEX),
         ("features.html", "Features - Darkside", FEATURES),
         ("screenshots.html", "Screenshots - Darkside", SCREENSHOTS),
         ("download.html", "Download - Darkside", DOWNLOAD),
