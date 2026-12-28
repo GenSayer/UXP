@@ -39,6 +39,9 @@ pref("general.useragent.app_version", "@MOZ_APP_VERSION@");
 // New profiles start with the bundled Modern theme (modern@darkside).
 // Safe mode and "Restore default" still use the built-in Strata theme.
 pref("extensions.initialSkin", "darkside-modern");
+// Windows 95 and NT 3.51 start with the Classic theme, which fits their
+// look better.
+pref("extensions.initialSkin.oldWindows", "darkside-classic");
 
 // Performance on Windows 9x-era machines:
 // - videos start only when you press play (news and video sites autoplay

@@ -2033,6 +2033,17 @@ this.XPIProvider = {
       // (extensions.initialSkin) if it ships one. The default theme stays
       // classic/1.0, which is what safe mode falls back to.
       let initialSkin = Preferences.get(PREF_EM_INITIAL_SKIN, "");
+      // Windows 95 and NT 3.51 can have their own first theme
+      // (extensions.initialSkin.oldWindows); NT 4.0 and later and 98/Me keep
+      // the normal one.
+      try {
+        let osName = Services.sysinfo.getProperty("name");
+        let osVersion = parseFloat(Services.sysinfo.getProperty("version"));
+        if (osName == "Windows_95" || (osName == "Windows_NT" && osVersion < 4)) {
+          initialSkin = Preferences.get(PREF_EM_INITIAL_SKIN + ".oldWindows",
+                                        initialSkin);
+        }
+      } catch (e) {}
       if (initialSkin && !Services.appinfo.inSafeMode &&
           !Services.prefs.prefHasUserValue(PREF_GENERAL_SKINS_SELECTEDSKIN) &&
           !Preferences.get(PREF_EM_INITIAL_SKIN + ".applied", false)) {
