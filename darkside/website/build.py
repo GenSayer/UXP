@@ -163,7 +163,7 @@ Windows 9x and NT, without KernelEx or other add-on layers.</p>
 
 <h2>System requirements</h2>
 <ul class="plain">
-<li>Windows 95 OSR 2, 98 Second Edition, Me, NT 3.51 or NT 4.0 (also runs on Windows 2000 and later)</li>
+<li>Windows 95 OSR 2, 98 Second Edition, Me, NT 3.51 SP5 or NT 4.0 SP6a (also runs on Windows 2000 and later)</li>
 <li>Pentium II or newer processor</li>
 <li>128 MB of memory; 256 MB recommended</li>
 <li>About 140 MB of disk space</li>
@@ -283,7 +283,7 @@ DOWNLOAD = """
 <p><b>Windows 95 and NT 3.51</b> also need <code>MSVCRT.DLL</code>, which they don't come with. It is part of
 Microsoft's Visual C++ 6.0 run-time files (<code>VCREDIST.EXE</code>), and many other programs install it too.
 Setup checks for it. <b>On Windows NT</b>, run setup as an administrator; the shortcuts are then made for all
-users. On NT 4.0, install Service Pack 6a first.</p>
+users. Install Service Pack 5 on NT 3.51 and Service Pack 6a on NT 4.0 first.</p>
 
 <h2>Portable copy</h2>
 <p>The zip holds the same suite, unpacked. Extract it anywhere, including a removable
@@ -297,7 +297,7 @@ drive, and run <code>darkside.exe</code>. Keep <code>unicows.dll</code> next to 
 <h2>System requirements</h2>
 <table class="data">
 <tr><th style="width:150px">Item</th><th>Requirement</th></tr>
-<tr><td>Windows</td><td>95 OSR 2, 98 Second Edition, Me, NT 3.51 or NT 4.0 with Service Pack 6a. Windows 2000, XP and later also work. Windows 95 before OSR 2 and the first edition of Windows 98 are untested. NT 3.5 and earlier are not supported.</td></tr>
+<tr><td>Windows</td><td>95 OSR 2, 98 Second Edition, Me, NT 3.51 with Service Pack 5 or NT 4.0 with Service Pack 6a. Windows 2000, XP and later also work. Windows 95 before OSR 2, NT 3.51 before Service Pack 5 and the first edition of Windows 98 are untested. NT 3.5 and earlier are not supported.</td></tr>
 <tr class="alt"><td>Processor</td><td>Pentium II or newer</td></tr>
 <tr><td>Memory</td><td>128 MB minimum, 256 MB recommended</td></tr>
 <tr class="alt"><td>Disk space</td><td>About 140 MB</td></tr>
@@ -322,7 +322,7 @@ RELEASES = """
 now follows Pale Moon's, so add-ons made for Pale Moon 35.1 install.</p>
 <h3>New</h3>
 <ul class="plain">
-<li><b>Windows 95 (OSR 2), Windows NT 3.51 and Windows NT 4.0 (Service Pack 6a)</b>, contributed by GenSayer. Windows 95 and NT 3.51 need <code>MSVCRT.DLL</code> from Microsoft's Visual C++ 6.0 run-time files; setup checks for it. On NT, setup and Set as Default Browser need an administrator and apply to all users, and NT 3.51 gets a Program Manager group.</li>
+<li><b>Windows 95 (OSR 2), Windows NT 3.51 (Service Pack 5) and Windows NT 4.0 (Service Pack 6a)</b>, contributed by GenSayer. Windows 95 and NT 3.51 need <code>MSVCRT.DLL</code> from Microsoft's Visual C++ 6.0 run-time files; setup checks for it. On NT, setup and Set as Default Browser need an administrator and apply to all users, and NT 3.51 gets a Program Manager group.</li>
 <li><b>The Classic theme is the default on Windows 95 and NT 3.51</b>, where it fits the rest of the system better. Modern stays the default elsewhere.</li>
 <li><b>Version 35.1.1</b>, matching Pale Moon, so add-ons that need Pale Moon 35.1 install.</li>
 </ul>

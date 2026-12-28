@@ -23,6 +23,8 @@ the zip into a folder of your own. On a Pentium 4 or newer, scripts run
 slower than on Windows 98 or Me, because NT 4.0 doesn't support SSE2.
 
 Windows 95 and Windows NT 3.51 support is new and has had little testing.
+Windows 95 needs OSR 2 and NT 3.51 needs Service Pack 5; earlier versions
+are untested.
 Both need a file that they don't come with, MSVCRT.DLL (Microsoft C Run-Time
 Library); later versions of Windows have it. It is part of Microsoft's Visual
 C++ 6.0 run-time files (VCREDIST.EXE, Microsoft article Q259403), and many
