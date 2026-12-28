@@ -109,6 +109,25 @@ Tried in QEMU with one processor. None of their code is in Darkside.
 
 WINSIMD is GPL-3.0: don't copy or link its code or headers.
 
+### WebAssembly
+
+It needs SSE2, so it works on 98 and Me with a Pentium 4 or newer, and on 95 and older NT
+only with a driver that passes the test above. The engine catches memory faults in
+WebAssembly code with `AddVectoredExceptionHandler`, which came with XP. Where that is
+missing (`compat` has a failing stub), `js/src/wasm/WasmSignalHandlers.cpp` does this
+instead:
+
+- Every call into WebAssembly puts a handler on the thread's own chain (`fs:0`).
+- No other thread suspends the script to interrupt it. The code checks the interrupt flag
+  at the start of functions and loops, and runs `ud2` if it is set. The handler sends that
+  to the engine's interrupt code.
+
+`HaveFaultHandling()` says whether WebAssembly can work, `HaveSignalHandlers()` still
+whether the XP way is in use. asm.js takes the same path.
+
+`w9x/compat/test/wasmtest.cfg` runs the engine's own WebAssembly tests in the browser; how
+to is at its top.
+
 ## Building
 
 GCC 13 (Ubuntu 24.04) and GCC 16.2.1 (i586, from
@@ -147,8 +166,6 @@ on NT 4 and older, `f3` on NT 3.x only.
 - Measure the random number generator on real hardware.
 - The test for SSE and AVX drivers has not run on more than one processor or on real
   hardware, and its AVX part not on 2000, XP or Vista.
-- WebAssembly is off on all these systems, also with SSE2: it needs a working
-  `AddVectoredExceptionHandler`, which is only a stub in `compat`.
 - 98 SE: two of four setup runs ended in a blue screen (`VXD ENABLE(04) + 000011C2`)
   after everything was installed. Both were started from a batch file that exported
   registry keys first. Cause unknown.
