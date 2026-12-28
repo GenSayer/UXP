@@ -61,7 +61,7 @@ def masthead(w=760, h=100):
     m = render.moon(260, phase=0.06, light_angle=160)
     img.alpha_composite(m, (w - 205, -70))
     shadowed_text(img, (78, 16), "Darkside", ImageFont.truetype(ADV_BOLD, 44), WHITE, blur=3, offset=(2, 2))
-    shadowed_text(img, (81, 70), "internet suite for Windows 98 and Me", ImageFont.truetype(ADV_REG, 14), SOFT)
+    shadowed_text(img, (81, 70), "internet suite for Windows 95, 98, Me and NT", ImageFont.truetype(ADV_REG, 14), SOFT)
     logo = render.moon(56, light_angle=200)
     img.alpha_composite(logo, (14, 22))
     return img.convert("RGB")
@@ -130,7 +130,7 @@ def button_win9x():
     layer = Image.new("RGBA", img.size)
     ImageDraw.Draw(layer).text((23, 2), "Darkside", font=ImageFont.truetype(ADV_BOLD, 13), fill=WHITE)
     img.alpha_composite(layer)
-    pixel_text(d, (44, 22), "FOR WIN 98/ME", size=8, fill=(20, 30, 72), anchor="mt")
+    pixel_text(d, (44, 22), "FOR WIN 9X/NT", size=8, fill=(20, 30, 72), anchor="mt")
     bevel(d, w, h, (150, 160, 200), (5, 7, 18))
     return img
 

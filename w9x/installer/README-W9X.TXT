@@ -26,6 +26,8 @@ run slower there. If a driver adds the support, such as the one that comes
 with Service Pack 6a for Intel processors, Darkside notices it and uses SSE2.
 
 Windows 95 and Windows NT 3.51 support is new and has had little testing.
+Windows 95 needs OSR 2 and NT 3.51 needs Service Pack 5; earlier versions
+are untested.
 Both need a file that they don't come with, MSVCRT.DLL (Microsoft C Run-Time
 Library); later versions of Windows have it. It is part of Microsoft's Visual
 C++ 6.0 run-time files (VCREDIST.EXE, Microsoft article Q259403), and many
