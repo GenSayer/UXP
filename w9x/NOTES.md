@@ -101,6 +101,7 @@ Tried in QEMU with one processor. None of their code is in Darkside.
 |---|---|---|
 | `intlfxsr.sys`, comes with NT 4.0 SP6a, Intel processors only | NT 4 | SSE used |
 | [WINSIMD](https://github.com/ages2001/WINSIMD) 1.2 | NT 3.51 | SSE and AVX used |
+| WINSIMD 1.2 | 2000, XP | AVX used; refused with its saving turned off (`ContextGuard` = 0) |
 | WINSIMD 1.2 | NT 4 | registers kept (test program only) |
 | WINSIMD 1.2 | 95 OSR 2 | SSE not used: if the last thread that used SSE has ended, the next new one loses its registers once |
 | [sse351](https://github.com/TimofeyLednev/sse351) 1.0 | NT 3.51 | registers kept (test program only) |
@@ -165,7 +166,10 @@ on NT 4 and older, `f3` on NT 3.x only.
 
 - Measure the random number generator on real hardware.
 - The test for SSE and AVX drivers has not run on more than one processor or on real
-  hardware, and its AVX part not on 2000, XP or Vista.
+  hardware, and its AVX part not on Vista.
+- Seen on 2000 and XP (there also with 35.0.0): when the browser opens maximized (the default
+  on screens up to 600 pixels high), the window or its content can stay at about
+  610x450. Restoring and maximizing it by hand helps.
 - 98 SE: two of four setup runs ended in a blue screen (`VXD ENABLE(04) + 000011C2`)
   after everything was installed. Both were started from a batch file that exported
   registry keys first. Cause unknown.
