@@ -242,6 +242,7 @@ SHOTS = [
     ("composer", "Composer"),
     ("irc", "IRC Chat"),
     ("classic", "The Classic theme"),
+    ("win95", "Windows 95, where Classic is the default theme"),
 ]
 
 
@@ -258,7 +259,7 @@ def shots_html():
 
 SCREENSHOTS = """
 <h1>Screenshots</h1>
-<p>Darkside running on Windows Me at 800&times;600. Click a picture to see it full size.</p>
+<p>Darkside running on Windows Me at 800&times;600, and on Windows 95 at 640&times;480. Click a picture to see it full size.</p>
 %s
 """ % shots_html()
 
