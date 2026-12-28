@@ -9,11 +9,12 @@ QEMU, never on real old hardware.
 - `GetVersion() & 0x80000000` means 9x. `LOBYTE(GetVersion()) < 5` means 9x or NT
   before Windows 2000.
 - Every run-time check for SSE must also ask `MozOSSavesSSE()`
-  (`mfbt/OSSavesSSE.h`). 95 and NT before 5.0 don't save the SSE registers when they
-  switch threads. MMX is fine.
+  (`mfbt/OSSavesSSE.h`), and every check for AVX `MozOSSavesAVX()`. 95 and NT before
+  5.0 don't save the SSE registers when they switch threads, and nothing before Windows
+  7 saves the AVX ones. MMX is fine. See "SSE drivers" below.
 - Build with `-march=pentium2`. With `pentium3` the compiler puts SSE instructions
-  everywhere, and they crash on NT 4. After changing `-march`, clobber: `js/src` and
-  NSS keep their old objects otherwise.
+  everywhere, and they crash on NT 4. After changing `-march`, delete the objdir, or at
+  least `config.cache`: configure keeps the old flags otherwise.
 - Setup may use `SetShellVarContext all` only on NT. With user profiles off, the
   default, Windows 98 leaves the All Users folder out of the Start menu.
 - After merging from upstream, look for new `cpuid` checks, `HWND_MESSAGE` windows and
@@ -82,6 +83,32 @@ HTTPS keys depend on them. `random.c` hashes (SHA-256) cycle counter readings ar
 memory, disk and scheduler work with system state, and replaces its key after every
 request. It is also used where CryptoAPI refuses to work.
 
+### SSE drivers
+
+A driver can make 95 and older NT save the SSE registers. Darkside doesn't look for one
+by name: at start-up, before `xul.dll` is loaded, it tests whether threads keep their
+registers (`mozglue/build/OSSSEProbe.cpp`). It passes the answer to all DLLs in the
+environment variables `MOZ_OS_SAVES_SSE` and `MOZ_OS_SAVES_AVX`. With SSE2 the optimizing
+JavaScript compiler is on as well. `MOZ_DISABLE_SSE=1` turns SSE off on 95 and older NT,
+and AVX on everything before Windows 7.
+
+The AVX part also runs on 98, Me, 2000, XP and Vista, if something switched AVX on. It
+doesn't cover AVX-512, which stays off there.
+
+Tried in QEMU with one processor. None of their code is in Darkside.
+
+| Driver | System | Result |
+|---|---|---|
+| `intlfxsr.sys`, comes with NT 4.0 SP6a, Intel processors only | NT 4 | SSE used |
+| [WINSIMD](https://github.com/ages2001/WINSIMD) 1.2 | NT 3.51 | SSE and AVX used |
+| WINSIMD 1.2 | NT 4 | registers kept (test program only) |
+| WINSIMD 1.2 | 95 OSR 2 | SSE not used: if the last thread that used SSE has ended, the next new one loses its registers once |
+| [sse351](https://github.com/TimofeyLednev/sse351) 1.0 | NT 3.51 | registers kept (test program only) |
+| [simd95](https://github.com/JHRobotics/simd95) 1.1 | 95 | SSE not used: it switches SSE on, but nothing saves the registers |
+| simd95 1.1 | 98 SE | AVX refused, for the same reason; SSE is fine (test program only) |
+
+WINSIMD is GPL-3.0: don't copy or link its code or headers.
+
 ## Building
 
 GCC 13 (Ubuntu 24.04) and GCC 16.2.1 (i586, from
@@ -118,17 +145,10 @@ on NT 4 and older, `f3` on NT 3.x only.
 ## Open
 
 - Measure the random number generator on real hardware.
-- Without SSE2 the optimizing JavaScript compiler is off. The JavaScript test took about
-  30 s on NT 4 and 2-3 s on Me in the VM. Drivers can add the missing support, and
-  Darkside could use SSE when one is running. How to tell that reliably is open; trying
-  an SSE instruction is not enough.
-  - `intlfxsr.sys` comes with NT 4.0 SP6a, probably for Intel processors only. Six
-    threads kept their registers for 20 s in the VM (`ssetest.c`).
-  - [WINSIMD](https://github.com/ages2001/WINSIMD) for 95 and NT 3.1-4.0, not tried. It
-    is GPL-3.0: don't copy or link its code or headers; users install it themselves.
-- Ogg Theora crashes on 98 SE and Me with SSE2, also before this work.
-  `oc_aligned_malloc()` in `media/libtheora/lib/internal.c` needs 8-byte aligned blocks,
-  and `malloc` there can return 4-byte aligned ones.
+- The test for SSE and AVX drivers has not run on more than one processor or on real
+  hardware, and its AVX part not on 2000, XP or Vista.
+- WebAssembly is off on all these systems, also with SSE2: it needs a working
+  `AddVectoredExceptionHandler`, which is only a stub in `compat`.
 - 98 SE: two of four setup runs ended in a blue screen (`VXD ENABLE(04) + 000011C2`)
   after everything was installed. Both were started from a batch file that exported
   registry keys first. Cause unknown.
@@ -136,7 +156,6 @@ on NT 4 and older, `f3` on NT 3.x only.
   98 SE the folder dialog doesn't start in the given folder.
 - `mailto:` and similar links for other programs can't work before Windows XP
   (`nsMIMEInfoWin.cpp` needs `SHParseDisplayName`). Seen in the code, not tried.
-- The splash screen picture says "for Windows 98 and Me".
 - Not tested: real hardware, printing, mail and chat with a server, 95 before OSR 2 (it
   also lacks `ole32.dll`), 95 on a processor with SSE, Quick Launch on NT 4, setting the
   default browser on NT 3.51.

@@ -19,8 +19,11 @@ the splash screen stays up until the first window appears.
 On Windows NT 4.0, install Service Pack 6a first; Internet Explorer 4 or
 later isn't needed. The setup program and "Set as default browser" need an
 administrator, and both apply to all users. Without an administrator, unzip
-the zip into a folder of your own. On a Pentium 4 or newer, scripts run
-slower than on Windows 98 or Me, because NT 4.0 doesn't support SSE2.
+the zip into a folder of your own.
+
+Windows 95, NT 3.51 and NT 4.0 don't support SSE2 by themselves, so scripts
+run slower there. If a driver adds the support, such as the one that comes
+with Service Pack 6a for Intel processors, Darkside notices it and uses SSE2.
 
 Windows 95 and Windows NT 3.51 support is new and has had little testing.
 Both need a file that they don't come with, MSVCRT.DLL (Microsoft C Run-Time
