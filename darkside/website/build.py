@@ -13,10 +13,10 @@ DATE = "December 29, 2026"
 DL = REPO + "/releases/download/" + TAG + "/"
 SETUP = "darkside-35.1.1-setup.exe"
 ZIP = "darkside-35.1.1.zip"
-SETUP_MB = "46.7 MB"
-ZIP_MB = "59.5 MB"
-SHA_SETUP = "9ea27b0fe4b7cf62ac07bb50dcbd7e6d200ce26da1879b74f699d9b8f08cc636"
-SHA_ZIP = "f85e98816e8765a8eb6a137140161d0bb0edd696c14bcf8ddbadb6964b033713"
+SETUP_MB = "46.8 MB"
+ZIP_MB = "59.7 MB"
+SHA_SETUP = "db84dab08be5548621253ef811bfb748345a623bc70077abee0fc6c933bf5e00"
+SHA_ZIP = "89abdb3911f2a849e38d9e0037951c98128b450556eb7a472af5a6b53c39c892"
 
 NAV = [
     ("index.html", "Home"),
