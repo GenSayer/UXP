@@ -1,9 +1,10 @@
 # New Moon for Windows 9x, NT 3.51 and NT 4.0 (no KernelEx)
 
 Experimental MinGW-w64 build of New Moon (roytam1's UXP `custom` branch) that
-runs natively on Windows 98/Me and NT 4.0 (SP6a) without KernelEx.
+runs natively on Windows 95 (OSR 2), 98/Me, NT 3.51 and NT 4.0 (SP6a) without
+KernelEx. NT 3.5 and earlier are not supported.
 
-## Status (tested on Windows Me, Windows 98 SE and NT 4.0 SP6a in QEMU)
+## Status (tested on Windows Me, Windows 98 SE, Windows 95 OSR 2 and NT 4.0 SP6a in QEMU)
 
 Working:
 

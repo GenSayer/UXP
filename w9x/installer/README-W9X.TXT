@@ -36,8 +36,9 @@ adds Start menu shortcuts for all three.
 The first time Mail & Newsgroups opens, the Account Wizard sets up a mail
 or news account. Mail is kept in the Darkside profile folder.
 
-Two themes are included: Modern (the default) and Classic, in View > Apply
-Theme or Tools > Add-ons > Themes. Themes and add-ons for Pale Moon 33 to 35
+Two themes are included: Modern and Classic, in View > Apply Theme or
+Tools > Add-ons > Themes. New profiles start with Classic on Windows 95 and
+NT 3.51 and with Modern elsewhere. Themes and add-ons for Pale Moon 33 to 35
 from addons.palemoon.org install normally, though most themes only cover
 Navigator. The built-in Strata theme is used in Safe Mode.
 

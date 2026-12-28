@@ -17,6 +17,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FONT_BOLD = "/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreadventor-bold.otf"
 FONT_REG = "/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreadventor-regular.otf"
+TAGLINE = "internet suite for Windows 95, 98, Me and NT"
+# the version shown on the splash screen, from application/palemoon/config/version.txt
+VERSION = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+                            "config", "version.txt")).read().strip()
 
 
 def _noise(n, seed, octaves=5):
@@ -170,7 +174,7 @@ def splash(w=480, h=300):
     txt = Image.new("RGBA", img.size)
     td = ImageDraw.Draw(txt)
     td.text((30, 150), "Darkside", font=f_big, fill=(236, 240, 255, 255))
-    td.text((34, 216), "internet suite for Windows 98 and Me", font=f_tag, fill=(170, 182, 220, 255))
+    td.text((34, 216), TAGLINE, font=f_tag, fill=(170, 182, 220, 255))
     shadow = txt.filter(ImageFilter.GaussianBlur(3))
     sh = np.asarray(shadow).copy()
     sh[..., :3] = 0
@@ -182,7 +186,7 @@ def splash(w=480, h=300):
     d.rectangle([0, h - 34, w, h], fill=(8, 10, 22, 255))
     d.line([0, h - 34, w, h - 34], fill=(60, 72, 120, 255))
     d.text((40, h - 25), "Starting Darkside...", font=f_small, fill=(190, 198, 225, 255))
-    d.text((w - 12, h - 25), "Version 35.0", font=f_small, fill=(120, 130, 170, 255), anchor="ra")
+    d.text((w - 12, h - 25), "Version " + VERSION, font=f_small, fill=(120, 130, 170, 255), anchor="ra")
     th = moon(20, light_angle=90, glow=False)
     img.alpha_composite(th, (12, h - 27))
     return img.convert("RGB")
@@ -364,7 +368,7 @@ def branding(dest):
     wm = wordmark(64)
     bg.alpha_composite(wm, (40, 40))
     sub = ImageDraw.Draw(bg)
-    sub.text((44, 118), "internet suite for Windows 98 and Me",
+    sub.text((44, 118), TAGLINE,
              font=ImageFont.truetype(FONT_REG, 17), fill=(170, 182, 220, 255))
     bg.convert("RGB").save(j("content", "about-background.png"))
 
