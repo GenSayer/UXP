@@ -103,7 +103,11 @@ void *oc_aligned_malloc(size_t _sz,size_t _align){
   p=(unsigned char *)_ogg_malloc(_sz+_align);
   if(p!=NULL){
     int offs;
-    offs=((p-(unsigned char *)0)-1&_align-1);
+    /*Darkside: the bytes up to the next _align boundary, minus one for the
+       offset byte. Upstream's ((p-0)-1&_align-1) is only right when malloc()
+       returns 8-byte aligned blocks; Windows 9x can return 4-byte aligned
+       ones, which gave 8-byte aligned buffers to the SSE2 code.*/
+    offs=(int)(~(size_t)(p-(unsigned char *)0)&_align-1);
     p[offs]=offs;
     p+=offs+1;
   }
