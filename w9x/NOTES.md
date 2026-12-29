@@ -176,8 +176,8 @@ on NT 4 and older, `f3` on NT 3.x only.
   registry keys first. Cause unknown.
 - 98 SE and Me: a multiple-file dialog does nothing on Enter after two typed names. On
   98 SE the folder dialog doesn't start in the given folder.
-- 98 SE: with a blank page open, the browser keeps copying its whole window to the screen
-  and the processor rarely sleeps. 35.0.0 is just as busy. Cause unknown.
+- 9x: each frame copies the whole window to the screen (`WinCompositorWidget::EndRemoteDrawing`),
+  so even a blinking text cursor keeps the processor busy. 35.0.0 did it too.
 - `mailto:` and similar links for other programs can't work before Windows XP
   (`nsMIMEInfoWin.cpp` needs `SHParseDisplayName`). Seen in the code, not tried.
 - Not tested: real hardware, printing, mail and chat with a server, 95 before OSR 2 (it
