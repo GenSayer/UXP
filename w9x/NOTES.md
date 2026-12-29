@@ -36,6 +36,7 @@ QEMU, never on real old hardware.
 | Random numbers | CryptoAPI refuses `CRYPT_SILENT`, as on 9x | `advapi32/random.c` |
 | Default browser | No per-user classes, so it needs an administrator | `nsWindowsShellService.cpp` |
 | Version check | `VerifyVersionInfo` of SP6a says NT 4 is not at least 4.0 | `apis.txt` (`f4`) |
+| Idle wait | `MsgWaitForMultipleObjectsEx` exists but refuses `MWMO_INPUTAVAILABLE` (error 87). The browser then never slept, used all the processor time and starved its workers | `apis.txt` (`f4`) |
 
 Names such as `gdi32/cmap.c` are below `compat/src/fb/`. NT 4 does not preload the DLLs: a cold
 start took 43-57 s without and 125-127 s with it in the VM.
@@ -175,6 +176,8 @@ on NT 4 and older, `f3` on NT 3.x only.
   registry keys first. Cause unknown.
 - 98 SE and Me: a multiple-file dialog does nothing on Enter after two typed names. On
   98 SE the folder dialog doesn't start in the given folder.
+- 98 SE: with a blank page open, the browser keeps copying its whole window to the screen
+  and the processor rarely sleeps. 35.0.0 is just as busy. Cause unknown.
 - `mailto:` and similar links for other programs can't work before Windows XP
   (`nsMIMEInfoWin.cpp` needs `SHParseDisplayName`). Seen in the code, not tried.
 - Not tested: real hardware, printing, mail and chat with a server, 95 before OSR 2 (it

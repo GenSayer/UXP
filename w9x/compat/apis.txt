@@ -379,7 +379,7 @@ kernel32   VirtualFreeEx               f
 user32     EnumDisplayDevicesA         f3
 user32     GetAncestor                 f
 user32     GetGUIThreadInfo            f
-user32     MsgWaitForMultipleObjectsEx f
+user32     MsgWaitForMultipleObjectsEx f4
 user32     SendInput                   s
 user32     SetWinEventHook             s
 user32     ToUnicodeEx                 f
