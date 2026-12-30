@@ -818,14 +818,25 @@ IsHeapAccessAddress(const Instance &instance, uint8_t* faultingAddress)
 
 #if defined(XP_WIN)
 
+# if defined(JS_CODEGEN_X86) && defined(__GNUC__)
+#  define WASM_FAULT_HANDLER_FRAMES
+// Set before Windows XP, see FaultHandlerFrame.
+static bool sUseFaultHandlerFrames = false;
+# endif
+
 static bool
 HandleFault(PEXCEPTION_POINTERS exception)
 {
     EXCEPTION_RECORD* record = exception->ExceptionRecord;
     CONTEXT* context = exception->ContextRecord;
 
-    // MacroAssembler::wasmPollInterrupt() uses an illegal instruction.
-    bool isPoll = record->ExceptionCode == EXCEPTION_ILLEGAL_INSTRUCTION;
+    // MacroAssembler::wasmPollInterrupt() uses an illegal instruction. It is
+    // only emitted where fault handler frames are used.
+    bool isPoll = false;
+# ifdef WASM_FAULT_HANDLER_FRAMES
+    isPoll = sUseFaultHandlerFrames &&
+             record->ExceptionCode == EXCEPTION_ILLEGAL_INSTRUCTION;
+# endif
 
     if (record->ExceptionCode != EXCEPTION_ACCESS_VIOLATION && !isPoll)
         return false;
@@ -894,9 +905,7 @@ WasmFaultHandler(LPEXCEPTION_POINTERS exception)
     return EXCEPTION_CONTINUE_SEARCH;
 }
 
-# if defined(JS_CODEGEN_X86) && defined(__GNUC__)
-#  define WASM_FAULT_HANDLER_FRAMES
-
+# ifdef WASM_FAULT_HANDLER_FRAMES
 // Windows before XP has no vectored exception handlers. There, every call into
 // asm.js/wasm code puts a handler on the thread's own chain of handlers (SEH).
 struct FaultHandlerFrame
@@ -914,8 +923,6 @@ WasmFrameFaultHandler(EXCEPTION_RECORD* record, void* frame, CONTEXT* context, v
         return ExceptionContinueExecution;
     return ExceptionContinueSearch;
 }
-
-static bool sUseFaultHandlerFrames = false;
 # endif
 
 #elif defined(XP_DARWIN)

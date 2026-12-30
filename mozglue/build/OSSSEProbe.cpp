@@ -64,6 +64,15 @@ struct Job
 };
 Job sJob[2];
 
+/* With flags that let the compiler use SSE itself, it must know that we change
+ * these (an XMM register includes its YMM). Without, it doesn't accept them. */
+#ifdef __SSE__
+#define AND_REGISTERS \
+  , "xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"
+#else
+#define AND_REGISTERS
+#endif
+
 /* xorps %xmm0,%xmm0 is 0F 57 C0. */
 EXCEPTION_DISPOSITION __cdecl
 ProbeHandler(EXCEPTION_RECORD* aRecord, void* aFrame, CONTEXT* aContext, void*)
@@ -94,7 +103,7 @@ SSEInstructionRuns()
     "addl $4, %%esp\n\t"
     : "+a"(runs)
     : "r"(ProbeHandler)
-    : "memory", "cc");
+    : "memory", "cc" AND_REGISTERS);
   return runs != 0;
 }
 
@@ -150,10 +159,12 @@ Load(const Registers& aIn)
 {
   if (sAVX) {
     __asm__ __volatile__(EACH_REGISTER(LOAD_YMM) "ldmxcsr 256(%1)"
-                         :: "r"(0), "r"(&aIn) : "memory");
+                         :: "r"(0), "r"(&aIn)
+                         : "memory" AND_REGISTERS);
   } else {
     __asm__ __volatile__(EACH_REGISTER(LOAD_XMM) "ldmxcsr 256(%1)"
-                         :: "r"(0), "r"(&aIn) : "memory");
+                         :: "r"(0), "r"(&aIn)
+                         : "memory" AND_REGISTERS);
   }
 }
 
@@ -177,11 +188,13 @@ LoadSpinStore(const Registers& aIn, Registers& aOut)
   if (sAVX) {
     __asm__ __volatile__(EACH_REGISTER(LOAD_YMM) "ldmxcsr 256(%1)\n\t" SPIN
                          EACH_REGISTER(STORE_YMM) "stmxcsr 256(%2)"
-                         : "+r"(count) : "r"(&aIn), "r"(&aOut) : "memory", "cc");
+                         : "+r"(count) : "r"(&aIn), "r"(&aOut)
+                         : "memory", "cc" AND_REGISTERS);
   } else {
     __asm__ __volatile__(EACH_REGISTER(LOAD_XMM) "ldmxcsr 256(%1)\n\t" SPIN
                          EACH_REGISTER(STORE_XMM) "stmxcsr 256(%2)"
-                         : "+r"(count) : "r"(&aIn), "r"(&aOut) : "memory", "cc");
+                         : "+r"(count) : "r"(&aIn), "r"(&aOut)
+                         : "memory", "cc" AND_REGISTERS);
   }
 }
 
@@ -193,7 +206,8 @@ Reset()
   DWORD mxcsr = kDefaultMXCSR;
   __asm__ __volatile__("ldmxcsr %0" :: "m"(mxcsr));
   if (sAVX) {
-    __asm__ __volatile__(".byte 0xc5, 0xf8, 0x77" /* vzeroupper */);
+    __asm__ __volatile__(".byte 0xc5, 0xf8, 0x77" /* vzeroupper */
+                         ::: "memory" AND_REGISTERS);
   }
 }
 
