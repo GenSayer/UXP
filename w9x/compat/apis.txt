@@ -358,7 +358,7 @@ shlwapi    SHStrDupW                   f
 shlwapi    AssocQueryStringW           s:0x80004005
 msimg32    GradientFill                f
 usp10      ScriptBreak                 s:0x80004001
-usp10      ScriptGetCMap               f
+usp10      ScriptGetCMap               f3
 usp10      ScriptItemize               s:0x80004001
 usp10      ScriptShape                 s:0x80004001
 # failing means "no system proxy settings"
