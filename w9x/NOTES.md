@@ -48,8 +48,9 @@ start took 43-57 s without and 125-127 s with it in the VM.
 | DLLs | No `crypt32`, `iphlpapi`, `ws2_32`; no usable `msvcrt` | `apis.txt`, setup |
 | Functions | Some are exported but not implemented | `nt351.c` in gdi32, user32, shell32 |
 | Threads | `CreateThread` crashes without an address for the thread id | `kernel32/fixes.c` |
-| Text | Draws characters, not glyph numbers. Glyphs without a character, such as ligatures in web fonts, stay blank | `gdi32/cmap.c` |
+| Text | Draws characters, not glyph numbers. Glyphs without a character stay blank | `gdi32/cmap.c` |
 | Text | An installed `usp10.dll` (from Office, for example) gives wrong widths, so letters overlapped. We don't use it for fonts | `gdi32/glyphs.c`, `apis.txt` (`f3`) |
+| Web fonts | Google's font swaps G, y and the comma for glyphs that have no character, and those can't be drawn. We add characters for them when the font is loaded | `w9xf_add_chars` in `gdi32/cmap.c` |
 | Text | No UTF-8 conversion | `kernel32/utf8.c` |
 | Images | `StretchDIBits` counts the rows of a top-down image from the top | `cairo-win32-surface.c` |
 | File dialogs | An Explorer-style dialog can't have a hook; the initial directory's string is written to; several files are separated by spaces | `nsFilePicker.cpp` |
