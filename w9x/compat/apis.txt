@@ -356,7 +356,7 @@ shlwapi    SHDeleteKeyW                f
 shlwapi    SHStrDupW                   f
 # only called on Windows 8 and later
 shlwapi    AssocQueryStringW           s:0x80004005
-msimg32    GradientFill                f
+msimg32    GradientFill                f4
 usp10      ScriptBreak                 s:0x80004001
 usp10      ScriptGetCMap               f3
 usp10      ScriptItemize               s:0x80004001

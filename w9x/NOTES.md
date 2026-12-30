@@ -32,6 +32,7 @@ QEMU, never on real old hardware.
 | Windows | No layered windows: see-through ones are drawn opaque | `nsWindow.cpp` |
 | File dialogs | The Windows 2000 size of `OPENFILENAME` is refused | `nsFilePicker.cpp` |
 | Text | Without `usp10.dll` we read the font's character table. No line breaks inside words of Thai and similar scripts | `gdi32/cmap.c` |
+| Transparent images | An installed `msimg32.dll` (from Windows Me) draws them at the wrong height. We don't use it | `cairo-win32-surface.c`, `apis.txt` (`f4`) |
 | Text | Glyphs of symbol fonts are numbered by character code; bitmap fonts claim characters they lack | `gdi32/cmap.c` |
 | Random numbers | CryptoAPI refuses `CRYPT_SILENT`, as on 9x | `advapi32/random.c` |
 | Default browser | No per-user classes, so it needs an administrator | `nsWindowsShellService.cpp` |
